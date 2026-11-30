@@ -1,16 +1,16 @@
 # Arm64 backend performance
 
-Measured `cebc59908fc34cebd8df5bff4a28b5fb14820320` on Arm Neoverse N2 (implementer 0x41, part 0xd49, r0p0). [CI run and raw observations](https://github.com/vishvananda/cppgm/actions/runs/46092715613)
+Measured `cebc59908fc34cebd8df5bff4a28b5fb14820320` on Arm Neoverse N2 (implementer 0x41, part 0xd49, r0p0). [CI run and raw observations](https://github.com/vishvananda/cppgm/actions/runs/46452730021)
 
 ### Portable public benchmarks on aarch64-linux-gnu
 
 | Program | Runtime speedup vs Clang O3 |
 | --- | ---: |
-| Prolangs-C++/primes | 1.05× |
+| Prolangs-C++/primes | 1.06× |
 | Stanford/Bubblesort | 1.10× |
-| Stanford/FloatMM | 3.13× |
-| Stanford/Puzzle | 0.86× |
-| Stanford/Treesort | 0.98× |
+| Stanford/FloatMM | 3.14× |
+| Stanford/Puzzle | 0.85× |
+| Stanford/Treesort | 1.00× |
 
 The badge gives the geometric mean of the per-program CPU speedups.
 
@@ -18,10 +18,10 @@ The badge gives the geometric mean of the per-program CPU speedups.
 
 | Kernel | vs GCC O3 | vs Clang O3 |
 | --- | ---: | ---: |
-| lookup | 1.10× | 0.89× |
-| calls | 1.03× | 1.09× |
-| memory | 1.03× | 0.98× |
-| vectors | 0.98× | 1.00× |
+| lookup | 1.09× | 0.90× |
+| calls | 1.06× | 1.08× |
+| memory | 1.03× | 0.99× |
+| vectors | 0.99× | 0.98× |
 
 # Compiler build and codegen benchmarks
 
@@ -39,8 +39,8 @@ Build jobs: 4.
 
 | Measure | vs GCC ↑ | vs Clang ↑ |
 | --- | ---: | ---: |
-| Building cppgm | 5.13× | 4.36× |
-| Self-built compiler speed | 0.98× | 1.00× |
+| Building cppgm | 5.23× | 4.55× |
+| Self-built compiler speed | 0.98× | 1.01× |
 
 Building cppgm compares toolchains compiling the same sources. Self-built compiler speed compares fixed native-built and self-built cppgm binaries rebuilding identical inputs in paired ABBA/BAAB blocks. Every rebuild must produce identical objects and compiler binaries.
 
@@ -48,10 +48,10 @@ Building cppgm compares toolchains compiling the same sources. Self-built compil
 
 | Compiler doing the rebuild | CPU seconds |
 | --- | ---: |
-| GCC | 637.070 |
-| Clang | 542.120 |
-| GCC-built cppgm | 124.220 |
-| Self-built cppgm | 128.240 |
+| GCC | 641.860 |
+| Clang | 557.650 |
+| GCC-built cppgm | 122.630 |
+| Self-built cppgm | 127.440 |
 
 These are the initial bootstrap builds. GCC and Clang are each measured once.
 
@@ -59,23 +59,23 @@ These are the initial bootstrap builds. GCC and Clang are each measured once.
 
 | Block | GCC-built cppgm (s) | Self-built cppgm (s) | Self-built speed ↑ |
 | ---: | ---: | ---: | ---: |
-| 1 | 124.864 | 127.204 | 0.98× |
-| 2 | 126.023 | 127.785 | 0.99× |
+| 1 | 124.633 | 127.230 | 0.98× |
+| 2 | 124.460 | 126.494 | 0.98× |
 
 Each block averages its two observations per compiler. The badge uses the median block ratio; calibration and every observation are retained in the raw results.
 
-GCC-built A/A CPU ratio: 1.005. A/A variation limits conclusions about small differences.
+GCC-built A/A CPU ratio: 1.002. A/A variation limits conclusions about small differences.
 
 #### Paired codegen measurements vs Clang-built compiler
 
 | Block | Clang-built cppgm (s) | Self-built cppgm (s) | Self-built speed ↑ |
 | ---: | ---: | ---: | ---: |
-| 1 | 124.266 | 124.720 | 1.00× |
-| 2 | 126.167 | 126.813 | 0.99× |
+| 1 | 124.119 | 124.007 | 1.00× |
+| 2 | 126.381 | 124.973 | 1.01× |
 
 Each block averages its two observations per compiler. The badge uses the median block ratio; calibration and every observation are retained in the raw results.
 
-Clang-built A/A CPU ratio: 1.014. A/A variation limits conclusions about small differences.
+Clang-built A/A CPU ratio: 0.988. A/A variation limits conclusions about small differences.
 
 ## Native Arm application suites
 
@@ -83,11 +83,11 @@ All 81 public programs agree across cppgm, GCC and Clang. The three index-cpp bi
 
 | Suite | Measurement | vs GCC | vs Clang |
 | --- | --- | ---: | ---: |
-| Public programs | compile | 5.63× (77) | 4.84× (77) |
+| Public programs | compile | 5.52× (78) | 4.95× (78) |
 | Public programs | runtime | 1.07× (80) | 1.01× (80) |
-| index-cpp | compile | 8.19× (50) | 6.99× (50) |
-| index-cpp | runtime | 1.02× (50) | 1.03× (50) |
+| index-cpp | compile | 8.31× (50) | 7.12× (50) |
+| index-cpp | runtime | 1.03× (50) | 1.02× (50) |
 
 Counts show how many cases contributed to each speed ratio. The public suite omits timings below 10 ms. Public runtime uses CPU time. Index-cpp runtime uses elapsed time per workload. Both use paired observations.
 
-[Per-case results, toolchain provenance and raw observations](https://github.com/vishvananda/cppgm/actions/runs/46092715613)
+[Per-case results, toolchain provenance and raw observations](https://github.com/vishvananda/cppgm/actions/runs/46452730021)
