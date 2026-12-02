@@ -3,14 +3,6 @@
     "diagnostic": "syntax error",
     "reason": "The source uses the obsolete GNU field-colon initializer syntax."
   },
-  "2003-05-23-TransparentUnion": {
-    "diagnostic": "no viable function for the call",
-    "reason": "Calls do not yet apply GNU transparent_union argument conversion."
-  },
-  "2003-06-16-InvalidInitializer": {
-    "diagnostic": "a C static initializer requires a constant expression",
-    "reason": "The GNU constant initializer takes a member address from a null base pointer."
-  },
   "globalrefs": {
     "diagnostic": "invalid implicit conversion",
     "reason": "A global long pointer is initialized with an int pointer. The native controls permit this constraint violation as an extension."
