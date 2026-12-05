@@ -1076,6 +1076,34 @@ void Parser::check_signature(const Signature& signature, Position position)
 // ---------------------------------------------------------------------------
 // Completion
 
+void Parser::resolve_call_literals()
+{
+	// A named parameter supplies the type of its numeric argument. Resolve
+	// it after all declarations so inlining can substitute the passed bits.
+	for (const auto& pending : calls_with_literals_)
+	{
+		FunctionBody& body = *pending.first;
+		const Instruction& call = body.instructions[pending.second];
+		const Signature* signature = program_.call_boundary(call);
+		if (signature == nullptr)
+			continue;
+		const Parameter* parameters = program_.parameters_of(*signature);
+		for (uint32_t i = 0; i < call.extra_count && i < signature->parameter_count; ++i)
+		{
+			Value& argument = body.operands[call.extra_first + i];
+			const Type type = parameters[i].type;
+			if (!argument.is_literal() || argument.float_kind == type.kind() || !type.is_float())
+				continue;
+			// Each parsed literal operand has its own pool entry.
+			Literal& bits = body.literals[argument.index];
+			bits = argument.is(ValueKind::Float) ? float_literal(type.kind(), float_value(argument.float_kind, bits))
+												 : integer_as_float(type.kind(), bits);
+			argument.kind = ValueKind::Float;
+			argument.float_kind = type.kind();
+		}
+	}
+}
+
 void Parser::finish()
 {
 	finish_debug();
@@ -1086,6 +1114,7 @@ void Parser::finish()
 				std::string("undefined top-level symbol: ") + program_.spelling(program_.symbols[symbol].name));
 	}
 	apply_legacy_roles(program_);
+	resolve_call_literals();
 	Diagnostic diagnostic;
 	if (validate_program(program_, diagnostic))
 		return;

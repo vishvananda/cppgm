@@ -6,6 +6,7 @@
 // function bodies.
 
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "lowir/builder.h"
@@ -73,7 +74,7 @@ public:
 
 	// Parses one source buffer into the program; throws Failure.
 	void parse(const char* begin, const char* end, const std::string& source);
-	// After the last buffer: undefined symbols, legacy roles, validation;
+	// After the last buffer: resolve symbols and call literals, then validate;
 	// throws Failure.
 	void finish();
 
@@ -196,6 +197,7 @@ private:
 	void parse_phi(FunctionBuilder& builder, Instruction& inst);
 	void parse_switch(FunctionBuilder& builder, Instruction& inst);
 	void parse_index_metadata(Instruction& inst);
+	void resolve_call_literals();
 
 	Program& program_;
 	Lexer* lexer_;
@@ -225,6 +227,7 @@ private:
 	std::vector<uint32_t> block_uses_; // first-use line of each block
 	std::vector<Value> operand_scratch_;
 	bool terminated_;
+	std::vector<std::pair<FunctionBody*, InstId>> calls_with_literals_;
 	// Source position of each instruction, for validator diagnostics: the
 	// lines of body `i`'s instructions start at body_lines_[i].
 	std::vector<uint32_t> inst_lines_;

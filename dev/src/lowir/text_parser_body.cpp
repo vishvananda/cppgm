@@ -804,15 +804,21 @@ void Parser::parse_call(FunctionBuilder& builder, Instruction& inst)
 	inst.ops[0] = parse_callee(builder);
 	expect(TokenKind::LParen, "(");
 	operand_scratch_.clear();
+	bool has_literal = false;
 	if (!at(TokenKind::RParen))
 	{
 		do
-			operand_scratch_.push_back(parse_value(builder, TypeKind::Void));
-		while (accept(TokenKind::Comma));
+		{
+			const Value argument = parse_value(builder, TypeKind::Void);
+			operand_scratch_.push_back(argument);
+			has_literal = has_literal || argument.is_literal();
+		} while (accept(TokenKind::Comma));
 	}
 	expect(TokenKind::RParen, ")");
 	inst.extra_count = static_cast<uint32_t>(operand_scratch_.size());
 	inst.extra_first = builder.add_operands(operand_scratch_.data(), inst.extra_count);
+	if (has_literal)
+		calls_with_literals_.emplace_back(&builder.body(), static_cast<InstId>(builder.body().instructions.size()));
 	if (accept(TokenKind::LBracket))
 	{
 		// [elision=copy], and in host objects the classes of object

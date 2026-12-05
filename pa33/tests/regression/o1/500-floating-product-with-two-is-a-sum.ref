@@ -19,7 +19,7 @@ function @main() -> i64 [role=entry] {
   block ^entry:
     %a = call f64 @twice(1.5)
     %a_bad = cmp ne f64 %a, 3
-    %b = call f32 @twice_left(-0.25)
+    %b = call f32 @twice_left(-0.25f)
     %b_bad = cmp ne f32 %b, -0.5f
     %c = call f64 @thrice(1.5)
     %c_bad = cmp ne f64 %c, 4.5
