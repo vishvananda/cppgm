@@ -31,9 +31,9 @@ jobs:
     steps:
       - run: |
           apt-get update
-          apt-get install -y --no-install-recommends build-essential ca-certificates git python3 \
+          apt-get install -y --no-install-recommends build-essential ca-certificates git python3 qemu-user \
             clang-22=1:22.1.2-1ubuntu1 lld-22=1:22.1.2-1ubuntu1 \
-            g++-14-aarch64-linux-gnu=14.3.0-14ubuntu1cross1 qemu-user=1:10.2.1+ds-1ubuntu3.3
+            g++-14-aarch64-linux-gnu=14.3.0-14ubuntu1cross1
       - uses: actions/checkout@v6
         with:
           ref: ${{ inputs.source_sha || github.sha }}
