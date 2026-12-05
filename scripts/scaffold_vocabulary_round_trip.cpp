@@ -88,6 +88,8 @@ void check_metadata()
 		for (unsigned v = 0; v < 256; ++v)
 		{
 			const std::uint8_t classes = static_cast<std::uint8_t>(v);
+			if (object_vector_bytes(classes) != 0)
+				continue;
 			const bool host = classes == (OC_STATED | OC_X87) || classes == (OC_STATED | OC_COMPLEX_X87);
 			const bool stated = (classes & ~(OC_STATED | 15)) == 0 && (classes & OC_STATED) != 0 &&
 				(bytes == 16 || (classes & 12) == 0);
@@ -102,6 +104,14 @@ void check_metadata()
 			expect(host || sseup || object_classes_from_spelling(word.data(), word.size(), bytes, false) == classes,
 				"course classes", v);
 		}
+	}
+	for (ObjectClassBits classes : { OC_SSE256, OC_SSE512 })
+	{
+		const unsigned bytes = object_vector_bytes(classes);
+		std::string word;
+		append_object_classes(word, classes, bytes);
+		expect(object_classes_from_spelling(word.data(), word.size(), bytes, true) == classes, "wide classes", classes);
+		expect(object_classes_from_spelling(word.data(), word.size(), 16, true) == 0, "wide class size", classes);
 	}
 }
 

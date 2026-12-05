@@ -565,6 +565,11 @@ void FunctionSelector::emit_move(const Move& move)
 {
 	const Operand& dst = move.dst;
 	const Operand& src = move.src;
+	if (move.vector_load_bytes != 0)
+	{
+		assembly_transfer(dst.reg, src, false, move.vector_load_bytes);
+		return;
+	}
 	if (move.extend_register && src.kind == OperandKind::Reg)
 	{
 		const Reg reg = dst.kind == OperandKind::Reg ? dst.reg : emit_scratch_;

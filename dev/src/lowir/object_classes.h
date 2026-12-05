@@ -70,7 +70,8 @@ inline uint8_t object_classes_value(uint8_t first, uint8_t second)
 // integer argument register. A complex long double returns in the x87 pair.
 inline bool sysv_object_result_in_memory(uint64_t bytes, uint8_t classes)
 {
-	return !(classes & ir_model::OC_COMPLEX_X87) && (bytes == 0 || bytes > 16 || (classes & ir_model::OC_MEMORY));
+	return !(classes & ir_model::OC_COMPLEX_X87) && ir_model::object_vector_bytes(classes) == 0 &&
+		(bytes == 0 || bytes > 16 || (classes & ir_model::OC_MEMORY));
 }
 
 } // namespace lowir

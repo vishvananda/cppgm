@@ -120,14 +120,25 @@ void classify_object(Type type, uint8_t classes, ArgLayout& arg, CallLayout& lay
 	}
 }
 
-void classify_one(Type type, uint8_t classes, CallLayout& layout)
+void classify_one(Type type, uint8_t classes, bool unnamed, CallLayout& layout)
 {
 	ArgLayout arg;
 	arg.cls = ArgClass::Gpr;
 	arg.first_part = static_cast<uint32_t>(layout.parts.size());
 	arg.part_count = 0;
 	const TypeKind kind = type.kind();
-	if (kind == TypeKind::Obj && classes != 0)
+	if (const unsigned bytes = ir_model::object_vector_bytes(classes))
+	{
+		if (unnamed || layout.xmms == 8)
+			add_stack_value(layout, arg, bytes, bytes);
+		else
+		{
+			arg.cls = ArgClass::Mixed;
+			arg.part_count = 1;
+			add_part(layout, static_cast<Reg>(XMM0 + layout.xmms++), 0, 0, bytes);
+		}
+	}
+	else if (kind == TypeKind::Obj && classes != 0)
 		classify_object(type, classes, arg, layout);
 	else if (kind == TypeKind::I128 && classes != 0)
 	{
@@ -194,6 +205,13 @@ void classify_one(Type type, uint8_t classes, CallLayout& layout)
 void classify_object_result(Type result, uint8_t classes, CallLayout& layout)
 {
 	const uint32_t bytes = value_bytes(result);
+	if (ir_model::object_vector_bytes(classes) != 0)
+	{
+		layout.result = ArgClass::Mixed;
+		layout.result_parts = 1;
+		layout.result_part[0] = ArgPart{ XMM0, 0, 0, bytes };
+		return;
+	}
 	if (classes & lowir::OC_COMPLEX_X87)
 	{
 		layout.result = ArgClass::X87Pair;
@@ -231,8 +249,8 @@ void classify_object_result(Type result, uint8_t classes, CallLayout& layout)
 	}
 }
 
-void classify_call(
-	const Type* params, const uint8_t* classes, uint32_t count, Type result, uint8_t result_classes, CallLayout& layout)
+void classify_call(const Type* params, const uint8_t* classes, uint32_t count, uint32_t named, Type result,
+	uint8_t result_classes, CallLayout& layout)
 {
 	layout.sret = false;
 	layout.args.clear();
@@ -246,7 +264,7 @@ void classify_call(
 	{
 		classify_object_result(result, result_classes, layout);
 		for (uint32_t i = 0; i < count; ++i)
-			classify_one(params[i], classes != nullptr ? classes[i] : 0, layout);
+			classify_one(params[i], classes != nullptr ? classes[i] : 0, i >= named, layout);
 		return;
 	}
 	switch (result.kind())
@@ -292,7 +310,7 @@ void classify_call(
 		layout.result_part[k].size = 8;
 	}
 	for (uint32_t i = 0; i < count; ++i)
-		classify_one(params[i], classes != nullptr ? classes[i] : 0, layout);
+		classify_one(params[i], classes != nullptr ? classes[i] : 0, i >= named, layout);
 }
 
 void classify_i386_call(const Type* params, uint32_t count, Type result, uint8_t regparm, CallLayout& layout)

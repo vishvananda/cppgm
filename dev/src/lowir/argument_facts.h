@@ -17,8 +17,8 @@ inline uint64_t object_classes_bytes(Type type)
 // none; on a direct object `memory`, `x87` (16 bytes), `complex_x87` (32
 // bytes) or, on one of at most 16 bytes, a class for each eightbyte it has
 // (`sseup` only after `sse`); `integer_integer` on an i128 and `sse_sseup`
-// on a v128.
-bool valid_object_classes(Type type, uint8_t classes);
+// on a v128. Linux x86-64 also has the two wide vector classes.
+bool valid_object_classes(Type type, uint8_t classes, target_model::Target target);
 bool valid_aggregate_shape(Type type, ir_model::AggregateShape shape);
 bool valid_parameter_shape(Type type, ir_model::AggregateShape shape, target_model::Target target);
 bool valid_this_return(const Program& program, const Signature& signature);

@@ -746,7 +746,7 @@ uint8_t Parser::parse_object_classes(const Type* type)
 	if (at(TokenKind::Word))
 		classes = ir_model::object_classes_from_spelling(
 			token().text, token().length, type != nullptr ? object_classes_bytes(*type) : 0, true);
-	if (classes == 0 || (type != nullptr && !valid_object_classes(*type, classes)))
+	if (classes == 0 || (type != nullptr && !valid_object_classes(*type, classes, program_.target)))
 		fail("invalid classes metadata");
 	advance();
 	return classes;

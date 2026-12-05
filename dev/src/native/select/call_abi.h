@@ -30,7 +30,7 @@ enum class ArgClass : uint8_t
 	Mixed    // a classified object's eightbytes in XMM (and GPR) registers
 };
 
-// One eightbyte (or a whole stack value) of an argument.
+// One register's part of an argument, or a whole stack value.
 struct ArgPart
 {
 	Reg reg;         // kNoReg: on the stack at `stack`
@@ -99,8 +99,8 @@ using machine::call_argument_types;
 // boundary's parameters, then any variadic arguments) and result type;
 // `classes` (null: none stated) and `result_classes` are their
 // lowir::ObjectClassBits.
-void classify_call(const lowir::Type* params, const uint8_t* classes, uint32_t count, lowir::Type result,
-	uint8_t result_classes, CallLayout& layout);
+void classify_call(const lowir::Type* params, const uint8_t* classes, uint32_t count, uint32_t named,
+	lowir::Type result, uint8_t result_classes, CallLayout& layout);
 
 // The i386 ABI puts scalar words on the stack unless regparm assigns them to
 // EAX, EDX and ECX. Variadic callers and callees pass all words on the stack.

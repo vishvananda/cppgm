@@ -352,6 +352,25 @@ static void limit(void)
 		cppgm_lowir_symbol_name(module, symbol, CPPGM_KEY_SECTION, NAME("no space"));
 }
 
+static void wide_identity(const char* name, uint8_t classes, CppgmType type)
+{
+	CppgmParameter parameter = { 0 };
+	parameter.type = is("bad-wide-classes") ? PAIR : type;
+	parameter.classes = classes;
+	CppgmBoundary boundary = { 0 };
+	boundary.result_classes = classes;
+	uint32_t signature = cppgm_lowir_boundary(module, type, &parameter, 1, &boundary);
+	if (is("bad-wide-classes"))
+		return;
+	uint32_t symbol = id(cppgm_lowir_symbol(module, name, (uint32_t)strlen(name)));
+	check(cppgm_lowir_function(module, symbol, id(signature), CPPGM_BINDING_STRONG, CPPGM_FUNCTION_DEFINITION));
+	LowirBodyCounts counts = { 1, 0, 0, 0, 1 };
+	LowirBodyBuffers buffers = reserve(symbol, counts);
+	buffers.instructions[0] = instruction(CPPGM_OP_RETURN, CPPGM_NO_ID, type);
+	buffers.instructions[0].ops[0] = value(CPPGM_VALUE_TEMP, 0);
+	check(cppgm_lowir_body_commit(module, symbol, &counts, 1));
+}
+
 int main(int argc, char** argv)
 {
 	if (argc != 7)
@@ -384,6 +403,12 @@ int main(int argc, char** argv)
 		pick();
 	if (cppgm_lowir_error(module)[0] == 0)
 		limit();
+	if (strcmp(argv[4], "wide") == 0 || is("bad-wide-classes"))
+	{
+		wide_identity("ext_ymm", CPPGM_CLASSES_SSE256, OBJECT(32, 5));
+		if (!is("bad-wide-classes"))
+			wide_identity("ext_zmm", CPPGM_CLASSES_SSE512, OBJECT(64, 6));
+	}
 	if (bad != NULL)
 	{
 		/* The call that takes the bad record fails, or the validation does. */

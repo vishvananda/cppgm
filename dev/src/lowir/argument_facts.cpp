@@ -4,11 +4,14 @@
 
 namespace lowir {
 
-bool valid_object_classes(Type type, uint8_t classes)
+bool valid_object_classes(Type type, uint8_t classes, target_model::Target target)
 {
 	using namespace ir_model;
 	if (classes == 0)
 		return true;
+	if (const unsigned bytes = ir_model::object_vector_bytes(classes))
+		return target == target_model::Target::Linux && type.is_object() && type.bytes == bytes &&
+			type.align_log2 == (bytes == 32 ? 5 : 6);
 	if (type.kind() == TypeKind::I128)
 		return classes == (OC_STATED | EB_INTEGER | (EB_INTEGER << 2));
 	if (type.kind() == TypeKind::V128)
@@ -103,7 +106,7 @@ const char* validate_argument_facts(const Program& program, const FunctionBody& 
 					return "argument classes require an unnamed variadic argument's value";
 				type = value.is(ValueKind::Temp) ? body.temps[value.index].type : body.slots[value.index].type;
 			}
-			if (!valid_object_classes(type, fact.classes))
+			if (!valid_object_classes(type, fact.classes, program.target))
 				return "invalid argument or va_arg classes";
 		}
 		const auto shape = fact.shape();

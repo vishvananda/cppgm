@@ -120,6 +120,24 @@ class LibraryExtensionsTest(unittest.TestCase):
         result = self.client_run('version-2', 0, 'version-2', self.host_target)
         self.assertEqual(result.returncode, 0, result.stdout)
 
+    def test_wide_vector_boundary_records(self):
+        for level in (0, 3):
+            name = 'wide-%d' % level
+            result = self.client_run(name, level, 'wide', LINUX)
+            self.assertEqual(result.returncode, 0, result.stdout)
+            text = self.out / (name + '.lowir')
+            written = text.read_text()
+            for classes in ('sse256', 'sse512'):
+                self.assertIn('[classes=' + classes + ']', written)
+                self.assertRegex(written, r'\bresult_classes=' + classes + r'\b')
+            replayed = self.out / (name + '.replayed.o')
+            compiled = run([COMPILER, '--target=x86_64-linux-gnu', '-O%d' % level, '-c', text, '-o', replayed])
+            self.assertEqual(compiled.returncode, 0, compiled.stdout)
+            self.assertEqual((self.out / (name + '.o')).read_bytes(), replayed.read_bytes())
+        result = self.client_run('bad-wide', 0, 'bad-wide-classes', LINUX)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertIn('invalid classes metadata', result.stdout)
+
     @unittest.skipUnless(shutil.which('readelf'), 'reads the ELF object with readelf')
     def test_the_object_holds_debug_information(self):
         direct, _, _ = self.objects(0, LINUX)

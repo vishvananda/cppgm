@@ -571,6 +571,9 @@ bool Validator::check_links()
 			return fail("noalias_result metadata requires a pointer result");
 		if (!valid_aggregate_shape(signature.result, boundary.result_shape))
 			return fail("invalid aggregate result shape");
+		if (ir_model::object_vector_bytes(boundary.result_classes) != 0 &&
+			!valid_object_classes(signature.result, boundary.result_classes, program_.target))
+			return fail("invalid wide vector result classes");
 		const Parameter* parameters = program_.parameters_of(signature);
 		if (!valid_this_return(program_, signature))
 			return fail("this_return requires a void boundary with a first pointer parameter on a supporting target");
@@ -578,6 +581,10 @@ bool Validator::check_links()
 		{
 			if (!valid_parameter_shape(parameters[i].type, parameters[i].shape, program_.target))
 				return fail("invalid aggregate parameter shape", parameters[i].name);
+			if (ir_model::object_vector_bytes(parameters[i].classes) != 0 &&
+				(!valid_object_classes(parameters[i].type, parameters[i].classes, program_.target) ||
+					parameters[i].pass != ir_model::PPM_DIRECT))
+				return fail("invalid wide vector parameter classes", parameters[i].name);
 			if (parameters[i].pass >= ir_model::kParamPassingModeCount ||
 				parameters[i].alias >= ir_model::kParamAliasModeCount)
 				return fail("invalid parameter metadata", parameters[i].name);
@@ -1277,6 +1284,10 @@ bool Validator::check_call(const Instruction& inst)
 	for (uint32_t i = 0; i < parameters; ++i)
 	{
 		const Value argument = body_->operands[inst.extra_first + i];
+		Type actual;
+		if (ir_model::object_vector_bytes(parameter[i].classes) != 0 &&
+			(!value_type(argument, actual) || actual != parameter[i].type))
+			return fail("wide vector call argument requires matching object storage");
 		if (parameter[i].type.is_vector() && !vector_value(argument))
 			return fail("vector argument literal must be zero");
 		if (argument.is(ValueKind::Slot) && parameter[i].pass == ir_model::PPM_DIRECT &&
@@ -1298,6 +1309,10 @@ bool Validator::check_return(const Instruction& inst)
 	const bool has_value = !inst.ops[0].is(ValueKind::None);
 	if (inst.type != signature_->result || has_value == inst.type.is_void())
 		return fail("return type does not match function");
+	Type actual;
+	if (ir_model::object_vector_bytes(signature_->boundary.result_classes) != 0 &&
+		(!value_type(inst.ops[0], actual) || actual != inst.type))
+		return fail("wide vector return requires matching object storage");
 	if (inst.type.is_vector() && !vector_value(inst.ops[0]))
 		return fail("vector literal must be zero");
 	return true;

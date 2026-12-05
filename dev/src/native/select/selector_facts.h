@@ -231,6 +231,7 @@ struct Move
 	lowir::TypeKind src_type = lowir::TypeKind::Void; // Void: `type`
 	bool address = false;
 	bool extend_register = false;
+	uint8_t vector_load_bytes = 0;
 
 	lowir::TypeKind read_type() const { return src_type == lowir::TypeKind::Void ? type : src_type; }
 };

@@ -56,8 +56,8 @@ void FunctionSelector::classify_signature(const lowir::Signature& sig, CallLayou
 		classify_i386_call(arg_types_.data(), sig.parameter_count, sig.result,
 			sig.boundary.arity == ir_model::CAM_VARIADIC ? 0 : regparm_, layout);
 	else
-		classify_call(
-			arg_types_.data(), arg_classes_.data(), sig.parameter_count, sig.result, result_classes(&sig), layout);
+		classify_call(arg_types_.data(), arg_classes_.data(), sig.parameter_count, sig.parameter_count, sig.result,
+			result_classes(&sig), layout);
 }
 
 // Every boundary follows the classes (psABI 3.2.3, lowir.md "Object ABI
@@ -92,7 +92,8 @@ void FunctionSelector::classify_arguments(uint32_t inst, const lowir::Signature*
 		classify_i386_call(arg_types_.data(), count, result,
 			sig != nullptr && sig->boundary.arity == ir_model::CAM_FIXED ? regparm_ : 0, layout);
 	else
-		classify_call(arg_types_.data(), arg_classes_.data(), count, result, result_classes(sig), layout);
+		classify_call(arg_types_.data(), arg_classes_.data(), count, sig != nullptr ? sig->parameter_count : 0, result,
+			result_classes(sig), layout);
 }
 
 // The layout of call `inst` (boundary `sig`) for its emission-time
@@ -496,6 +497,11 @@ void FunctionSelector::emit_entry()
 			{
 				const ArgPart& part = layout.parts[arg.first_part + k];
 				move.dst = frame_home_operand(home, static_cast<int32_t>(part.offset));
+				if (part.size > 16)
+				{
+					assembly_transfer(part.reg, move.dst, true, part.size);
+					continue;
+				}
 				move.src = Operand::make_reg(part.reg);
 				move.type = part_type(part);
 				moves_.push_back(move);
@@ -746,6 +752,11 @@ void FunctionSelector::stage_call_arguments(const Instruction& inst, const lowir
 			Move move;
 			move.dst = Operand::make_reg(part.reg);
 			move.type = memory_value ? part_type(part) : value_type;
+			if (part.size > 16)
+			{
+				move.vector_load_bytes = static_cast<uint8_t>(part.size);
+				move.type = TypeKind::V128;
+			}
 			move.src_type = src_type;
 			move.address = address;
 			if (memory_value && src.kind == OperandKind::Imm)
@@ -1081,7 +1092,9 @@ void FunctionSelector::emit_call(uint32_t id)
 			{
 				const ArgPart& part = layout.result_part[k];
 				const Operand to = home.displaced(static_cast<int32_t>(part.offset));
-				if (is_xmm(part.reg))
+				if (part.size > 16)
+					assembly_transfer(part.reg, to, true, part.size);
+				else if (is_xmm(part.reg))
 					emit2(Op::FMov, part_type(part), to, Operand::make_reg(part.reg));
 				else
 					emit2(Op::Store, TypeKind::I64, to, Operand::make_reg(part.reg));
@@ -1315,6 +1328,12 @@ void FunctionSelector::emit_return(const Instruction& inst)
 		const Operand src = memory_value_operand(v, type);
 		const uint32_t bytes = value_bytes(type);
 		const CallLayout& layout = entry_layout_;
+		if (layout.result == ArgClass::Mixed && layout.result_parts == 1 && layout.result_part[0].size > 16)
+		{
+			assembly_transfer(XMM0, src, false, bytes);
+			emit(Op::Ret);
+			return;
+		}
 		if (type.is_object() && layout.result == ArgClass::X87Pair)
 		{
 			// A host object's complex long double: its imaginary part into
