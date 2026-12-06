@@ -296,6 +296,12 @@ std::shared_ptr<AssemblyPlan> prepare_assembly_source(const lowir::AssemblyModul
 	for (uint32_t i = 0; i < definition.clobber_count; ++i)
 	{
 		const Register& view = module.clobbers[definition.first_clobber + i];
+		// The packet retains these writes. Both aliases of the x87/MMX
+		// register file and the tile registers are outside MIR allocation.
+		// Compiler-generated x87 values are in memory at assembly boundaries.
+		if (view.bank == RegisterBank::X87 || view.bank == RegisterBank::Mmx ||
+			(view.bank == RegisterBank::Tile && body.pointer_bytes == 8))
+			continue;
 		const Reg reg = physical(view);
 		if (reg == RSP || reg == RBP)
 			unsupported("stack or frame register clobbers");

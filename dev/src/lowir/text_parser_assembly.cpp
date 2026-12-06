@@ -29,7 +29,13 @@ AssemblyRegister Parser::parse_assembly_register()
 	AssemblyRegister reg;
 	if (!at(TokenKind::Word) || !assembly::parse_register(token().text, token().length, reg))
 		fail("expected architectural register name");
+	const bool x87_stack_name = reg.bank == asm_model::RegisterBank::X87 && token().length == 2;
 	advance();
+	if (x87_stack_name && accept(TokenKind::LParen))
+	{
+		reg.number = static_cast<uint8_t>(assembly_number(7, "x87 register index"));
+		expect(TokenKind::RParen, ")");
+	}
 	if (accept(TokenKind::Colon))
 	{
 		reg.bits = static_cast<uint16_t>(assembly_number(UINT16_MAX, "assembly register width"));

@@ -214,6 +214,11 @@ static void bump(void)
 {
 	static const char text[] = "add , 5";
 	CppgmAsmRegister r10 = { CPPGM_ASM_BANK_GPR, 10, 0, 0, { 0 } };
+	const CppgmAsmRegister clobbers[] = {
+		{ CPPGM_ASM_BANK_X87, 0, 80, 0, { 0 } },
+		{ CPPGM_ASM_BANK_MMX, 7, 64, 0, { 0 } },
+		{ CPPGM_ASM_BANK_TILE, 7, 8192, 0, { 0 } },
+	};
 	CppgmAsmGroup group = { 0, 1, 0 };
 	CppgmAsmAlternative alternative = { 0 };
 	alternative.matching = CPPGM_NO_ID;
@@ -255,6 +260,8 @@ static void bump(void)
 	assembly.register_count = 1;
 	assembly.pieces = pieces;
 	assembly.piece_count = 3;
+	assembly.clobbers = clobbers;
+	assembly.clobber_count = sizeof clobbers / sizeof clobbers[0];
 	uint32_t add = cppgm_lowir_assembly(module, &assembly);
 	if (is("bad-assembly"))
 		return;
