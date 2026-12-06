@@ -93,6 +93,7 @@ private:
 	const Instruction* condition_value(Value& value);
 	bool condition(Value value, Value input, bool& true_bit);
 	bool phi_arms(InstId id, Value& condition, Value& yes, Value& no, BlockId& left, BlockId& right);
+	bool shift(Value result, const Type& type, Value& input);
 	bool step(InstId id, Value& input, uint64_t& polynomial, bool& inverted);
 	bool closed(TempId root);
 	bool fold(InstId root);
@@ -236,6 +237,34 @@ bool BitRecurrences::phi_arms(InstId id, Value& cond, Value& yes, Value& no, Blo
 	return true;
 }
 
+// A zero extension followed by a logical right shift and a truncation back
+// to the original type has the same result as the narrow shift.
+bool BitRecurrences::shift(Value result, const Type& type, Value& input)
+{
+	const Instruction* inst = definition(result);
+	if (inst == nullptr || inst->type != type)
+		return false;
+	const bool widened = inst->op == Opcode::Convert && static_cast<ConvertOp>(inst->sub) == ConvertOp::Trunc;
+	const Value shifted = widened ? inst->ops[0] : result;
+	const Instruction* operation = definition(shifted);
+	uint64_t amount;
+	if (!binary(operation, BinaryOp::UShr) || !literal(operation->ops[1], amount) || amount != 1)
+		return false;
+	input = operation->ops[0];
+	if (widened)
+	{
+		const Instruction* extension = definition(input);
+		if (extension == nullptr || extension->op != Opcode::Convert ||
+			static_cast<ConvertOp>(extension->sub) != ConvertOp::ZExt || convert_source_type(*extension) != type)
+			return false;
+		own(input);
+		own(shifted);
+		input = extension->ops[0];
+	}
+	own(result);
+	return true;
+}
+
 bool BitRecurrences::step(InstId id, Value& input, uint64_t& polynomial, bool& inverted)
 {
 	const Instruction& root = body_.instructions[id];
@@ -261,22 +290,15 @@ bool BitRecurrences::step(InstId id, Value& input, uint64_t& polynomial, bool& i
 		if (!literal(x->ops[0], polynomial))
 			return false;
 	}
-	const Instruction* a = definition(shifted);
-	const Instruction* b = definition(plain);
-	uint64_t first, second;
-	if (!binary(a, BinaryOp::UShr) || !binary(b, BinaryOp::UShr) || a->type != root.type || b->type != root.type ||
-		!(a->ops[0] == b->ops[0]) || !literal(a->ops[1], first) || first != 1 || !literal(b->ops[1], second) ||
-		second != 1)
+	Value plain_input;
+	if (!shift(shifted, root.type, input) || !shift(plain, root.type, plain_input) || !(input == plain_input))
 		return false;
-	input = a->ops[0];
 	bool true_bit;
 	if (!condition(cond, input, true_bit))
 		return false;
 	inverted = xor_true != true_bit;
 	own(id);
 	own(mixed);
-	own(plain);
-	own(shifted);
 	if (left != kNoId)
 		for (BlockId block : { left, right })
 			for (InstId i = body_.blocks[block].first; i != body_.blocks[block].last; i = body_.instructions[i].next)
@@ -469,13 +491,22 @@ bool BitRecurrences::run()
 	// Targets are fresh temporaries, so one substitution walk suffices.
 	// Keep the original graph/use counts intact throughout matching.
 	if (changed)
+	{
+		const Value taken = number(1);
 		for (BlockId b : body_.layout)
 			for (InstId i = body_.blocks[b].first; i != kNoId; i = body_.instructions[i].next)
+			{
+				// The matched phi arms are pure, and their results have no uses
+				// outside the replaced recurrence. Either arm can now be taken.
+				if (i < pool_.covered.size() && pool_.covered[i] && body_.instructions[i].op == Opcode::Branch)
+					body_.instructions[i].ops[0] = taken;
 				for_each_operand(body_, body_.instructions[i], [&](Value& value) {
 					if (value.is(ValueKind::Temp) && value.index < pool_.replacements.size() &&
 						pool_.replacements[value.index] != kNoId)
 						value = Value::temp(pool_.replacements[value.index]);
 				});
+			}
+	}
 	return changed || cleaned_;
 }
 
