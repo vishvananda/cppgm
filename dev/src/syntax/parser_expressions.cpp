@@ -1276,7 +1276,6 @@ Expr* Parser::parse_primary_expression()
 			literal = make<LiteralExpr>(ExprKind::Literal, start);
 		}
 		literal->spelling = token.spelling;
-		literal->token_form = false;
 		next();
 		return literal;
 	}

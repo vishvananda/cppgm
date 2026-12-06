@@ -78,7 +78,7 @@ struct LiteralExpr : Expr
 	// Dumped with its token kind (`literal TT_LITERAL:0`), as the course
 	// reference prints the lone-literal default of an unnamed `int`
 	// template parameter.
-	bool token_form;
+	bool token_form = false;
 	bool imaginary = false;
 	bool floating = false;
 	bool has_string_value = false;

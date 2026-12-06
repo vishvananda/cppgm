@@ -1238,17 +1238,20 @@ void AstDumper::operand(const Expr& expr)
 		const bool keywords = cast.type.size == 1 && cast.type[0].kind == DeclSpecKind::Keyword;
 		open("call-expression");
 		std::string type;
+		SyntaxRenderer renderer(type);
 		for (const DeclSpecifier& specifier : cast.type)
 		{
-			if (!type.empty())
+			if (!type.empty() && type.back() != ' ')
 				type += ' ';
 			if (specifier.kind == DeclSpecKind::Keyword)
 				type += TokenKindSpelling(specifier.keyword);
 			else if (specifier.kind == DeclSpecKind::Name)
-				type += RenderName(*specifier.name);
+				renderer.name(*specifier.name, false);
 			else
-				type += "decltype(" + RenderExpression(*specifier.operand) + ")";
+				renderer.specifier(specifier);
 		}
+		if (!type.empty() && type.back() == ' ')
+			type.pop_back();
 		line("id-expression", type);
 		if (cast.braced != nullptr)
 			expression(*cast.braced);

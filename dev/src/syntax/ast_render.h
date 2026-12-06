@@ -27,6 +27,7 @@ public:
 	void expression(const Expr& expr);
 	void template_arguments(const Slice<TemplateArgument>& arguments);
 	void declarator(const Declarator& declarator);
+	void specifier(const DeclSpecifier& specifier);
 	void specifiers(const Slice<DeclSpecifier>& specifiers);
 	void parameters(const ParameterClause& clause);
 	void function_qualifier(const FunctionQualifier& qualifier);
@@ -40,7 +41,6 @@ private:
 	void text(const char* text) { out_ += text; }
 	void identifier(const Identifier* identifier);
 	void component(const NameComponent& component, bool qualified);
-	void specifier(const DeclSpecifier& specifier);
 	void initializer(const Initializer& initializer);
 	void operand(const Expr& expr);
 	void selection(const SelectionExpr& expr);
