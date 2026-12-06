@@ -28,7 +28,8 @@ CONTROLS_RUN = CPPGM_CONTROL_NATIVE_APP="$(NATIVE_REFERENCE_APP)" \
 	perl ../scripts/compare_results_common.pl control_t ref my "$(CONTROL_TEST_ROOT)"
 
 SEMANTICS_RUN = CPPGM_APP_ARGS="--emit-semantics -x c" scripts/run_all_tests.pl
-AST_RUN = CPPGM_APP_ARGS="--emit-ast -x c -std=c17" scripts/run_all_tests.pl
+# Pin the AST target so built-in declarations do not vary with the host.
+AST_RUN = CPPGM_APP_ARGS="--emit-ast -x c -std=c17 --target=x86_64-linux-gnu" scripts/run_all_tests.pl
 TEXT_COMPARE = perl ../scripts/compare_results_common.pl text_t
 
 test: $(TEST_DEPS)
