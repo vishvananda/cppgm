@@ -8,7 +8,7 @@ An asterisk marks a result at least 10 commits behind main, or outside its histo
 |---|---|---|---|---|---|---|
 | Public programs | EPYC | AMD EPYC 9V74 80-Core Processor | [`fb7c0f3c4`](https://github.com/vishvananda/cppgm/commit/fb7c0f3c49e78888d85be07a1b7bc18f0a46dcae) | 2026-12-02T03:26:26Z | 7 commits | [Results](epyc/report.md) |
 | cppgm | EPYC | AMD EPYC 9V74 80-Core Processor | [`cebc59908`](https://github.com/vishvananda/cppgm/commit/cebc59908fc34cebd8df5bff4a28b5fb14820320) | 2026-11-28T00:09:56Z | 8 commits | [Results](epyc/self-build.md) |
-| index-cpp | EPYC | AMD EPYC 7763 64-Core Processor | [`187a6d5ff`](https://github.com/vishvananda/cppgm/commit/187a6d5ff7e981de3ed79821fc3d38606f5175db) | 2026-12-05T00:19:25Z | 4 commits | [Results](index-cpp/epyc/report.md) |
+| index-cpp | EPYC | AMD EPYC 7763 64-Core Processor | [`7168d7432`](https://github.com/vishvananda/cppgm/commit/7168d7432d2f4b6a49eb97a5e5077f339001dbc9) | 2026-12-06T01:58:13Z | 0 commits | [Results](index-cpp/epyc/report.md) |
 | simdjson | EPYC | AMD EPYC 7763 64-Core Processor | [`fb7c0f3c4`](https://github.com/vishvananda/cppgm/commit/fb7c0f3c49e78888d85be07a1b7bc18f0a46dcae) | 2026-12-02T03:26:26Z | 7 commits | [Results](simdjson/epyc/report.md) |
 | godot | EPYC | AMD EPYC 9V74 80-Core Processor | [`187a6d5ff`](https://github.com/vishvananda/cppgm/commit/187a6d5ff7e981de3ed79821fc3d38606f5175db) | 2026-12-05T00:19:25Z | 4 commits | [Results](godot/epyc/report.md) |
 | boost/o3 | EPYC | AMD EPYC 7763 64-Core Processor | [`c37fb6f9d`](https://github.com/vishvananda/cppgm/commit/c37fb6f9de8fa22d3ae66364951928f39bbd5e25) | 2026-11-27T16:56:52Z | 13 commits | [Results](boost/o3/epyc/report.md) |
