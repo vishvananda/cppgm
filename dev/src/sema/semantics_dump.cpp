@@ -1194,7 +1194,8 @@ void Printer::node(const Item& item, std::vector<Item>& stack)
 		header("conditional-expression", category, type);
 		end();
 		push(stack, conditional.else_expr, depth + 1);
-		push(stack, conditional.then_expr, depth + 1);
+		if (conditional.then_expr != nullptr)
+			push(stack, conditional.then_expr, depth + 1);
 		push(stack, conditional.condition, depth + 1);
 		return;
 	}
