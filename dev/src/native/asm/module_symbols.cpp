@@ -172,7 +172,7 @@ uint32_t ModuleSymbols::numeric_symbol()
 {
 	object::Symbol entry;
 	// A numbered label can name a position inside a function's unwind range.
-	entry.alternate_entry = target_ == Target::MacOS;
+	entry.alternate_entry = target_model::is_darwin(target_);
 	const uint32_t symbol = out_.add_symbol(entry);
 	type(symbol, object::SymbolType::None);
 	return symbol;

@@ -29,6 +29,11 @@ my $manifest = {objects => {}, programs => [], executables => {}};
 
 sub digest { return sha256_hex(read_bytes($_[0])); }
 
+sub replay_case {
+    my ($inputs, $commands) = @_;
+    eval { execute_macho($dir, $commands, $clang); 1 } or die "@{$inputs}: $@";
+}
+
 sub build_lowir_fixture {
     my ($test, $expect) = @_;
     my $stem = basename($test, '.t');
@@ -136,14 +141,14 @@ if ($mode eq 'build') {
         digest("$directory/$name") eq $expected->{sha256} or die "$name: checksum mismatch\n";
         copy("$directory/$name", "$dir/program") or die "copy $name: $!\n";
         chmod 0755, "$dir/program" or die "chmod $dir/program: $!\n";
-        execute_macho($dir, $expected->{commands} // [{exit => $expected->{exit}}], $clang);
+        replay_case([$name], $expected->{commands} // [{exit => $expected->{exit}}]);
     }
     for my $program (@{$manifest->{programs}}) {
         my @inputs = map { "$directory/$_" } @{$program->{inputs}};
         @inputs = macho_link_inputs($dir, $program->{archive_units}, @inputs);
         run_tool($dir, 0, 'xcrun', '--sdk', 'macosx', 'clang++', '-arch', 'arm64', '-mmacosx-version-min=11.0',
             @inputs, '-o', "$dir/program");
-        execute_macho($dir, $program->{commands} // [{exit => $program->{exit}}], $clang);
+        replay_case($program->{inputs}, $program->{commands} // [{exit => $program->{exit}}]);
     }
     print "Native macOS replay passed\n";
 } else {
