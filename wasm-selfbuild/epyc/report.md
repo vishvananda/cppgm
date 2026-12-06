@@ -4,11 +4,11 @@ cppgm and Clang each build `cppgm` for WASI. Both WASI compilers then rebuild `c
 
 | Measurement | cppgm | Clang | Speedup |
 |---|---:|---:|---:|
-| Build the WASI compiler, CPU | 179.9 s | 1137.8 s | 6.33× |
-| Build the WASI compiler, elapsed | 97.9 s | 578.0 s | 5.91× |
-| Rebuild with the WASI compiler, CPU | 283.1 s | 294.8 s | 1.041× |
-| Rebuild with the WASI compiler, elapsed | 149.9 s | 155.6 s | 1.039× |
+| Build the WASI compiler, CPU | 190.5 s | 1160.0 s | 6.09× |
+| Build the WASI compiler, elapsed | 103.1 s | 589.3 s | 5.72× |
+| Rebuild with the WASI compiler, CPU | 287.5 s | 303.3 s | 1.055× |
+| Rebuild with the WASI compiler, elapsed | 152.0 s | 159.9 s | 1.052× |
 
 The build is one observation. The rebuild is the median of 3 paired ABBA blocks.
 
-CPU: AMD EPYC 9V74 80-Core Processor. [Raw CI observations](https://github.com/vishvananda/cppgm/actions/runs/47459030361).
+CPU: AMD EPYC 9V74 80-Core Processor. [Raw CI observations](https://github.com/vishvananda/cppgm/actions/runs/47600946173).
