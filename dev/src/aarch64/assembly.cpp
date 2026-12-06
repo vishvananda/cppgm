@@ -298,9 +298,13 @@ static void assembly_stack_depths(const native::InlineAssemblyModule& module, co
 		throw AArch64Error("unwinding assembly requires contiguous instructions in its code section");
 	std::vector<uint8_t> external(count, 0);
 	for (const auto& relocation : text.relocations)
+	{
+		if (relocation.type == Call26 && module.object.symbols.at(relocation.symbol).section == module.text)
+			throw AArch64Error("unwinding assembly call requires a target outside its template");
 		if (relocation.type == Call26 || relocation.type == Jump26 || relocation.type == CondBranch19 ||
 			relocation.type == TestBranch14)
 			external.at(relocation.offset / 4) = 1;
+	}
 	depths.assign(count + 1, kNoId);
 	std::vector<uint32_t> work;
 	const auto enter = [&](int64_t index, int64_t depth) {
