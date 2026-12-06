@@ -759,6 +759,7 @@ void finish_function(Program& program, SymbolId symbol, OptimizerStats& stats, c
 	context.unwritten = &unwritten;
 	context.sealed = &sealed;
 	context.bit_tables = options.level >= 3 ? &bit_tables : nullptr;
+	context.return_table_names = &return_table_names;
 	context.float_selects = options.level >= 3;
 	enable_verify(context, options);
 	// Code entries: only the loops that hold none rotate (an interpreter's
@@ -836,6 +837,16 @@ void finish_function(Program& program, SymbolId symbol, OptimizerStats& stats, c
 		RUN_PASS(hoist_loop_invariants);
 		changed = true;
 	}
+	if (options.level >= 3 && had_loops && !options.minimize_size && RUN_PASS(form_byte_result_tables))
+	{
+		nounwind.resize(program.symbols.size(), 0);
+		unwritten.resize(program.symbols.size(), 0);
+		RUN_PASS(cleanup_cfg);
+		RUN_PASS(remove_dead_code);
+		RUN_PASS(simplify_values);
+		RUN_PASS(hoist_loop_invariants);
+		changed = true;
+	}
 	if (options.level >= 3 && options.vectorize && RUN_PASS(pack_block_lanes))
 	{
 		RUN_PASS(simplify_values);
@@ -890,7 +901,6 @@ void finish_function(Program& program, SymbolId symbol, OptimizerStats& stats, c
 		RUN_PASS(remove_dead_code);
 		changed = true;
 	}
-	context.return_table_names = &return_table_names;
 	if (options.level >= 3 && !options.minimize_size && copies_code(context) &&
 		program.target == target_model::Target::Linux && RUN_PASS(guard_sparse_switches))
 	{

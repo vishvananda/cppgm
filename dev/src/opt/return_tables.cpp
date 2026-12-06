@@ -3,6 +3,7 @@
 #include <string>
 
 #include "lowir/builder.h"
+#include "opt/bit_recurrences.h"
 #include "opt/passes.h"
 #include "opt/scalar_fold.h"
 
@@ -50,6 +51,162 @@ struct PhiTable
 	bool powers, byte, nonnull;
 };
 
+// A chain of byte range tests and scalar adjustments. The one dynamic
+// operand has only 256 values, so the scalar folder can evaluate the same
+// expression the machine would run for every possible input.
+const unsigned kByteExpressionNodes = 28;
+const uint8_t kByteLiteral = 255;
+
+struct ByteOperand
+{
+	Constant literal;
+	uint8_t index; // Zero is the byte input.
+};
+
+struct ByteNode
+{
+	InstId inst;
+	ByteOperand operands[3];
+};
+
+using ByteValues = std::array<uint8_t, 256>;
+using ByteEvaluation = std::array<Constant, kByteExpressionNodes + 1>;
+
+struct ByteExpression
+{
+	explicit ByteExpression(const FunctionBody& function) : body(function) {}
+	const FunctionBody& body;
+	Value input = Value::none();
+	std::array<ByteNode, kByteExpressionNodes> nodes;
+	unsigned size = 0;
+	bool collect(Value value, ByteOperand& operand, unsigned depth = 0);
+	bool evaluate(const ByteNode& node, ByteEvaluation& computed, Constant& out) const;
+	bool evaluate_byte(uint32_t byte, ByteEvaluation& computed) const;
+};
+
+const Constant& byte_value(const ByteOperand& operand, const ByteEvaluation& computed)
+{
+	return operand.index == kByteLiteral ? operand.literal : computed[operand.index];
+}
+
+unsigned byte_expression_operands(const Instruction& inst)
+{
+	if (!inst.type.is_integer())
+		return 0;
+	switch (inst.op)
+	{
+	case Opcode::Select:
+		return 3;
+	case Opcode::Compare:
+		return 2;
+	case Opcode::Binary:
+	{
+		const auto op = static_cast<BinaryOp>(inst.sub);
+		return op == BinaryOp::Add || op == BinaryOp::Sub || op == BinaryOp::UShr ? 2 : 0;
+	}
+	case Opcode::Copy:
+	case Opcode::Convert:
+		return 1;
+	default:
+		return 0;
+	}
+}
+
+bool ByteExpression::collect(Value value, ByteOperand& operand, unsigned depth)
+{
+	if (value.is(ValueKind::Integer))
+	{
+		operand.index = kByteLiteral;
+		return literal_constant(body, value, operand.literal);
+	}
+	if (!value.is(ValueKind::Temp) || depth == 16)
+		return false;
+	const Temp& temp = body.temps[value.index];
+	const InstId id = temp.def;
+	const unsigned operands = id == kNoId ? 0 : byte_expression_operands(body.instructions[id]);
+	if (operands == 0)
+	{
+		if (temp.type.kind() != TypeKind::U8 || (!input.is(ValueKind::None) && !(input == value)))
+			return false;
+		input = value;
+		operand.index = 0;
+		return true;
+	}
+	for (unsigned i = 0; i < size; ++i)
+		if (nodes[i].inst == id)
+		{
+			operand.index = static_cast<uint8_t>(i + 1);
+			return true;
+		}
+	ByteNode node{};
+	node.inst = id;
+	for (unsigned k = 0; k < operands; ++k)
+		if (!collect(body.instructions[id].ops[k], node.operands[k], depth + 1))
+			return false;
+	if (size == nodes.size())
+		return false;
+	nodes[size++] = node;
+	operand.index = static_cast<uint8_t>(size);
+	return true;
+}
+
+bool ByteExpression::evaluate(const ByteNode& node, ByteEvaluation& computed, Constant& out) const
+{
+	const Instruction& inst = body.instructions[node.inst];
+	const Constant& a = byte_value(node.operands[0], computed);
+	switch (inst.op)
+	{
+	case Opcode::Copy:
+		return fold_copy(inst.type, a, out);
+	case Opcode::Convert:
+		return fold_convert(static_cast<ConvertOp>(inst.sub), inst.type, convert_source_type(inst), a, out);
+	case Opcode::Binary:
+		return fold_binary(static_cast<BinaryOp>(inst.sub), inst.type, a, byte_value(node.operands[1], computed), out);
+	case Opcode::Compare:
+		return fold_compare(
+			static_cast<ComparePredicate>(inst.sub), inst.type, a, byte_value(node.operands[1], computed), out);
+	case Opcode::Select:
+		out = byte_value(node.operands[a.bits.low == 0 && a.bits.high == 0 ? 2 : 1], computed);
+		return true;
+	default:
+		return false;
+	}
+}
+
+bool ByteExpression::evaluate_byte(uint32_t byte, ByteEvaluation& computed) const
+{
+	computed[0] = integer_constant(Type::scalar(TypeKind::U8), integer_literal(byte));
+	for (unsigned i = 0; i < size; ++i)
+		if (!evaluate(nodes[i], computed, computed[i + 1]))
+			return false;
+	return true;
+}
+
+struct ByteTable
+{
+	ByteValues values;
+	SymbolId symbol;
+};
+
+struct ByteTables
+{
+	std::array<ByteTable, 4> entries;
+	unsigned size = 0;
+};
+
+struct ByteDispatch
+{
+	BlockId head, split, join;
+	InstId split_phi, join_phi;
+};
+
+struct ByteDecision
+{
+	BlockId block;
+	ByteOperand condition;
+	int result[2]; // -1 continues to the next test.
+};
+
 class ReturnTables
 {
 public:
@@ -57,6 +214,7 @@ public:
 	bool run();
 	bool run_phi();
 	bool run_sparse_dispatch();
+	bool run_byte_expressions();
 
 private:
 	bool returned(BlockId block, Result& result) const;
@@ -71,10 +229,21 @@ private:
 	bool partition_phi(BlockId from, const Instruction& term, Type selector, BlockId join, InstId phi,
 		const std::vector<PhiIncoming>& inputs);
 	void rewrite_phi_table(const Instruction& term, const PhiTable& facts);
-	SymbolId table(const std::vector<uint64_t>& values, Type type);
+	template<class Cells>
+	SymbolId table(const Cells& values, Type type);
 	void rewrite(BlockId block, const Instruction& term, Type selector, uint64_t first,
 		const std::vector<uint64_t>& values, const Result& result);
 	Value emit(BlockId block, InstId& after, Instruction inst, Type result);
+	bool byte_expression(BlockId block, InstId terminal, ByteExpression& expression, ByteValues& values);
+	void rewrite_byte_expression(BlockId block, InstId terminal, Value input, SymbolId symbol);
+	bool byte_dispatch(BlockId head, BlockId split, ByteTables& tables);
+	unsigned byte_decisions(
+		const ByteDispatch& dispatch, ByteExpression& expression, std::array<ByteDecision, 6>& decisions);
+	int byte_branch_result(const ByteDispatch& dispatch, BlockId from, BlockId target);
+	bool byte_dispatch_sum(const ByteDispatch& dispatch, const std::array<ByteDecision, 6>& decisions, unsigned count,
+		ByteExpression& expression, ByteOperand& addend);
+	Value emit_byte_address(BlockId block, InstId& after, Value input, SymbolId symbol, uint32_t location);
+	SymbolId intern_byte_table(ByteTables& tables, const ByteValues& values);
 	Value number(uint64_t bits) { return integer_value(b_, integer_literal(static_cast<int64_t>(bits))); }
 
 	FunctionContext& c_;
@@ -145,7 +314,8 @@ bool ReturnTables::available(Value value, BlockId block)
 	return origin != kNoId && c_.ensure_cfg().dominates(origin, block);
 }
 
-SymbolId ReturnTables::table(const std::vector<uint64_t>& values, Type type)
+template<class Cells>
+SymbolId ReturnTables::table(const Cells& values, Type type)
 {
 	uint32_t& ordinal = *c_.return_table_names;
 	NameId name;
@@ -844,6 +1014,305 @@ bool ReturnTables::run_sparse_dispatch()
 	return changed;
 }
 
+bool ReturnTables::byte_expression(BlockId block, InstId terminal, ByteExpression& expression, ByteValues& values)
+{
+	const TempId result = b_.instructions[terminal].result;
+	ByteOperand output{};
+	if (!expression.collect(Value::temp(result), output) || expression.input.is(ValueKind::None) ||
+		expression.size < 10)
+		return false;
+	// Only charge instructions the lookup makes dead. A byte input shared
+	// by other classification chains is allowed.
+	const auto& uses = c_.entry_uses(form_byte_result_tables);
+	std::array<uint8_t, kByteExpressionNodes + 1> removed_reads{};
+	unsigned dead = 0;
+	for (unsigned n = expression.size; n-- != 0;)
+	{
+		const ByteNode& node = expression.nodes[n];
+		const Instruction& inst = b_.instructions[node.inst];
+		if (inst.result != result && uses[inst.result] != removed_reads[n + 1])
+			continue;
+		++dead;
+		for (unsigned k = 0; k < byte_expression_operands(inst); ++k)
+			if (node.operands[k].index != kByteLiteral)
+				++removed_reads[node.operands[k].index];
+	}
+	if (dead < 8)
+		return false;
+	const Cfg& cfg = c_.ensure_cfg_light();
+	if (!cfg.reachable(block) || (cfg.flags[block] & (BF_EH | BF_HANDLER)))
+		return false;
+	ByteEvaluation computed;
+	for (uint32_t byte = 0; byte < values.size(); ++byte)
+	{
+		if (!expression.evaluate_byte(byte, computed))
+			return false;
+		values[byte] = static_cast<uint8_t>(byte_value(output, computed).bits.low);
+	}
+	return true;
+}
+
+Value ReturnTables::emit_byte_address(BlockId block, InstId& after, Value input, SymbolId symbol, uint32_t location)
+{
+	const Type index_type = Type::scalar(TypeKind::I64);
+	Instruction extend = make_instruction(Opcode::Convert, index_type);
+	extend.sub = static_cast<uint8_t>(ConvertOp::ZExt);
+	set_convert_source_type(extend, Type::scalar(TypeKind::U8));
+	extend.location = location;
+	extend.ops[0] = input;
+	const Value offset = emit(block, after, extend, index_type);
+	Instruction addr = make_instruction(Opcode::Addr, b_.pointer_type());
+	addr.ops[0] = Value::symbol(symbol);
+	addr.location = location;
+	const Value base = emit(block, after, addr, addr.type);
+	Instruction index = make_instruction(Opcode::Index, Type::scalar(TypeKind::U8));
+	index.ops[0] = base;
+	index.ops[1] = offset;
+	index.location = location;
+	return emit(block, after, index, b_.pointer_type());
+}
+
+void ReturnTables::rewrite_byte_expression(BlockId block, InstId terminal, Value input, SymbolId symbol)
+{
+	const Instruction original = b_.instructions[terminal];
+	InstId after = previous_in_block(b_, block, terminal);
+	const Value address = emit_byte_address(block, after, input, symbol, original.location);
+	Instruction load = make_instruction(Opcode::Load, original.type);
+	load.ops[0] = address;
+	load.result = original.result;
+	load.next = original.next;
+	load.location = original.location;
+	b_.instructions[terminal] = load;
+}
+
+SymbolId ReturnTables::intern_byte_table(ByteTables& tables, const ByteValues& values)
+{
+	for (unsigned i = 0; i < tables.size; ++i)
+		if (tables.entries[i].values == values)
+			return tables.entries[i].symbol;
+	if (c_.bit_tables->remaining < values.size() || tables.size == tables.entries.size())
+		return kNoId;
+	const SymbolId symbol = table(values, Type::scalar(TypeKind::U8));
+	tables.entries[tables.size++] = ByteTable{ values, symbol };
+	c_.bit_tables->remaining -= static_cast<uint32_t>(values.size());
+	return symbol;
+}
+
+int ReturnTables::byte_branch_result(const ByteDispatch& dispatch, BlockId from, BlockId target)
+{
+	Value value = phi_incoming(
+		b_, b_.instructions[dispatch.join_phi], target == dispatch.split ? dispatch.split : from);
+	if (target == dispatch.split && value == Value::temp(b_.instructions[dispatch.split_phi].result))
+		value = phi_incoming(b_, b_.instructions[dispatch.split_phi], from);
+	return value.is(ValueKind::Integer) ? static_cast<uint8_t>(b_.literals[value.index].low) : -1;
+}
+
+// An acyclic sequence of comparisons can choose one constant through a
+// shared phi block or directly at its merge. No arm performs other work.
+unsigned ReturnTables::byte_decisions(
+	const ByteDispatch& dispatch, ByteExpression& expression, std::array<ByteDecision, 6>& decisions)
+{
+	const Cfg& cfg = c_.ensure_cfg_light();
+	const auto& uses = c_.entry_uses(form_byte_result_tables);
+	BlockId block = dispatch.head;
+	for (unsigned n = 0; n < decisions.size(); ++n)
+	{
+		const InstId last = b_.blocks[block].last;
+		if (last == kNoId || b_.instructions[last].op != Opcode::Branch || (cfg.flags[block] & (BF_EH | BF_HANDLER)))
+			return 0;
+		const Instruction& term = b_.instructions[last];
+		if (!term.ops[0].is(ValueKind::Temp))
+			return 0;
+		if (block != dispatch.head)
+		{
+			const InstId first = b_.blocks[block].first;
+			const Instruction& cmp = b_.instructions[first];
+			if (cfg.pred_count(block) != 1 || cmp.op != Opcode::Compare || cmp.next != last ||
+				term.ops[0].index != cmp.result || uses[cmp.result] != 1)
+				return 0;
+		}
+		ByteDecision& test = decisions[n];
+		test.block = block;
+		if (!expression.collect(term.ops[0], test.condition))
+			return 0;
+		BlockId next = kNoId;
+		for (unsigned side = 0; side < 2; ++side)
+		{
+			const BlockId dest = term.ops[side + 1].index;
+			if (dest == dispatch.split || dest == dispatch.join)
+			{
+				test.result[side] = byte_branch_result(dispatch, block, dest);
+				if (test.result[side] < 0)
+					return 0;
+			}
+			else
+			{
+				if (next != kNoId || dest == dispatch.head)
+					return 0;
+				test.result[side] = -1;
+				next = dest;
+			}
+		}
+		if (next == kNoId)
+			return n + 1;
+		block = next;
+	}
+	return 0;
+}
+
+// The same byte can also supply an addend applied to the selected constant
+// (for example, a character code plus the offset for its range). Include
+// that adjustment only when every route to the merge uses this lookup.
+bool ReturnTables::byte_dispatch_sum(const ByteDispatch& dispatch, const std::array<ByteDecision, 6>& decisions,
+	unsigned count, ByteExpression& expression, ByteOperand& addend)
+{
+	const Instruction& phi = b_.instructions[dispatch.join_phi];
+	const Instruction& sum = b_.instructions[phi.next];
+	if (sum.op != Opcode::Binary || sum.type != phi.type || sum.sub != static_cast<uint8_t>(BinaryOp::Add) ||
+		c_.entry_uses(form_byte_result_tables)[phi.result] != 1)
+		return false;
+	const Value choice = Value::temp(phi.result);
+	const Value other = sum.ops[0] == choice ? sum.ops[1] : sum.ops[1] == choice ? sum.ops[0] : Value::none();
+	const Cfg& cfg = c_.ensure_cfg_light();
+	for (BlockId target : { dispatch.split, dispatch.join })
+		for (uint32_t k = cfg.pred_first[target]; k < cfg.pred_first[target + 1]; ++k)
+		{
+			const BlockId from = cfg.preds[k];
+			if (target == dispatch.join && from == dispatch.split)
+				continue;
+			if (std::none_of(decisions.begin(), decisions.begin() + count,
+					[&](const ByteDecision& decision) { return decision.block == from; }))
+				return false;
+		}
+	const unsigned saved = expression.size;
+	if (expression.collect(other, addend))
+		return true;
+	expression.size = saved;
+	return false;
+}
+
+bool ReturnTables::byte_dispatch(BlockId head, BlockId split, ByteTables& tables)
+{
+	const InstId split_phi = b_.blocks[split].first;
+	const InstId split_end = b_.blocks[split].last;
+	if (head == split || split_phi == kNoId || b_.instructions[split_phi].op != Opcode::Phi ||
+		b_.instructions[split_phi].next != split_end || b_.instructions[split_end].op != Opcode::Jump)
+		return false;
+	const Cfg& cfg = c_.ensure_cfg_light();
+	if (!cfg.reachable(head) || cfg.pred_count(split) < 2 || (cfg.flags[split] & (BF_EH | BF_HANDLER)))
+		return false;
+	const BlockId join = b_.instructions[split_end].ops[0].index;
+	if (join == head || join == split || (cfg.flags[join] & (BF_EH | BF_HANDLER)))
+		return false;
+	const InstId join_phi = b_.blocks[join].first;
+	if (join_phi == kNoId)
+		return false;
+	const Instruction phi = b_.instructions[join_phi];
+	std::array<Value, 16> incoming;
+	if (phi.op != Opcode::Phi || phi.type.kind() != TypeKind::U8 || phi.extra_count > incoming.size() - 2 ||
+		phi.next == kNoId || b_.instructions[phi.next].op == Opcode::Phi ||
+		!(phi_incoming(b_, phi, split) == Value::temp(b_.instructions[split_phi].result)) ||
+		c_.entry_uses(form_byte_result_tables)[b_.instructions[split_phi].result] != 1)
+		return false;
+	const ByteDispatch dispatch{ head, split, join, split_phi, join_phi };
+	ByteExpression expression(b_);
+	std::array<ByteDecision, 6> decisions;
+	const unsigned count = byte_decisions(dispatch, expression, decisions);
+	if (count < 3 || expression.input.is(ValueKind::None) || !available(expression.input, head))
+		return false;
+	ByteOperand addend{};
+	const bool includes_sum = byte_dispatch_sum(dispatch, decisions, count, expression, addend);
+	ByteValues values;
+	ByteEvaluation computed;
+	for (uint32_t byte = 0; byte < values.size(); ++byte)
+	{
+		if (!expression.evaluate_byte(byte, computed))
+			return false;
+		for (unsigned n = 0; n < count; ++n)
+		{
+			const Constant& condition = byte_value(decisions[n].condition, computed);
+			const int result = decisions[n].result[condition.bits.low == 0 && condition.bits.high == 0 ? 1 : 0];
+			if (result >= 0)
+			{
+				const uint64_t extra = includes_sum ? byte_value(addend, computed).bits.low : 0;
+				values[byte] = static_cast<uint8_t>(static_cast<uint64_t>(result) + extra);
+				break;
+			}
+		}
+	}
+	const SymbolId symbol = intern_byte_table(tables, values);
+	if (symbol == kNoId)
+		return false;
+	const InstId terminal = b_.blocks[head].last;
+	const uint32_t location = b_.instructions[terminal].location;
+	InstId after = previous_in_block(b_, head, terminal);
+	Instruction load = make_instruction(Opcode::Load, phi.type);
+	load.ops[0] = emit_byte_address(head, after, expression.input, symbol, location);
+	load.location = location;
+	const Value result = emit(head, after, load, phi.type);
+	std::copy_n(b_.operands.begin() + phi.extra_first, phi.extra_count, incoming.begin());
+	incoming[phi.extra_count] = Value::block(head);
+	incoming[phi.extra_count + 1] = result;
+	b_.instructions[join_phi].extra_first = append_operands(b_, incoming.data(), phi.extra_count + 2);
+	b_.instructions[join_phi].extra_count = phi.extra_count + 2;
+	if (includes_sum)
+	{
+		Instruction& sum = b_.instructions[phi.next];
+		sum.op = Opcode::Copy;
+		sum.sub = sum.flags = 0;
+		sum.ops[0] = Value::temp(phi.result);
+		sum.ops[1] = Value::none();
+	}
+	remove_phi_incoming(b_, split, head);
+	Instruction jump = make_instruction(Opcode::Jump, Type::scalar(TypeKind::Void));
+	jump.ops[0] = Value::block(join);
+	jump.location = location;
+	b_.instructions[terminal] = jump;
+	c_.invalidate_cfg();
+	return true;
+}
+
+bool ReturnTables::run_byte_expressions()
+{
+	std::vector<std::pair<BlockId, InstId>> candidates;
+	for (BlockId block : b_.layout)
+		for (InstId i = b_.blocks[block].first; i != kNoId; i = b_.instructions[i].next)
+			if (b_.instructions[i].op == Opcode::Select && b_.instructions[i].type.kind() == TypeKind::U8)
+				candidates.emplace_back(block, i);
+	ByteTables tables;
+	std::vector<uint8_t> covered;
+	ByteValues values;
+	ByteExpression expression(b_);
+	for (auto candidate = candidates.rbegin(); candidate != candidates.rend(); ++candidate)
+	{
+		const BlockId block = candidate->first;
+		const InstId id = candidate->second;
+		expression.input = Value::none();
+		expression.size = 0;
+		if ((!covered.empty() && covered[id]) || !byte_expression(block, id, expression, values))
+			continue;
+		const SymbolId symbol = intern_byte_table(tables, values);
+		if (symbol == kNoId)
+			continue;
+		if (covered.empty())
+			covered.assign(b_.instructions.size(), 0);
+		for (unsigned i = 0; i < expression.size; ++i)
+			covered[expression.nodes[i].inst] = 1;
+		rewrite_byte_expression(block, id, expression.input, symbol);
+	}
+	bool changed = !covered.empty();
+	for (BlockId block : b_.layout)
+	{
+		const InstId last = b_.blocks[block].last;
+		if (last == kNoId || b_.instructions[last].op != Opcode::Branch)
+			continue;
+		const Instruction term = b_.instructions[last];
+		changed = byte_dispatch(block, term.ops[1].index, tables) || byte_dispatch(block, term.ops[2].index, tables) ||
+			changed;
+	}
+	return changed;
+}
+
 } // namespace
 
 bool form_phi_result_tables(FunctionContext& context)
@@ -860,6 +1329,13 @@ bool form_return_tables(FunctionContext& context)
 		return false;
 	ReturnTables pass(context);
 	return pass.run();
+}
+
+bool form_byte_result_tables(FunctionContext& context)
+{
+	if (context.return_table_names == nullptr || context.bit_tables == nullptr)
+		return false;
+	return ReturnTables(context).run_byte_expressions();
 }
 
 bool guard_sparse_switches(FunctionContext& context)
