@@ -405,9 +405,9 @@ int main(int argc, char** argv)
 		limit();
 	if (strcmp(argv[4], "wide") == 0 || is("bad-wide-classes"))
 	{
-		wide_identity("ext_ymm", CPPGM_CLASSES_SSE256, OBJECT(32, 5));
+		wide_identity("ext_ymm", CPPGM_CLASS_SSE256, OBJECT(32, 5));
 		if (!is("bad-wide-classes"))
-			wide_identity("ext_zmm", CPPGM_CLASSES_SSE512, OBJECT(64, 6));
+			wide_identity("ext_zmm", CPPGM_CLASS_SSE512, OBJECT(64, 6));
 	}
 	if (bad != NULL)
 	{

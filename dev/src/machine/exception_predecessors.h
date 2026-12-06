@@ -35,7 +35,7 @@ bool exception_predecessors(const lowir::FunctionBody& body, const ExceptionAnal
 				continue;
 			const auto op = body.instructions[i].op;
 			uint32_t to = lowir::kNoId;
-			if (op == lowir::Opcode::Call && site - 1 < landing.size())
+			if ((op == lowir::Opcode::Call || op == lowir::Opcode::Asm) && site - 1 < landing.size())
 				to = landing[site - 1];
 			else if ((op == lowir::Opcode::Resume || op == lowir::Opcode::Jump) &&
 				site != ExceptionAnalysis::kResumeTerminal)

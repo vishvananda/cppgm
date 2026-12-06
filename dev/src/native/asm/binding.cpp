@@ -42,6 +42,97 @@ unsigned width(lowir::Type type)
 	return std::max(8u, lowir::integer_bits(type.kind()));
 }
 
+bool register_operand(const assembly::Operand& operand, unsigned number)
+{
+	return operand.kind == assembly::OperandKind::Register && operand.reg.bank == RegisterBank::Gpr &&
+		operand.reg.number == number;
+}
+
+int64_t stack_change(const assembly::Instruction& inst)
+{
+	const auto& name = inst.mnemonic;
+	const auto& ops = inst.operands;
+	if (ops.size() == 2 && register_operand(ops[0], RSP) && ops[0].reg.bits == 64 &&
+		ops[1].kind == assembly::OperandKind::Immediate && ops[1].immediate <= INT32_MAX)
+	{
+		if (name == "sub" || name == "subq")
+			return ops[1].immediate;
+		if (name == "add" || name == "addq")
+			return -static_cast<int64_t>(ops[1].immediate);
+	}
+	for (const auto& operand : ops)
+		if (register_operand(operand, RSP) || register_operand(operand, RBP))
+			unsupported("unwinding assembly with an untracked stack or frame register operation");
+	if (name == "push" || name == "pushq" || name == "pop" || name == "popq")
+	{
+		if (ops.size() != 1 || (ops[0].bits != 0 && ops[0].bits != 64) ||
+			(ops[0].kind == assembly::OperandKind::Register && ops[0].reg.bits != 64))
+			unsupported("unwinding assembly with a non-word stack operation");
+		return name[1] == 'u' ? 8 : -8;
+	}
+	if (name.compare(0, 3, "ret") == 0 || name.compare(0, 4, "iret") == 0 || name == "enter" || name == "leave" ||
+		name.compare(0, 4, "push") == 0 || name.compare(0, 3, "pop") == 0)
+		unsupported("unwinding assembly with an untracked stack instruction");
+	return 0;
+}
+
+// Compute the additional stack depth at each inline call from the already
+// parsed template. Every edge into a local label must agree on that depth.
+void plan_unwinding_calls(AssemblyPlan& plan, const lowir::AssemblyTemplate& definition)
+{
+	const auto& instructions = plan.instructions;
+	std::vector<int64_t> depth(instructions.size() + 1, -1);
+	std::vector<uint32_t> work;
+	auto enter = [&](uint32_t i, int64_t stack) {
+		if (stack < 0 || stack > INT32_MAX || (i == instructions.size() && stack != 0))
+			unsupported("unwinding assembly with an unbalanced stack");
+		if (depth[i] == -1)
+		{
+			depth[i] = stack;
+			if (i < instructions.size())
+				work.push_back(i);
+		}
+		else if (depth[i] != stack)
+			unsupported("unwinding assembly with conflicting stack depths");
+	};
+	enter(0, 0);
+	for (size_t next = 0; next < work.size(); ++next)
+	{
+		const uint32_t i = work[next];
+		const auto& inst = instructions[i];
+		const auto& name = inst.mnemonic;
+		const int64_t stack = depth[i];
+		if (inst.data)
+			unsupported("unwinding assembly with executable data");
+		if (inst.label || inst.alignment)
+		{
+			enter(i + 1, stack);
+			continue;
+		}
+		if (name == "call" || name == "callq")
+		{
+			if (inst.operands.size() != 1 || inst.operands[0].kind == assembly::OperandKind::Label ||
+				(stack & 15) != 0 || (definition.properties & AP_STACK) == 0)
+				unsupported("unwinding assembly call requires an ABI call and an aligned stack");
+			plan.unwind_calls.push_back({ i, static_cast<uint32_t>(stack) });
+		}
+		if (!name.empty() && (name[0] == 'j' || name.compare(0, 4, "loop") == 0))
+		{
+			if (inst.operands.size() != 1 || inst.operands[0].kind != assembly::OperandKind::Label ||
+				inst.operands[0].external_label || inst.operands[0].label >= instructions.size())
+				unsupported("unwinding assembly with a nonlocal jump");
+			enter(inst.operands[0].label, stack);
+			if (name == "jmp" || name == "jmpq")
+				continue;
+		}
+		enter(i + 1, stack + stack_change(inst));
+	}
+	std::sort(plan.unwind_calls.begin(), plan.unwind_calls.end(),
+		[](const AssemblyPlan::UnwindCall& a, const AssemblyPlan::UnwindCall& b) {
+			return a.instruction < b.instruction;
+		});
+}
+
 void expand_symbol(std::string& source, std::vector<assembly::SymbolUse>& symbols, SymbolReference reference,
 	Dialect dialect, bool immediate, bool memory, unsigned address_bits)
 {
@@ -237,14 +328,17 @@ std::shared_ptr<const AssemblyPlan> bind_assembly(const lowir::AssemblyModule& m
 	std::shared_ptr<AssemblyPlan> plan = prepare_assembly_source(
 		module, id, body, arguments, source, symbols, labels, kernel_memory);
 	const lowir::AssemblyTemplate& definition = module.templates[id];
-	if ((definition.properties & AP_UNWIND) != 0)
-		unsupported("unwinding inline assembly");
+	plan->may_unwind = (definition.properties & AP_UNWIND) != 0;
+	if (plan->may_unwind && target != Target::Linux)
+		unsupported("unwinding x86 inline assembly requires Linux x86-64");
 	try
 	{
 		auto expander = environment.snapshot(definition.environment);
 		auto lines = expander.expand(assembly::module_lines(source, symbols, labels));
 		if (inline_has_sections(lines))
 		{
+			if (plan->may_unwind)
+				unsupported("unwinding assembly with separate sections");
 			if (target != Target::Linux && !target_model::is_i386(target))
 				unsupported("inline assembly sections require ELF");
 			plan->module = build_inline_module(lines, definition.dialect, target, code16gcc);
@@ -267,8 +361,13 @@ std::shared_ptr<const AssemblyPlan> bind_assembly(const lowir::AssemblyModule& m
 			syntax.code16gcc = code16gcc;
 			plan->instructions = assembly::parse(
 				expanded.text, definition.dialect, expanded.symbols, expanded.labels, nullptr, &syntax);
+			if (plan->may_unwind)
+				plan_unwinding_calls(*plan, definition);
+			if (!plan->unwind_calls.empty())
+				plan->writes |= kCallerSavedGprs | kAllXmms;
 			if (syntax.named_externals && inline_has_symbol_names(plan->instructions))
-				plan->module = build_inline_module(plan->instructions, target);
+				plan->module = build_inline_module(plan->instructions, target,
+					plan->unwind_calls.empty() ? nullptr : &plan->module_instruction_positions);
 		}
 	}
 	catch (const assembly::AssemblyError& error)

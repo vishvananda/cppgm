@@ -24,8 +24,9 @@ public:
 	void end_raw();
 	void declare(const assembly::ModuleLine& line);
 	void append(const assembly::ModuleLine& line);
-	void append(std::vector<assembly::Instruction>& instructions);
+	void append(std::vector<assembly::Instruction>& instructions, std::vector<uint32_t>* positions = nullptr);
 	void expand(assembly::ModuleExpander& expander, const std::vector<assembly::ModuleLine>& lines);
+	void track_stack(std::vector<int32_t>* changes) { stack_changes_ = changes; }
 	void finish(std::vector<ModuleSubsection>* inline_subsections = nullptr);
 
 private:
@@ -40,7 +41,7 @@ private:
 	uint32_t queue_literal(const aarch64::AssemblyWord& instruction, uint64_t site);
 	void finish_subsections(std::vector<ModuleSubsection>* retained);
 	void append_aarch64(const std::string& name, assembly::ModuleCursor& cursor);
-	void emit_instructions(std::vector<assembly::Instruction>& instructions);
+	void emit_instructions(std::vector<assembly::Instruction>& instructions, std::vector<uint32_t>* output = nullptr);
 	bool directive(const std::string& name, assembly::ModuleCursor& cursor);
 	void section(const std::string& name, object::SectionKind kind, uint32_t merge_size = 0, bool merge_strings = false,
 		bool note = false, bool inherit = false);
@@ -71,6 +72,7 @@ private:
 	ModuleUnwind unwind_;
 	assembly::Syntax syntax_;
 	aarch64::AssemblyFeatures aarch64_features_;
+	std::vector<int32_t>* stack_changes_ = nullptr;
 	struct Literal
 	{
 		uint32_t symbol;

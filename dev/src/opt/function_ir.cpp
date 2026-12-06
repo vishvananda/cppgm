@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <string>
 
+#include "lowir/assembly.h"
 #include "lowir/builder.h"
 #include "lowir/literals.h"
 #include "support/flat_map.h"
@@ -29,7 +30,7 @@ bool may_unwind(const Program& program, const Instruction& inst)
 	if (inst.op == Opcode::Throw || inst.op == Opcode::Resume)
 		return true;
 	if (inst.op != Opcode::Call)
-		return false;
+		return assembly_may_unwind(program, inst);
 	const Signature* boundary = program.call_boundary(inst);
 	return boundary == nullptr || boundary->boundary.unwind != ir_model::CUM_NO;
 }

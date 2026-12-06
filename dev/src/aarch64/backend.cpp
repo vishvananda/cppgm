@@ -186,8 +186,9 @@ void compile_object(Program& program, obj::ObjectFile& object, int level, bool p
 {
 	if (program.explicit_target && !target_model::is_aarch64(program.target))
 		throw AArch64Error("input and output target profiles differ");
-	if (program.assembly && !object.assembly_text && target_model::is_darwin(program.target))
-		throw AArch64Error("integrated AArch64 Mach-O assembly is unavailable");
+	if (program.assembly && !program.assembly->globals.empty() && !object.assembly_text &&
+		target_model::is_darwin(program.target))
+		throw AArch64Error("integrated AArch64 Mach-O module assembly is unavailable");
 	if (program.assembly && !program.assembly->functions.empty())
 		throw AArch64Error("unsupported AArch64 naked-function assembly");
 	object.architecture = target_model::Architecture::AArch64;

@@ -16,6 +16,9 @@ struct AssemblyWord
 	int64_t addend;
 	// A nonzero width requests a literal pool entry instead of a direct fixup.
 	unsigned literal_width = 0;
+	// Positive when an instruction allocates stack space. INT32_MIN marks
+	// changes that cannot be expressed as a constant relative to SP.
+	int32_t stack_change = 0;
 };
 
 struct AssemblyFeatures

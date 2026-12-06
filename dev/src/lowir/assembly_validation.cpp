@@ -250,6 +250,8 @@ bool template_packet(const AssemblyModule& module, const AssemblyTemplate& site,
 			return invalid("assembly labels cannot mix locations or commutative pairs", error);
 		labels += label;
 	}
+	if (labels != 0 && (site.properties & AP_UNWIND) != 0)
+		return invalid("unwinding assembly cannot have label operands", error);
 	if ((labels != 0 && selectors != 1) || (labels == 0 && selectors != 0))
 		return invalid("assembly labels require exactly one exit-tag output", error);
 	for (const Argument& arg : arguments)

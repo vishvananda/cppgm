@@ -1519,6 +1519,13 @@ void FunctionEmitter::instruction(const Function& function, const Inst& inst, ui
 			asm_.bind(position);
 			const uint32_t start = asm_.size();
 			asm_.code().insert(asm_.code().end(), text.bytes.begin(), text.bytes.end());
+			for (const auto& site : plan.unwind_calls)
+			{
+				const uint32_t offset = start - static_cast<uint32_t>(base_);
+				const auto& positions = plan.module_instruction_positions;
+				unwind_.calls.push_back(UnwindFacts::CallSite{ offset + positions[site.instruction],
+					offset + positions[site.instruction + 1], inst.eh, site.stack });
+			}
 			InlineModuleLocation module{ plan.module, position, {} };
 			if (!plan.instructions.empty())
 			{
@@ -1529,8 +1536,18 @@ void FunctionEmitter::instruction(const Function& function, const Inst& inst, ui
 			}
 			inline_modules_.push_back(std::move(module));
 		}
-		else
+		else if (plan.unwind_calls.empty())
 			generated_assembly(plan, inst.nops == 2 ? rm(b) : RM());
+		else
+		{
+			std::vector<uint32_t> positions;
+			generated_assembly(plan, RM(), &positions);
+			positions.push_back(asm_.size());
+			const uint32_t base = static_cast<uint32_t>(base_);
+			for (const auto& site : plan.unwind_calls)
+				unwind_.calls.push_back(UnwindFacts::CallSite{
+					positions[site.instruction] - base, positions[site.instruction + 1] - base, inst.eh, site.stack });
+		}
 		break;
 	}
 	case Op::Mov:

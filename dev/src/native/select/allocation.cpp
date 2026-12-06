@@ -125,7 +125,7 @@ std::vector<std::pair<uint32_t, uint32_t>> landing_edges(const SelectorState& st
 		const uint32_t site = state.eh_.eh_sites_[at.second];
 		const Opcode op = body.instructions[at.second].op;
 		uint32_t to = lowir::kNoId;
-		if (op == Opcode::Call && site - 1 < landing_block.size())
+		if ((op == Opcode::Call || op == Opcode::Asm) && site - 1 < landing_block.size())
 			to = landing_block[site - 1];
 		else if ((op == Opcode::Resume || op == Opcode::Jump) && site != kResumeTerminal)
 			to = site - 1;
@@ -297,8 +297,12 @@ void FunctionSelector::inst_clobbers(uint32_t id, uint32_t& clobber, uint32_t& e
 		frame_addressed_ = true;
 		break;
 	case Opcode::Asm:
-		clobber = assembly_plan(inst)->writes;
+	{
+		const auto& plan = assembly_plan(inst);
+		clobber = plan->writes;
+		frame_addressed_ |= !plan->unwind_calls.empty();
 		break;
+	}
 	case Opcode::Call:
 	{
 		// A direct small copy uses only the bulk operation's reserved

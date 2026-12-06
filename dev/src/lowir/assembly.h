@@ -65,6 +65,13 @@ struct AssemblyModule
 	std::vector<AssemblyGlobal> globals;
 };
 
+inline bool assembly_may_unwind(const Program& program, const Instruction& inst)
+{
+	return inst.op == Opcode::Asm && program.assembly != nullptr &&
+		static_cast<uint64_t>(inst.immediate) < program.assembly->templates.size() &&
+		(program.assembly->templates[static_cast<size_t>(inst.immediate)].properties & asm_model::AP_UNWIND) != 0;
+}
+
 const AssemblyFunction* find_assembly_function(const Program& program, SymbolId symbol);
 void retain_assembly_function(
 	Program& program, SymbolId symbol, asm_model::FunctionUnwind unwind = asm_model::FunctionUnwind::None);

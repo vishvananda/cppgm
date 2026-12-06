@@ -45,9 +45,10 @@ struct InlineModuleLocation
 
 bool inline_has_sections(const std::vector<assembly::ModuleLine>& lines);
 std::shared_ptr<const InlineAssemblyModule> build_inline_module(std::vector<assembly::ModuleLine>& lines,
-	asm_model::Dialect dialect, Target target, bool code16gcc, assembly::ModuleExpander* expander = nullptr);
+	asm_model::Dialect dialect, Target target, bool code16gcc, assembly::ModuleExpander* expander = nullptr,
+	std::vector<int32_t>* stack_changes = nullptr);
 std::shared_ptr<const InlineAssemblyModule> build_inline_module(
-	std::vector<assembly::Instruction>& instructions, Target target);
+	std::vector<assembly::Instruction>& instructions, Target target, std::vector<uint32_t>* positions = nullptr);
 bool inline_has_symbol_names(const std::vector<assembly::Instruction>& instructions);
 
 class InlineModulePlacement

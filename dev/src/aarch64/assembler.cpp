@@ -158,7 +158,10 @@ AssemblyWord add_sub(const std::string& name, ModuleCursor& cursor, assembly::Ex
 	{
 		if (cursor.word() != "lo12" || !cursor.take(':') || subtract || flags)
 			cursor.fail("unsupported AArch64 arithmetic relocation modifier");
-		return relocated(cursor, bits(Op::AddIW) | modifiers, AddLo12, operand_expression(cursor, expressions));
+		auto result = relocated(cursor, bits(Op::AddIW) | modifiers, AddLo12, operand_expression(cursor, expressions));
+		if (dest.stack)
+			result.stack_change = INT32_MIN;
+		return result;
 	}
 	if (explicit_immediate || immediate_start(cursor))
 	{
@@ -184,7 +187,16 @@ AssemblyWord add_sub(const std::string& name, ModuleCursor& cursor, assembly::Ex
 			shift = 12;
 			value >>= 12;
 		}
-		return { bits(Op::AddIW) | modifiers | (fit(cursor, value, 4095) << 10) | (shift == 12 ? 1u << 22 : 0) };
+		AssemblyWord result(
+			bits(Op::AddIW) | modifiers | (fit(cursor, value, 4095) << 10) | (shift == 12 ? 1u << 22 : 0));
+		if (dest.stack)
+		{
+			const int32_t amount = value << shift;
+			result.stack_change = !source.stack || !dest.wide ? INT32_MIN
+				: (modifiers & (1u << 30)) != 0               ? amount
+															  : -amount;
+		}
+		return result;
 	}
 	const Gpr operand = gpr(cursor, symbols);
 	const std::string kind = cursor.take(',') ? cursor.word() : "";
@@ -202,7 +214,10 @@ AssemblyWord add_sub(const std::string& name, ModuleCursor& cursor, assembly::Ex
 			(dest.number == 31 && dest.stack == flags))
 			cursor.fail("invalid registers for AArch64 extended arithmetic");
 		const uint32_t shift = cursor.end() ? 0 : fit(cursor, immediate(cursor, expressions), 4);
-		return { word | (1u << 21) | (option << 13) | (shift << 10) };
+		AssemblyWord result(word | (1u << 21) | (option << 13) | (shift << 10));
+		if (dest.stack)
+			result.stack_change = INT32_MIN;
+		return result;
 	}
 	if (operand.wide != dest.wide || operand.stack)
 		cursor.fail("invalid registers for AArch64 shifted arithmetic");
@@ -252,7 +267,10 @@ AssemblyWord logical_word(const LogicalForm& form, ModuleCursor& cursor, assembl
 		uint32_t field;
 		if (!logical_immediate(value, width, field))
 			cursor.fail("invalid AArch64 logical immediate");
-		return { bits(form.imm) | regs | field };
+		AssemblyWord result(bits(form.imm) | regs | field);
+		if (dest.stack)
+			result.stack_change = INT32_MIN;
+		return result;
 	}
 	const Gpr operand = gpr(cursor, symbols);
 	if (operand.wide != dest.wide || operand.stack || dest.stack)
@@ -408,7 +426,12 @@ AssemblyWord move(ModuleCursor& cursor, assembly::ExpressionSymbols& expressions
 			((source.number == 31 && !source.stack) || (dest.number == 31 && !dest.stack))))
 		cursor.fail("invalid registers for AArch64 move");
 	if (source.stack || dest.stack)
-		return { bits(dest.wide ? Op::AddI : Op::AddIW) | dest.number | (source.number << 5) };
+	{
+		AssemblyWord result(bits(dest.wide ? Op::AddI : Op::AddIW) | dest.number | (source.number << 5));
+		if (dest.stack && (!source.stack || !dest.wide))
+			result.stack_change = INT32_MIN;
+		return result;
+	}
 	return { bits(dest.wide ? Op::Orr : Op::OrrW) | dest.number | (31u << 5) | (source.number << 16) };
 }
 
@@ -674,7 +697,10 @@ AssemblyWord load_store(const std::string& name, ModuleCursor& cursor, assembly:
 	if (offset < -256 || offset > 255)
 		cursor.fail("AArch64 signed load or store offset is out of range");
 	const uint32_t writeback = pre ? 3u << 10 : post ? 1u << 10 : 0;
-	return { 0x38000000u | fields | writeback | ((static_cast<uint32_t>(offset) & 511u) << 12) };
+	AssemblyWord result(0x38000000u | fields | writeback | ((static_cast<uint32_t>(offset) & 511u) << 12));
+	if (base.stack && writeback)
+		result.stack_change = -offset;
+	return result;
 }
 
 uint32_t prefetch_operation(ModuleCursor& cursor, assembly::ExpressionSymbols& expressions)
@@ -768,7 +794,10 @@ AssemblyWord load_store_pair(const std::string& mnemonic, ModuleCursor& cursor,
 		word |= 1u << 23;
 	else if (post)
 		word = (word & ~(1u << 24)) | (1u << 23);
-	return { word };
+	AssemblyWord result(word);
+	if (base.stack && (pre || post))
+		result.stack_change = -offset;
+	return result;
 }
 
 unsigned sve_register(ModuleCursor& cursor, char bank, bool bytes)

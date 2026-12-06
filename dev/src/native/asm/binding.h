@@ -52,6 +52,14 @@ struct AssemblyPlan : AssemblyBinding
 	uint32_t reads = 0;
 	uint32_t writes = 0; // declared clobbers and operand setup destinations
 	std::vector<assembly::Instruction> instructions;
+	struct UnwindCall
+	{
+		uint32_t instruction;
+		uint32_t stack;
+	};
+	std::vector<UnwindCall> unwind_calls;
+	std::vector<uint32_t> module_instruction_positions;
+	bool may_unwind = false;
 	std::shared_ptr<const InlineAssemblyModule> module;
 	std::vector<uint32_t> module_exit_targets;
 };

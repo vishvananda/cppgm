@@ -29,6 +29,28 @@ my $manifest = {objects => {}, programs => [], executables => {}};
 
 sub digest { return sha256_hex(read_bytes($_[0])); }
 
+sub build_lowir_fixture {
+    my ($test, $expect) = @_;
+    my $stem = basename($test, '.t');
+    my $input = "$dir/input.lowir";
+    copy($test, $input) or die "copy $test: $!\n";
+    my @units = fixture_units($test, $expect);
+    for my $level (@{$expect->{levels} // [0..3]}) {
+        my $primary = "$stem-O$level-lowir.o";
+        run_tool($dir, 0, $compiler, $target, "-O$level", '-c', $input, '-o', "$directory/$primary");
+        my @names = ($primary);
+        for my $i (0 .. $#units) {
+            my $name = "$stem-O$level-peer-$i.o";
+            run_tool($dir, 0, $clang, $target, "-O$level", '-x', 'c++', '-c', $units[$i], '-o', "$directory/$name");
+            push @names, $name;
+        }
+        for my $name (@names) {
+            $manifest->{objects}{$name} = digest("$directory/$name");
+        }
+        push @{$manifest->{programs}}, {inputs => \@names, commands => $expect->{commands}};
+    }
+}
+
 sub build_fixture {
     my ($test, $expect) = @_;
     my $stem = basename($test, '.t');
@@ -93,8 +115,11 @@ if ($mode eq 'build') {
     make_path($directory);
     for my $test (backend_tests('arm', "$root/tests")) {
         my $expect = backend_expectation($test, 'arm');
-        next if ($expect->{target} // '') eq 'aarch64-linux-gnu';
-        build_fixture($test, $expect);
+        if ($expect->{lowir} && $expect->{apple_replay}) {
+            build_lowir_fixture($test, $expect);
+        } elsif (($expect->{target} // '') ne 'aarch64-linux-gnu') {
+            build_fixture($test, $expect);
+        }
     }
     @{$manifest->{programs}} or die "no macOS controls discovered\n";
     write_file("$directory/manifest.json", JSON::PP->new->canonical->pretty->encode($manifest));

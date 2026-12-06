@@ -112,7 +112,8 @@ Operand FunctionSelector::assembly_input(
 	return saved;
 }
 
-void FunctionSelector::emit_assembly_effect(const std::shared_ptr<const AssemblyPlan>& plan, int32_t exit)
+void FunctionSelector::emit_assembly_effect(
+	const lowir::Instruction& inst, const std::shared_ptr<const AssemblyPlan>& plan, int32_t exit)
 {
 	using namespace asm_model;
 	using lowir::TypeKind;
@@ -126,9 +127,16 @@ void FunctionSelector::emit_assembly_effect(const std::shared_ptr<const Assembly
 		: emit2(Op::Asm, TypeKind::Void, Operand::make_imm(site), Operand::make_frame(exit));
 	effect.aux = plan->reads;
 	effect.aux2 = plan->writes;
+	const bool calls = !plan->unwind_calls.empty();
+	if (calls)
+	{
+		if (eh_model_ != EhModel::Host)
+			throw BackendError("unwinding inline assembly calls require the host exception ABI");
+		effect.eh = eh_.eh_sites_[&inst - body_->instructions.data()];
+	}
 	effect.sub = static_cast<uint8_t>(((definition.state_read & AS_CONDITION_FLAGS) != 0 ? 1 : 0) |
-		((definition.state_write & AS_CONDITION_FLAGS) != 0 ? 2 : 0) |
-		((definition.properties & (AP_STACK | AP_RED_ZONE)) != 0 ? 4 : 0));
+		((calls || (definition.state_write & AS_CONDITION_FLAGS) != 0) ? 2 : 0) |
+		((calls || (definition.properties & (AP_STACK | AP_RED_ZONE)) != 0) ? 4 : 0));
 	written_ |= plan->writes;
 	used_callee_saved_ |= plan->writes & callee_saved_gprs_;
 }
@@ -227,7 +235,7 @@ bool FunctionSelector::direct_assembly(const lowir::Instruction& inst, const std
 		}
 	}
 	parallel_moves(moves_);
-	emit_assembly_effect(plan, 0);
+	emit_assembly_effect(inst, plan, 0);
 	for (uint32_t i = 0; i < definition.operand_count; ++i)
 		if (destinations[i].is_mem())
 		{
@@ -354,7 +362,7 @@ void FunctionSelector::emit_assembly(const lowir::Instruction& inst)
 		emit_move(move);
 	for (const auto& move : wide_inputs)
 		assembly_transfer(move.reg, move.saved, false, move.bytes);
-	emit_assembly_effect(plan, plan->exit_operand == lowir::kNoId ? 0 : captures[plan->exit_operand].value);
+	emit_assembly_effect(inst, plan, plan->exit_operand == lowir::kNoId ? 0 : captures[plan->exit_operand].value);
 	// First capture every physical result without changing flags or using
 	// scratch registers. Only then may flag capture or output addressing
 	// reuse a register that held another result.

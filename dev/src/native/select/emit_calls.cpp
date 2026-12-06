@@ -865,6 +865,28 @@ void FunctionSelector::finish_call_arguments(bool scratch_target)
 	}
 }
 
+void FunctionSelector::store_call_result(const CallLayout& layout, const Operand& home)
+{
+	if (layout.result == ArgClass::X87 || layout.result == ArgClass::X87Pair)
+	{
+		emit1(Op::FStp, TypeKind::F80, home);
+		if (layout.result == ArgClass::X87Pair)
+			emit1(Op::FStp, TypeKind::F80, home.displaced(16));
+		return;
+	}
+	for (uint32_t k = 0; k < layout.result_parts; ++k)
+	{
+		const ArgPart& part = layout.result_part[k];
+		const Operand to = home.displaced(static_cast<int32_t>(part.offset));
+		if (part.size > 16)
+			assembly_transfer(part.reg, to, true, part.size);
+		else if (is_xmm(part.reg))
+			emit2(Op::FMov, part_type(part), to, Operand::make_reg(part.reg));
+		else
+			emit2(Op::Store, TypeKind::I64, to, Operand::make_reg(part.reg));
+	}
+}
+
 void FunctionSelector::emit_call(uint32_t id)
 {
 	const lowir::FunctionBody& body = *body_;
@@ -1065,40 +1087,12 @@ void FunctionSelector::emit_call(uint32_t id)
 			const Operand dst = address_operand(copy->ops[1], select_scratch_);
 			if (dst.kind == OperandKind::Mem)
 			{
-				for (uint32_t k = 0; k < layout.result_parts; ++k)
-				{
-					const ArgPart& part = layout.result_part[k];
-					const Operand to = dst.displaced(static_cast<int32_t>(part.offset));
-					if (is_xmm(part.reg))
-						emit2(Op::FMov, part_type(part), to, Operand::make_reg(part.reg));
-					else
-						emit2(Op::Store, TypeKind::I64, to, Operand::make_reg(part.reg));
-				}
+				store_call_result(layout, dst);
 				temps_[inst.result].flags |= TF_STORED;
 				return;
 			}
 		}
-		// The result's eightbytes from their registers into its home.
-		const Operand home = memory_result(inst);
-		if (layout.result == ArgClass::X87)
-			emit1(Op::FStp, TypeKind::F80, home);
-		else if (layout.result == ArgClass::X87Pair)
-		{
-			emit1(Op::FStp, TypeKind::F80, home);
-			emit1(Op::FStp, TypeKind::F80, home.displaced(16));
-		}
-		else
-			for (uint32_t k = 0; k < layout.result_parts; ++k)
-			{
-				const ArgPart& part = layout.result_part[k];
-				const Operand to = home.displaced(static_cast<int32_t>(part.offset));
-				if (part.size > 16)
-					assembly_transfer(part.reg, to, true, part.size);
-				else if (is_xmm(part.reg))
-					emit2(Op::FMov, part_type(part), to, Operand::make_reg(part.reg));
-				else
-					emit2(Op::Store, TypeKind::I64, to, Operand::make_reg(part.reg));
-			}
+		store_call_result(layout, memory_result(inst));
 		return;
 	}
 	if (t.cls == VClass::Xmm)

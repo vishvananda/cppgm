@@ -71,6 +71,8 @@ private:
 	void landing(lowir::BlockId block);
 	void resume(uint32_t site);
 	void record_call(const lowir::Instruction& inst);
+	void assembly_call(const lowir::Instruction& inst, uint32_t depth);
+	void assembly_pads();
 	void exception_value(const lowir::Instruction& inst);
 	uint32_t site(const lowir::Instruction& inst) const;
 	struct CallRegisters
@@ -291,6 +293,11 @@ private:
 	const lowir::Program& program_;
 	lowir::SymbolId symbol_;
 	std::vector<uint32_t> selectors_;
+	struct AssemblyPad
+	{
+		uint32_t landing, depth, index;
+	};
+	std::vector<AssemblyPad> assembly_pads_;
 	uint32_t exception_slot_ = lowir::kNoId;
 	const lowir::FunctionBody& body_;
 	const lowir::Signature& signature_;

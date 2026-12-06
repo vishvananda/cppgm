@@ -105,7 +105,8 @@ public:
 
 	const std::shared_ptr<const AssemblyPlan>& assembly_plan(const lowir::Instruction& inst) const;
 	void emit_assembly(const lowir::Instruction& inst);
-	void emit_assembly_effect(const std::shared_ptr<const AssemblyPlan>& plan, int32_t exit);
+	void emit_assembly_effect(
+		const lowir::Instruction& inst, const std::shared_ptr<const AssemblyPlan>& plan, int32_t exit);
 	bool direct_assembly(const lowir::Instruction& inst, const std::shared_ptr<const AssemblyPlan>& plan);
 	Operand fixed_assembly_address(lowir::Value value) const;
 	Operand assembly_input(const lowir::AssemblyOperand& operand, lowir::Value value, Reg reg, bool memory);
@@ -311,6 +312,7 @@ public:
 		const lowir::Parameter* params, const CallLayout& layout, uint32_t& arg_mask,
 		std::vector<std::pair<Reg, uint32_t>>& late, uint32_t& late_mask, uint32_t& narrow_mask);
 	void finish_call_arguments(bool scratch_target);
+	void store_call_result(const CallLayout& layout, const Operand& home);
 	void emit_call(uint32_t inst_id);
 	uint32_t halved_eightbytes(lowir::Value object, const lowir::Instruction& reader) const;
 	Reg stored_xmm(const Operand& home, uint32_t bytes) const;

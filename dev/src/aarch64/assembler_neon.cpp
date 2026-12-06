@@ -137,7 +137,7 @@ uint32_t move(ModuleCursor& cursor, const Vector& dest, assembly::ExpressionSymb
 	return op | dest.wide() | (src.number << 16) | (src.number << 5) | dest.number;
 }
 
-uint32_t structure_access(
+AssemblyWord structure_access(
 	ModuleCursor& cursor, bool load, assembly::ExpressionSymbols& expressions, const assembly::SymbolLookup& symbols)
 {
 	separator(cursor, '{');
@@ -168,8 +168,8 @@ uint32_t structure_access(
 	const unsigned base = general_register(cursor, symbols, 64, true);
 	separator(cursor, ']');
 	static const uint32_t lists[] = { 7, 10, 6, 2 };
-	uint32_t word = 0x0c000000u | (load ? 1u << 22 : 0) | first.wide() | (lists[count - 1] << 12) | (first.size << 10) |
-		(base << 5) | first.number;
+	AssemblyWord result(0x0c000000u | (load ? 1u << 22 : 0) | first.wide() | (lists[count - 1] << 12) |
+		(first.size << 10) | (base << 5) | first.number);
 	if (cursor.take(','))
 	{
 		cursor.space();
@@ -177,6 +177,8 @@ uint32_t structure_access(
 		if (cursor.current() == '#' || cursor.numeric())
 		{
 			const unsigned bytes = count * first.lanes * (1u << first.size);
+			if (base == 31)
+				result.stack_change = -static_cast<int32_t>(bytes);
 			if (constant(cursor, expressions, bytes) != bytes)
 				cursor.fail("incorrect AArch64 SIMD structure post-index byte count");
 			offset = 31;
@@ -184,12 +186,14 @@ uint32_t structure_access(
 		else
 		{
 			offset = general_register(cursor, symbols, 64, false);
+			if (base == 31)
+				result.stack_change = INT32_MIN;
 			if (offset == 31)
 				cursor.fail("AArch64 SIMD structure post-index requires an x register");
 		}
-		word |= (1u << 23) | (offset << 16);
+		result.bits |= (1u << 23) | (offset << 16);
 	}
-	return word;
+	return result;
 }
 
 uint32_t immediate_move(ModuleCursor& cursor, const Vector& dest, assembly::ExpressionSymbols& expressions)
@@ -262,7 +266,7 @@ AssemblyWord assemble_neon(const std::string& mnemonic, assembly::ModuleCursor& 
 	assembly::ExpressionSymbols& expressions, const assembly::SymbolLookup& symbols, const AssemblyFeatures& features)
 {
 	if (mnemonic == "ld1" || mnemonic == "st1")
-		return { structure_access(cursor, mnemonic == "ld1", expressions, symbols) };
+		return structure_access(cursor, mnemonic == "ld1", expressions, symbols);
 	const Vector dest = vector_register(cursor, symbols);
 	if (mnemonic == "mov")
 		return { move(cursor, dest, expressions, symbols) };

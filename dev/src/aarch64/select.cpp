@@ -669,6 +669,7 @@ void Selector::run()
 	}
 	flush_deferred_edges();
 	bind_forwarded();
+	assembly_pads();
 	if (level_ && body_.code_labels.empty() && !assembly_unavailable_)
 		forward_reloads(out_, frame_code_.prologue_end, frame_base(), spill_homes_, bit_tests_, named_.darwin);
 	if (level_ && !named_.darwin && body_.code_labels.empty() && !assembly_unavailable_)

@@ -115,7 +115,8 @@ bool inline_has_sections(const std::vector<assembly::ModuleLine>& lines)
 }
 
 std::shared_ptr<const InlineAssemblyModule> build_inline_module(std::vector<assembly::ModuleLine>& lines,
-	asm_model::Dialect dialect, Target target, bool code16gcc, assembly::ModuleExpander* expander)
+	asm_model::Dialect dialect, Target target, bool code16gcc, assembly::ModuleExpander* expander,
+	std::vector<int32_t>* stack_changes)
 {
 	auto result = std::make_shared<InlineAssemblyModule>();
 	result->object.architecture = target_model::describe(target).architecture;
@@ -128,6 +129,7 @@ std::shared_ptr<const InlineAssemblyModule> build_inline_module(std::vector<asse
 		exits.remap(line);
 	ModuleAssembler assembler(result->object, target, code16gcc);
 	assembler.begin(dialect);
+	assembler.track_stack(stack_changes);
 	if (expander)
 		assembler.expand(*expander, lines);
 	else
@@ -151,7 +153,7 @@ bool inline_has_symbol_names(const std::vector<assembly::Instruction>& instructi
 }
 
 std::shared_ptr<const InlineAssemblyModule> build_inline_module(
-	std::vector<assembly::Instruction>& instructions, Target target)
+	std::vector<assembly::Instruction>& instructions, Target target, std::vector<uint32_t>* positions)
 {
 	auto result = std::make_shared<InlineAssemblyModule>();
 	InlineInputs inputs(*result);
@@ -168,7 +170,7 @@ std::shared_ptr<const InlineAssemblyModule> build_inline_module(
 				operand.external_label = false;
 			}
 	ModuleAssembler assembler(result->object, target);
-	assembler.append(instructions);
+	assembler.append(instructions, positions);
 	assembler.finish();
 	instructions.clear();
 	return result;
@@ -450,7 +452,7 @@ void ModuleAssembler::flush()
 	code_lines_.clear();
 }
 
-void ModuleAssembler::append(std::vector<assembly::Instruction>& instructions)
+void ModuleAssembler::append(std::vector<assembly::Instruction>& instructions, std::vector<uint32_t>* positions)
 {
 	flush();
 	for (auto& instruction : instructions)
@@ -467,10 +469,10 @@ void ModuleAssembler::append(std::vector<assembly::Instruction>& instructions)
 				}
 				operand.address.symbol.symbol = symbol;
 			}
-	emit_instructions(instructions);
+	emit_instructions(instructions, positions);
 }
 
-void ModuleAssembler::emit_instructions(std::vector<assembly::Instruction>& instructions)
+void ModuleAssembler::emit_instructions(std::vector<assembly::Instruction>& instructions, std::vector<uint32_t>* output)
 {
 	object::Section& section = out_.sections[section_];
 	if (section.kind == object::SectionKind::Bss || section.kind == object::SectionKind::TlsBss)
@@ -551,6 +553,11 @@ void ModuleAssembler::emit_instructions(std::vector<assembly::Instruction>& inst
 		section.relocations.push_back(relocation);
 	}
 	unwind_.flush(section_, buffer_lines, positions, static_cast<uint32_t>(section.size));
+	if (output != nullptr)
+	{
+		*output = std::move(positions);
+		output->push_back(static_cast<uint32_t>(section.size));
+	}
 }
 void ModuleAssembler::declare(const assembly::ModuleLine& line)
 {
@@ -643,6 +650,12 @@ void ModuleAssembler::append_aarch64(const std::string& name, assembly::ModuleCu
 			? static_cast<assembly::ExpressionSymbols&>(live)
 			: static_cast<assembly::ExpressionSymbols&>(*this);
 		const auto instruction = aarch64::assemble_word(name, cursor, expressions, symbols_, aarch64_features_);
+		if (stack_changes_)
+		{
+			if (section_ != 1 || site != 4 * stack_changes_->size() || name == ".inst" || instruction.literal_width)
+				cursor.fail("unwinding assembly requires contiguous instructions in its code section");
+			stack_changes_->push_back(instruction.stack_change);
+		}
 		reserve(4, 0);
 		for (unsigned i = 0; i < 4; ++i)
 			section.bytes[site + i] = static_cast<uint8_t>(instruction.bits >> (8 * i));

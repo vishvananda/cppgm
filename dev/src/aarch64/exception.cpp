@@ -44,6 +44,48 @@ void Selector::record_call(const lowir::Instruction& inst)
 	}
 }
 
+void Selector::assembly_call(const lowir::Instruction& inst, uint32_t depth)
+{
+	if (!out_.exceptions)
+		return;
+	uint32_t landing = site(inst);
+	if (landing && depth)
+	{
+		const auto& existing = assembly_pads_;
+		size_t index = 0;
+		while (index < existing.size() && (existing[index].landing != landing || existing[index].depth != depth))
+			++index;
+		if (index == existing.size())
+		{
+			auto& landings = out_.exceptions->tables.landings;
+			const auto original = landings[landing - 1];
+			const uint32_t pad = landings.size();
+			landings.push_back(original);
+			assembly_pads_.push_back({ landing, depth, pad });
+			out_.pads.push_back(kNoId);
+		}
+		landing = assembly_pads_[index].index + 1;
+	}
+	const uint32_t begin = 4 * out_.code.size();
+	out_.sites.push_back(machine::ExceptionCallSite{ begin, begin + 4, landing, 0 });
+}
+
+void Selector::assembly_pads()
+{
+	for (const auto& pad : assembly_pads_)
+	{
+		out_.pads[pad.index] = 4 * out_.code.size();
+		if (!dynamic_stack_)
+			out_.frame_rule(FrameRule::Offset, 31, frame_ + pad.depth);
+		base_address(31, 31, pad.depth);
+		if (!dynamic_stack_)
+			out_.frame_rule(FrameRule::Offset, 31, frame_);
+		const uint32_t target = out_.labels.size();
+		out_.labels.push_back(out_.pads[pad.landing - 1] / 4);
+		out_.reference(Op::B, Fixup::Block, target);
+	}
+}
+
 void Selector::landing(BlockId block)
 {
 	const auto& plan = *out_.exceptions;

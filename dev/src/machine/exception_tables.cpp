@@ -271,6 +271,7 @@ bool ExceptionAnalysis::eh_unmatched_work(uint32_t block)
 		switch (inst.op)
 		{
 		case Opcode::Call:
+		case Opcode::Asm:
 		case Opcode::Store:
 		case Opcode::AtomicStore:
 		case Opcode::AtomicAddFetch:

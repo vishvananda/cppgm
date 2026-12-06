@@ -1,5 +1,6 @@
 #include "machine/exception_analysis.h"
 #include "machine/exception_clauses.h"
+#include "lowir/assembly.h"
 
 #include <algorithm>
 #include <functional>
@@ -421,10 +422,13 @@ void ExceptionAnalysis::eh_walk(uint32_t b, bool record)
 			break;
 		case Opcode::Call:
 		case Opcode::Throw:
+		case Opcode::Asm:
 		{
 			if (inst.op == Opcode::Throw && !rematch_resumes_)
 				eh_fail("a throw instruction (host objects throw through the eh_throw runtime role)");
 			if (!record)
+				break;
+			if (inst.op == Opcode::Asm && !lowir::assembly_may_unwind(*program_, inst))
 				break;
 			const lowir::Signature* sig = inst.op == Opcode::Call ? program_->call_boundary(inst) : nullptr;
 			if (sig != nullptr && sig->boundary.unwind == ir_model::CUM_NO)
@@ -723,6 +727,7 @@ void ExceptionAnalysis::eh_prune(uint32_t& landings, bool& reads)
 				break;
 			case Opcode::Call:
 			case Opcode::Throw:
+			case Opcode::Asm:
 				if (site != 0)
 					reach(site - 1, 2);
 				break;
@@ -753,8 +758,9 @@ void ExceptionAnalysis::eh_prune(uint32_t& landings, bool& reads)
 	for (uint32_t b = 0; b < n; ++b)
 		if (live[b] != 0)
 			for (lowir::InstId i = body.blocks[blocks_[b].id].first; i != kNoId; i = body.instructions[i].next)
-				if ((body.instructions[i].op == Opcode::Call || body.instructions[i].op == Opcode::Throw) &&
-					eh_sites_[i] != 0)
+				if (eh_sites_[i] != 0 &&
+					(body.instructions[i].op == Opcode::Call || body.instructions[i].op == Opcode::Throw ||
+						body.instructions[i].op == Opcode::Asm))
 					eh_sites_[i] = 1 + eh_landing_index_[eh_sites_[i] - 1];
 }
 
