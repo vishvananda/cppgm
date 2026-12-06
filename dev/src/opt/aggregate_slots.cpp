@@ -120,6 +120,8 @@ private:
 	void expand_copy(BlockId block, InstId prev, const Instruction& inst, InstId& last);
 	InstId emit(BlockId block, InstId after, Instruction inst, Type result);
 	Value pointer_at(BlockId block, InstId& after, Value base, int64_t offset, uint32_t location);
+	bool forward_dispatch_snapshot(BlockId block, const Instruction& dispatch);
+	bool forward_dispatch_snapshots();
 
 	FunctionContext& c_;
 	FunctionBody& body_;
@@ -1578,6 +1580,99 @@ bool AggregateSlots::scalarize_partial_copies()
 	return changed;
 }
 
+// A tagged value's private snapshot can read the tag directly from its
+// source and copy its payload on the dispatch edge that needs it. This
+// preserves the snapshot across any calls made subsequently by that case.
+bool AggregateSlots::forward_dispatch_snapshot(BlockId block, const Instruction& dispatch)
+{
+	Value selector = dispatch.ops[0];
+	InstId tag = kNoId;
+	for (unsigned depth = 0; depth < 4 && selector.is(ValueKind::Temp); ++depth)
+	{
+		tag = body_.temps[selector.index].def;
+		if (tag == kNoId || body_.instructions[tag].op != Opcode::Convert)
+			break;
+		selector = body_.instructions[tag].ops[0];
+	}
+	SlotAddress home;
+	if (tag == kNoId || body_.instructions[tag].op != Opcode::Load ||
+		!address_of(body_.instructions[tag].ops[0], home) || home.offset != 0)
+		return false;
+	const SlotFacts& facts = facts_[home.slot];
+	if (!facts.candidate || facts.writes.size() != 1 || facts.reads.size() != 1 || facts.fields.size() != 1 ||
+		!facts.indexed.empty() || facts.reads[0].first == 0 || facts.reads[0].second > facts.writes[0].second)
+		return false;
+	InstId snapshot = kNoId, previous = kNoId, at = body_.blocks[block].first;
+	for (; at != tag && at != body_.blocks[block].last; at = body_.instructions[at].next)
+	{
+		const Instruction& inst = body_.instructions[at];
+		if (inst.op == Opcode::CopyObject && !(inst.flags & IF_VOLATILE))
+		{
+			previous = snapshot;
+			snapshot = at;
+		}
+		else if (!is_pure(inst) && !(inst.op == Opcode::Load && !(inst.flags & IF_VOLATILE)))
+			previous = snapshot = kNoId;
+	}
+	SlotAddress destination;
+	if (at != tag || snapshot == kNoId || !address_of(body_.instructions[snapshot].ops[1], destination) ||
+		destination.slot != home.slot || destination.offset != 0)
+		return false;
+	for (InstId i = body_.instructions[snapshot].next; i != body_.blocks[block].last; i = body_.instructions[i].next)
+		if (!is_pure(body_.instructions[i]) &&
+			!(body_.instructions[i].op == Opcode::Load && !(body_.instructions[i].flags & IF_VOLATILE)))
+			return false;
+	Value source = body_.instructions[snapshot].ops[0];
+	SlotAddress staged, original;
+	if (previous != kNoId && address_of(source, staged) && staged.offset == 0 &&
+		address_of(body_.instructions[previous].ops[1], original) && original.slot == staged.slot &&
+		original.offset == 0 && body_.instructions[previous].immediate == body_.instructions[snapshot].immediate)
+		source = body_.instructions[previous].ops[0];
+	if ((!source.is(ValueKind::Temp) || !body_.temps[source.index].type.is_pointer()) && !source.is(ValueKind::Slot))
+		return false;
+	const Cfg& cfg = c_.ensure_cfg_light();
+	for (uint32_t k = cfg.succ_first[block]; k < cfg.succ_first[block + 1]; ++k)
+	{
+		const BlockId arm = cfg.succs[k];
+		if (arm == block || (cfg.flags[arm] & (BF_HANDLER | BF_EH)) || cfg.pred_count(arm) != 1)
+			continue;
+		InstId tail = kNoId;
+		for (InstId i = body_.blocks[arm].first; i != body_.blocks[arm].last; i = body_.instructions[i].next)
+		{
+			const Instruction payload = body_.instructions[i];
+			SlotAddress input, output;
+			if (payload.op == Opcode::CopyObject && !(payload.flags & IF_VOLATILE) &&
+				address_of(payload.ops[0], input) && input.slot == home.slot && address_extent(payload.ops[0]) == 0 &&
+				address_of(payload.ops[1], output) && output.slot != home.slot && facts_[output.slot].candidate)
+			{
+				const Value address = pointer_at(arm, tail, source, input.offset, payload.location);
+				body_.instructions[i].ops[0] = address;
+				body_.instructions[i].sub = 0;
+				body_.instructions[tag].ops[0] = source;
+				body_.instructions[tag].flags &= static_cast<uint8_t>(~IF_TYPED);
+				unlink_after(body_, block, previous_in_block(body_, block, snapshot), snapshot);
+				return true;
+			}
+			if (!is_pure(payload))
+				break;
+			tail = i;
+		}
+	}
+	return false;
+}
+
+bool AggregateSlots::forward_dispatch_snapshots()
+{
+	for (BlockId block : body_.layout)
+	{
+		const InstId terminal = body_.blocks[block].last;
+		if (terminal != kNoId && body_.instructions[terminal].op == Opcode::Switch &&
+			forward_dispatch_snapshot(block, body_.instructions[terminal]))
+			return true;
+	}
+	return false;
+}
+
 // A whole-object load of a slot right before the return of its value: the
 // return reads the slot, as an object return of storage does, so the value
 // is not copied to a home of its own first.
@@ -1628,6 +1723,8 @@ bool AggregateSlots::run()
 		rewritten = objects_through_slots() || rewritten;
 	}
 	analyze();
+	if (c_.level >= 3 && forward_dispatch_snapshots())
+		return true;
 	if (scalarize_partial_copies())
 	{
 		rewritten = true;
