@@ -1,7 +1,7 @@
 # Internal assignment tests
 
-11,794 / 11,794 passed.
+11,796 / 11,796 passed.
 
-Compiler: [`1bfec8c76`](https://github.com/vishvananda/cppgm/commit/1bfec8c765cff252346424b2f743f84c8091b0d1) · [CI report](https://github.com/vishvananda/cppgm/actions/runs/47681758279)
+Compiler: [`ef7af0a28`](https://github.com/vishvananda/cppgm/commit/ef7af0a28bbd6cef84abb11fccc9a3394e012c9a) · [CI report](https://github.com/vishvananda/cppgm/actions/runs/47719709519)
 
 This is the strict `make test-report-nobuild` run with GCC on Ubuntu 26.04. The count covers the required assignment suites on Linux. Optional target features, debug information, macOS and self-host checks have separate CI jobs.
