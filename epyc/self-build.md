@@ -1,12 +1,12 @@
 # Compiler build and codegen benchmarks: AMD EPYC
 
-Measured compiler: [`1bfec8c76`](https://github.com/vishvananda/cppgm/commit/1bfec8c765cff252346424b2f743f84c8091b0d1) · [CI run](https://github.com/vishvananda/cppgm/actions/runs/47684285433) · [Raw rebuild results](selfhost.json)
+Measured compiler: [`ef7af0a28`](https://github.com/vishvananda/cppgm/commit/ef7af0a28bbd6cef84abb11fccc9a3394e012c9a) · [CI run](https://github.com/vishvananda/cppgm/actions/runs/47722202433) · [Raw rebuild results](selfhost.json)
 
 Speed is reference CPU time divided by cppgm CPU time; higher is better.
 
-CPU: AMD EPYC 9V45 96-Core Processor.
+CPU: AMD EPYC 9V74 80-Core Processor.
 
-Measured compiler: 1bfec8c765cff252346424b2f743f84c8091b0d1.
+Measured compiler: ef7af0a28bbd6cef84abb11fccc9a3394e012c9a.
 
 GCC: g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0.
 
@@ -16,8 +16,8 @@ Build jobs: 4.
 
 | Measure | vs GCC ↑ | vs Clang ↑ |
 | --- | ---: | ---: |
-| Building cppgm | 3.97× | 3.54× |
-| Self-built compiler speed | 0.96× | 1.00× |
+| Building cppgm | 3.85× | 3.99× |
+| Self-built compiler speed | 1.00× | 1.01× |
 
 Building cppgm compares toolchains compiling the same sources. Self-built compiler speed compares fixed native-built and self-built cppgm binaries rebuilding identical inputs in paired ABBA/BAAB blocks. Every rebuild must produce identical objects and compiler binaries.
 
@@ -25,10 +25,10 @@ Building cppgm compares toolchains compiling the same sources. Self-built compil
 
 | Compiler doing the rebuild | CPU seconds |
 | --- | ---: |
-| GCC | 612.780 |
-| Clang | 546.030 |
-| GCC-built cppgm | 154.370 |
-| Self-built cppgm | 158.490 |
+| GCC | 767.940 |
+| Clang | 795.170 |
+| GCC-built cppgm | 199.470 |
+| Self-built cppgm | 201.030 |
 
 These are the initial bootstrap builds. GCC and Clang are each measured once.
 
@@ -36,22 +36,22 @@ These are the initial bootstrap builds. GCC and Clang are each measured once.
 
 | Block | GCC-built cppgm (s) | Self-built cppgm (s) | Self-built speed ↑ |
 | ---: | ---: | ---: | ---: |
-| 1 | 159.549 | 163.001 | 0.98× |
-| 2 | 147.445 | 156.618 | 0.94× |
+| 1 | 199.062 | 197.854 | 1.01× |
+| 2 | 199.182 | 198.519 | 1.00× |
 
 Each block averages its two observations per compiler. The badge uses the median block ratio; calibration and every observation are retained in the raw results.
 
-GCC-built A/A CPU ratio: 0.974. A/A variation limits conclusions about small differences.
+GCC-built A/A CPU ratio: 1.005. A/A variation limits conclusions about small differences.
 
 #### Paired codegen measurements vs Clang-built compiler
 
 | Block | Clang-built cppgm (s) | Self-built cppgm (s) | Self-built speed ↑ |
 | ---: | ---: | ---: | ---: |
-| 1 | 162.160 | 165.956 | 0.98× |
-| 2 | 164.602 | 162.380 | 1.01× |
+| 1 | 199.470 | 196.485 | 1.02× |
+| 2 | 201.437 | 199.345 | 1.01× |
 
 Each block averages its two observations per compiler. The badge uses the median block ratio; calibration and every observation are retained in the raw results.
 
-Clang-built A/A CPU ratio: 0.999. A/A variation limits conclusions about small differences.
+Clang-built A/A CPU ratio: 0.992. A/A variation limits conclusions about small differences.
 
 [Public program results](report.md) have their own measured revision.
