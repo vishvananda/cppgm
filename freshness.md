@@ -6,7 +6,7 @@ An asterisk marks a result at least 10 commits behind main, or outside its histo
 
 | Workload | Host | CPU | Measured commit | Commit date (UTC) | Age | Results |
 |---|---|---|---|---|---|---|
-| Public programs | EPYC | AMD EPYC 9V74 80-Core Processor | [`2d7b89bec`](https://github.com/vishvananda/cppgm/commit/2d7b89bec94f61ced324df667c57921bbc69ca57) | 2026-12-06T04:41:27Z | 18 commits | [Results](epyc/report.md) |
+| Public programs | EPYC | AMD EPYC 7763 64-Core Processor | [`13680022d`](https://github.com/vishvananda/cppgm/commit/13680022d97de76de9626a3349e27dc47ab45b94) | 2026-12-12T22:05:44Z | 0 commits | [Results](epyc/report.md) |
 | cppgm | EPYC | AMD EPYC 7763 64-Core Processor | [`13680022d`](https://github.com/vishvananda/cppgm/commit/13680022d97de76de9626a3349e27dc47ab45b94) | 2026-12-12T22:05:44Z | 0 commits | [Results](epyc/self-build.md) |
 | index-cpp | EPYC | AMD EPYC 7763 64-Core Processor | [`c72c4052d`](https://github.com/vishvananda/cppgm/commit/c72c4052d513f47a4e45dd34afdf11e177b19612) | 2026-12-12T18:24:10Z | 3 commits | [Results](index-cpp/epyc/report.md) |
 | simdjson | EPYC | AMD EPYC 7763 64-Core Processor | [`c72c4052d`](https://github.com/vishvananda/cppgm/commit/c72c4052d513f47a4e45dd34afdf11e177b19612) | 2026-12-12T18:24:10Z | 3 commits | [Results](simdjson/epyc/report.md) |
@@ -33,6 +33,6 @@ An asterisk marks a result at least 10 commits behind main, or outside its histo
 | internal | CI Intel | Intel(R) Xeon(R) 6975P-C | [`ef7af0a28`](https://github.com/vishvananda/cppgm/commit/ef7af0a28bbd6cef84abb11fccc9a3394e012c9a) | 2026-12-06T23:41:47Z | 12 commits | [Results](internal/github-intel/report.md) |
 | wasm | CI Intel | Intel(R) Xeon(R) 6975P-C | [`ef7af0a28`](https://github.com/vishvananda/cppgm/commit/ef7af0a28bbd6cef84abb11fccc9a3394e012c9a) | 2026-12-06T23:41:47Z | 12 commits | [Results](wasm/github-intel/report.md) |
 | wasm-selfbuild | CI Intel | Intel(R) Xeon(R) 6975P-C | [`ef7af0a28`](https://github.com/vishvananda/cppgm/commit/ef7af0a28bbd6cef84abb11fccc9a3394e012c9a) | 2026-12-06T23:41:47Z | 12 commits | [Results](wasm-selfbuild/github-intel/report.md) |
-| Backend performance | x86-64 | Intel(R) Xeon(R) 6975P-C | [`c72c4052d`](https://github.com/vishvananda/cppgm/commit/c72c4052d513f47a4e45dd34afdf11e177b19612) | 2026-12-12T18:24:10Z | 3 commits | [Results](backend/x86_64-linux-gnu/report.md) |
+| Backend performance | x86-64 | AMD EPYC 7763 64-Core Processor | [`13680022d`](https://github.com/vishvananda/cppgm/commit/13680022d97de76de9626a3349e27dc47ab45b94) | 2026-12-12T22:05:44Z | 0 commits | [Results](backend/x86_64-linux-gnu/report.md) |
 | Backend performance | WASI | AMD EPYC 9V74 80-Core Processor | [`c72c4052d`](https://github.com/vishvananda/cppgm/commit/c72c4052d513f47a4e45dd34afdf11e177b19612) | 2026-12-12T18:24:10Z | 3 commits | [Results](backend/wasm32-wasip1/report.md) |
 | Backend performance | Arm64 | Arm Neoverse N2 (implementer 0x41, part 0xd49, r0p0) | [`ef7af0a28`](https://github.com/vishvananda/cppgm/commit/ef7af0a28bbd6cef84abb11fccc9a3394e012c9a) | 2026-12-06T23:41:47Z | 12 commits | [Results](backend/aarch64-linux-gnu/report.md) |
