@@ -7,7 +7,7 @@ An asterisk marks a result at least 10 commits behind main, or outside its histo
 | Workload | Host | CPU | Measured commit | Commit date (UTC) | Age | Results |
 |---|---|---|---|---|---|---|
 | Public programs | EPYC | AMD EPYC 7763 64-Core Processor | [`13680022d`](https://github.com/vishvananda/cppgm/commit/13680022d97de76de9626a3349e27dc47ab45b94) | 2026-12-12T22:05:44Z | 1 commits | [Results](epyc/report.md) |
-| cppgm | EPYC | AMD EPYC 7763 64-Core Processor | [`13680022d`](https://github.com/vishvananda/cppgm/commit/13680022d97de76de9626a3349e27dc47ab45b94) | 2026-12-12T22:05:44Z | 1 commits | [Results](epyc/self-build.md) |
+| cppgm | EPYC | AMD EPYC 9V45 96-Core Processor | [`245df713a`](https://github.com/vishvananda/cppgm/commit/245df713a29076ad7ba397ffae6caf81dfccc1e5) | 2026-12-13T14:43:49Z | 0 commits | [Results](epyc/self-build.md) |
 | index-cpp | EPYC | AMD EPYC 7763 64-Core Processor | [`c72c4052d`](https://github.com/vishvananda/cppgm/commit/c72c4052d513f47a4e45dd34afdf11e177b19612) | 2026-12-12T18:24:10Z | 4 commits | [Results](index-cpp/epyc/report.md) |
 | simdjson | EPYC | AMD EPYC 7763 64-Core Processor | [`13680022d`](https://github.com/vishvananda/cppgm/commit/13680022d97de76de9626a3349e27dc47ab45b94) | 2026-12-12T22:05:44Z | 1 commits | [Results](simdjson/epyc/report.md) |
 | godot | EPYC | AMD EPYC 9V45 96-Core Processor | [`bab034e96`](https://github.com/vishvananda/cppgm/commit/bab034e968160b4c8af39502325881ecbb02c8d7) | 2026-12-12T16:52:53Z | 5 commits | [Results](godot/epyc/report.md) |
