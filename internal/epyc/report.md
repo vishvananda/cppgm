@@ -4,20 +4,20 @@ Fixed qualified cohort: **5,614 fixture groups / 5,724 translation units**, at `
 
 This measures object compilation of the common positive source subset, including driver startup. It does not replace the original assignment IR, ABI, diagnostic or runtime oracles. The fixed source selection is independent of timing; any failed compilation fails the run.
 
-Measured compiler: `c72c4052d513f47a4e45dd34afdf11e177b19612`. Input snapshot: `783dbfcf01360d923ff590d2048a0c1764761cc3`.
+Measured compiler: `13680022d97de76de9626a3349e27dc47ab45b94`. Input snapshot: `783dbfcf01360d923ff590d2048a0c1764761cc3`.
 
-CPU: AMD EPYC 7763 64-Core Processor. Workers per compiler: 4.
+CPU: AMD EPYC 9V74 80-Core Processor. Workers per compiler: 4.
 
 | Compiler | Accepted objects | Compile CPU seconds | Speed vs cppgm ↑ |
 |---|---:|---:|---:|
-| cppgm | 5724 / 5724 | 48.588 | 1.00× |
-| gcc | 5724 / 5724 | 196.737 | 4.05× |
-| clang | 5724 / 5724 | 276.069 | 5.68× |
+| cppgm | 5724 / 5724 | 38.061 | 1.00× |
+| gcc | 5724 / 5724 | 153.972 | 4.05× |
+| clang | 5724 / 5724 | 214.828 | 5.64× |
 
 One complete observation per compiler; sums include compiler subprocesses. Linking, execution and harness time are excluded. This is a compile-throughput observation, with no application-runtime score or claim about small changes.
 
 [Host and compiler identities](metadata.json) · [Measured results](results.json)
 
-[CI run](https://github.com/vishvananda/cppgm/actions/runs/49020109664) · [Shared comparison records](records.json)
+[CI run](https://github.com/vishvananda/cppgm/actions/runs/49037886003) · [Shared comparison records](records.json)
 
-[Raw per-unit observations in CI artifacts](https://github.com/vishvananda/cppgm/actions/runs/49020109664)
+[Raw per-unit observations in CI artifacts](https://github.com/vishvananda/cppgm/actions/runs/49037886003)
