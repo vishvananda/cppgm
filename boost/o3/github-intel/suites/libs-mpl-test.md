@@ -4,105 +4,105 @@ All original oracles passed for all three compilers. Seconds are child CPU, one 
 
 | Test | Kind | Compile cppgm | GCC | Clang | Test cppgm | GCC | Clang |
 |---|---|---:|---:|---:|---:|---:|---:|
-| increased_arity.test | COMPILE | 0.299344 | 1.303686 | 1.000561 | — | — | — |
-| largest_int.test | COMPILE | 0.095037 | 0.393740 | 0.346688 | — | — | — |
-| msvc_is_class.test | COMPILE | 0.011964 | 0.042279 | 0.051574 | — | — | — |
-| template_arity.test | COMPILE | 0.103275 | 0.390064 | 0.346958 | — | — | — |
-| is_seq.test | COMPILE | 0.004054 | 0.026975 | 0.030894 | — | — | — |
-| token_equal.test | COMPILE | 0.003912 | 0.021163 | 0.027405 | — | — | — |
-| advance.test | COMPILE | 0.110066 | 0.407684 | 0.407350 | — | — | — |
-| always.test | COMPILE | 0.112107 | 0.431786 | 0.414968 | — | — | — |
-| apply.test | COMPILE | 0.117568 | 0.432981 | 0.432027 | — | — | — |
-| apply_wrap.test | COMPILE | 0.101550 | 0.404098 | 0.397866 | — | — | — |
-| arithmetic.test | COMPILE | 0.111329 | 0.422912 | 0.425806 | — | — | — |
-| as_sequence.test | COMPILE | 0.120163 | 0.466387 | 0.441159 | — | — | — |
-| assert.test | COMPILE | 0.026761 | 0.081932 | 0.093651 | — | — | — |
-| at.test | COMPILE | 0.118981 | 0.488399 | 0.427129 | — | — | — |
-| back.test | COMPILE | 0.113836 | 0.441612 | 0.409683 | — | — | — |
-| bind.test | COMPILE | 0.109686 | 0.427980 | 0.401874 | — | — | — |
-| bitwise.test | COMPILE | 0.110207 | 0.435792 | 0.409832 | — | — | — |
-| bool.test | RUN | 0.101946 | 0.382547 | 0.421651 | 0.001095 | 0.003679 | 0.003314 |
-| comparison.test | COMPILE | 0.107849 | 0.410335 | 0.442951 | — | — | — |
-| contains.test | COMPILE | 0.130076 | 0.501077 | 0.547698 | — | — | — |
-| copy.test | COMPILE | 0.162436 | 0.619321 | 0.653778 | — | — | — |
-| copy_if.test | COMPILE | 0.141335 | 0.563994 | 0.543822 | — | — | — |
-| count.test | COMPILE | 0.130733 | 0.517835 | 0.491604 | — | — | — |
-| count_if.test | COMPILE | 0.137193 | 0.511656 | 0.497066 | — | — | — |
-| deque.test | COMPILE | 0.134421 | 0.499034 | 0.472782 | — | — | — |
-| distance.test | COMPILE | 0.124192 | 0.479280 | 0.432493 | — | — | — |
-| empty.test | COMPILE | 0.106909 | 0.434470 | 0.390822 | — | — | — |
-| equal.test | COMPILE | 0.129986 | 0.506980 | 0.453353 | — | — | — |
-| erase.test | COMPILE | 0.148198 | 0.572866 | 0.514419 | — | — | — |
-| erase_range.test | COMPILE | 0.140453 | 0.533458 | 0.488799 | — | — | — |
-| eval_if.test | COMPILE | 0.102105 | 0.395322 | 0.361762 | — | — | — |
-| filter_view.test | COMPILE | 0.135855 | 0.534087 | 0.482784 | — | — | — |
-| find.test | COMPILE | 0.134449 | 0.491715 | 0.478403 | — | — | — |
-| find_if.test | COMPILE | 0.136768 | 0.518081 | 0.484985 | — | — | — |
-| fold.test | COMPILE | 0.142277 | 0.535841 | 0.515146 | — | — | — |
-| for_each.test | RUN | 0.215546 | 0.870007 | 0.779150 | 0.001123 | 0.003336 | 0.001866 |
-| front.test | COMPILE | 0.116184 | 0.432967 | 0.394954 | — | — | — |
-| get_tag_def.test | COMPILE | 0.105154 | 0.399839 | 0.330392 | — | — | — |
-| has_xxx.test | COMPILE | 0.105927 | 0.419500 | 0.379699 | — | — | — |
-| identity.test | COMPILE | 0.113033 | 0.456402 | 0.394982 | — | — | — |
-| if.test | COMPILE | 0.101522 | 0.393695 | 0.364521 | — | — | — |
-| index_of.test | COMPILE | 0.128023 | 0.545957 | 0.466256 | — | — | — |
-| inherit.test | COMPILE | 0.106045 | 0.432083 | 0.382133 | — | — | — |
-| insert.test | COMPILE | 0.146311 | 0.612675 | 0.585443 | — | — | — |
-| insert_range.test | COMPILE | 0.199746 | 0.768453 | 0.865749 | — | — | — |
-| int.test | RUN | 0.105468 | 0.403839 | 0.434192 | 0.001166 | 0.002910 | 0.002546 |
-| char.test | RUN | 0.107911 | 0.404315 | 0.431404 | 0.001334 | 0.002851 | 0.003252 |
-| char_unsigned.test | RUN | 0.109339 | 0.420133 | 0.414870 | 0.000831 | 0.004142 | 0.002174 |
-| integral_c.test | RUN | 0.120818 | 0.546217 | 0.506134 | 0.001114 | 0.003111 | 0.002228 |
-| integral_c_unsigned.test | RUN | 0.115806 | 0.520770 | 0.499692 | 0.001191 | 0.003250 | 0.001747 |
-| is_placeholder.test | COMPILE | 0.101136 | 0.371896 | 0.372368 | — | — | — |
-| is_sequence.test | COMPILE | 0.114167 | 0.497512 | 0.455661 | — | — | — |
-| iterator_tags.test | COMPILE | 0.105894 | 0.433584 | 0.377775 | — | — | — |
-| joint_view.test | COMPILE | 0.138936 | 0.549100 | 0.497885 | — | — | — |
-| lambda.test | COMPILE | 0.130054 | 0.491163 | 0.466495 | — | — | — |
-| lambda_args.test | COMPILE | 0.123645 | 0.453226 | 0.460204 | — | — | — |
-| list.test | COMPILE | 0.125882 | 0.475602 | 0.446388 | — | — | — |
-| list_c.test | COMPILE | 0.126308 | 0.513747 | 0.469819 | — | — | — |
-| logical.test | COMPILE | 0.099924 | 0.411029 | 0.366306 | — | — | — |
-| lower_bound.test | COMPILE | 0.127623 | 0.526218 | 0.482295 | — | — | — |
-| map.test | COMPILE | 0.153838 | 0.643403 | 0.600136 | — | — | — |
-| max_element.test | COMPILE | 0.124509 | 0.456856 | 0.456724 | — | — | — |
-| min_max.test | COMPILE | 0.105710 | 0.405811 | 0.382789 | — | — | — |
-| multiset.test | COMPILE | 0.136073 | 0.525707 | 0.484585 | — | — | — |
-| next.test | COMPILE | 0.097238 | 0.393866 | 0.388686 | — | — | — |
-| no_has_xxx.test | COMPILE | 0.108445 | 0.414306 | 0.417794 | — | — | — |
-| numeric_ops.test | COMPILE | 0.118640 | 0.468217 | 0.444312 | — | — | — |
-| pair_view.test | COMPILE | 0.137796 | 0.528868 | 0.512143 | — | — | — |
-| partition.test | COMPILE | 0.147508 | 0.560027 | 0.541343 | — | — | — |
-| pop_front.test | COMPILE | 0.123181 | 0.469970 | 0.443465 | — | — | — |
-| push_back.test | COMPILE | 0.105141 | 0.399617 | 0.371282 | — | — | — |
-| push_front.test | COMPILE | 0.121374 | 0.509964 | 0.419851 | — | — | — |
-| quote.test | COMPILE | 0.101673 | 0.389648 | 0.338112 | — | — | — |
-| range_c.test | COMPILE | 0.130719 | 0.491761 | 0.430589 | — | — | — |
-| remove.test | COMPILE | 0.136048 | 0.509741 | 0.450101 | — | — | — |
-| remove_if.test | COMPILE | 0.139622 | 0.549057 | 0.485012 | — | — | — |
-| replace.test | COMPILE | 0.149980 | 0.599489 | 0.500702 | — | — | — |
-| replace_if.test | COMPILE | 0.150805 | 0.608382 | 0.507211 | — | — | — |
-| reverse.test | COMPILE | 0.143656 | 0.578918 | 0.477631 | — | — | — |
-| same_as.test | COMPILE | 0.109914 | 0.423385 | 0.368798 | — | — | — |
-| set.test | COMPILE | 0.185318 | 0.743599 | 0.730078 | — | — | — |
-| set_c.test | COMPILE | 0.143937 | 0.493864 | 0.460056 | — | — | — |
-| single_view.test | COMPILE | 0.131245 | 0.469257 | 0.410337 | — | — | — |
-| size.test | COMPILE | 0.120503 | 0.458530 | 0.404058 | — | — | — |
-| size_t.test | RUN | 0.106272 | 0.380612 | 0.393600 | 0.001203 | 0.004193 | 0.002313 |
-| sizeof.test | COMPILE | 0.105086 | 0.360741 | 0.340451 | — | — | — |
-| sort.test | COMPILE | 0.163997 | 0.612429 | 0.602937 | — | — | — |
-| stable_partition.test | COMPILE | 0.154424 | 0.583433 | 0.575872 | — | — | — |
-| transform.test | COMPILE | 0.160741 | 0.639979 | 0.613719 | — | — | — |
-| transform_view.test | COMPILE | 0.132465 | 0.501045 | 0.485692 | — | — | — |
-| unique.test | COMPILE | 0.136262 | 0.511187 | 0.484720 | — | — | — |
-| unpack_args.test | COMPILE | 0.126379 | 0.481820 | 0.433315 | — | — | — |
-| upper_bound.test | COMPILE | 0.134010 | 0.472481 | 0.441180 | — | — | — |
-| vector.test | COMPILE | 0.154768 | 0.575075 | 0.557030 | — | — | — |
-| vector_c.test | COMPILE | 0.134522 | 0.480271 | 0.451089 | — | — | — |
-| zip_view.test | COMPILE | 0.185387 | 0.719553 | 0.695042 | — | — | — |
-| string.test | RUN | 0.295333 | 1.434443 | 1.068487 | 0.000897 | 0.002562 | 0.001189 |
-| issue_69.test | RUN | 0.010213 | 0.057223 | 0.066947 | 0.000394 | 0.000871 | 0.004008 |
-| issue_84.test | RUN | 0.031117 | 0.101168 | 0.092006 | 0.000391 | 0.000917 | 0.001595 |
+| increased_arity.test | COMPILE | 0.291659 | 0.839016 | 0.786996 | — | — | — |
+| largest_int.test | COMPILE | 0.093337 | 0.235291 | 0.290317 | — | — | — |
+| msvc_is_class.test | COMPILE | 0.011409 | 0.028556 | 0.032654 | — | — | — |
+| template_arity.test | COMPILE | 0.095275 | 0.233949 | 0.286552 | — | — | — |
+| is_seq.test | COMPILE | 0.003932 | 0.010006 | 0.018508 | — | — | — |
+| token_equal.test | COMPILE | 0.003992 | 0.009954 | 0.017292 | — | — | — |
+| advance.test | COMPILE | 0.104081 | 0.269317 | 0.305961 | — | — | — |
+| always.test | COMPILE | 0.104250 | 0.272408 | 0.320153 | — | — | — |
+| apply.test | COMPILE | 0.112208 | 0.279083 | 0.341139 | — | — | — |
+| apply_wrap.test | COMPILE | 0.094165 | 0.242063 | 0.285740 | — | — | — |
+| arithmetic.test | COMPILE | 0.105730 | 0.268579 | 0.319405 | — | — | — |
+| as_sequence.test | COMPILE | 0.114398 | 0.298550 | 0.340435 | — | — | — |
+| assert.test | COMPILE | 0.027041 | 0.054864 | 0.060351 | — | — | — |
+| at.test | COMPILE | 0.115380 | 0.288956 | 0.343079 | — | — | — |
+| back.test | COMPILE | 0.106649 | 0.279473 | 0.326519 | — | — | — |
+| bind.test | COMPILE | 0.104678 | 0.267221 | 0.311514 | — | — | — |
+| bitwise.test | COMPILE | 0.105873 | 0.273058 | 0.320224 | — | — | — |
+| bool.test | RUN | 0.093934 | 0.239993 | 0.292780 | 0.001051 | 0.001185 | 0.001080 |
+| comparison.test | COMPILE | 0.104765 | 0.273121 | 0.323518 | — | — | — |
+| contains.test | COMPILE | 0.128430 | 0.330221 | 0.378031 | — | — | — |
+| copy.test | COMPILE | 0.149730 | 0.391774 | 0.457048 | — | — | — |
+| copy_if.test | COMPILE | 0.135912 | 0.348532 | 0.413693 | — | — | — |
+| count.test | COMPILE | 0.122376 | 0.325932 | 0.391768 | — | — | — |
+| count_if.test | COMPILE | 0.136532 | 0.344287 | 0.397413 | — | — | — |
+| deque.test | COMPILE | 0.129785 | 0.330372 | 0.386716 | — | — | — |
+| distance.test | COMPILE | 0.120537 | 0.298618 | 0.361435 | — | — | — |
+| empty.test | COMPILE | 0.104198 | 0.271506 | 0.322149 | — | — | — |
+| equal.test | COMPILE | 0.120373 | 0.315370 | 0.357072 | — | — | — |
+| erase.test | COMPILE | 0.140960 | 0.362188 | 0.420803 | — | — | — |
+| erase_range.test | COMPILE | 0.128873 | 0.346753 | 0.401954 | — | — | — |
+| eval_if.test | COMPILE | 0.097749 | 0.247610 | 0.292814 | — | — | — |
+| filter_view.test | COMPILE | 0.128862 | 0.350424 | 0.389554 | — | — | — |
+| find.test | COMPILE | 0.123451 | 0.327459 | 0.382768 | — | — | — |
+| find_if.test | COMPILE | 0.125417 | 0.340253 | 0.399705 | — | — | — |
+| fold.test | COMPILE | 0.138222 | 0.351182 | 0.424330 | — | — | — |
+| for_each.test | RUN | 0.195333 | 0.525708 | 0.644630 | 0.001067 | 0.001181 | 0.001105 |
+| front.test | COMPILE | 0.108952 | 0.276494 | 0.332917 | — | — | — |
+| get_tag_def.test | COMPILE | 0.091225 | 0.241854 | 0.285963 | — | — | — |
+| has_xxx.test | COMPILE | 0.103155 | 0.262988 | 0.322959 | — | — | — |
+| identity.test | COMPILE | 0.098145 | 0.271870 | 0.318111 | — | — | — |
+| if.test | COMPILE | 0.094864 | 0.241718 | 0.284685 | — | — | — |
+| index_of.test | COMPILE | 0.120380 | 0.312998 | 0.363194 | — | — | — |
+| inherit.test | COMPILE | 0.096165 | 0.250151 | 0.289511 | — | — | — |
+| insert.test | COMPILE | 0.140419 | 0.368384 | 0.438343 | — | — | — |
+| insert_range.test | COMPILE | 0.189364 | 0.495912 | 0.623075 | — | — | — |
+| int.test | RUN | 0.101153 | 0.268229 | 0.324610 | 0.001013 | 0.001274 | 0.001066 |
+| char.test | RUN | 0.101854 | 0.272429 | 0.314429 | 0.001020 | 0.001053 | 0.001125 |
+| char_unsigned.test | RUN | 0.098913 | 0.271287 | 0.316601 | 0.001060 | 0.001202 | 0.001002 |
+| integral_c.test | RUN | 0.115559 | 0.347599 | 0.401729 | 0.001015 | 0.001169 | 0.001051 |
+| integral_c_unsigned.test | RUN | 0.099995 | 0.343367 | 0.399384 | 0.001002 | 0.001235 | 0.000925 |
+| is_placeholder.test | COMPILE | 0.096024 | 0.240967 | 0.283014 | — | — | — |
+| is_sequence.test | COMPILE | 0.111151 | 0.301600 | 0.346726 | — | — | — |
+| iterator_tags.test | COMPILE | 0.097295 | 0.253191 | 0.299566 | — | — | — |
+| joint_view.test | COMPILE | 0.123546 | 0.339271 | 0.396505 | — | — | — |
+| lambda.test | COMPILE | 0.124221 | 0.313888 | 0.373379 | — | — | — |
+| lambda_args.test | COMPILE | 0.109983 | 0.294347 | 0.363650 | — | — | — |
+| list.test | COMPILE | 0.120759 | 0.312507 | 0.361978 | — | — | — |
+| list_c.test | COMPILE | 0.118964 | 0.303356 | 0.377589 | — | — | — |
+| logical.test | COMPILE | 0.095249 | 0.240422 | 0.297168 | — | — | — |
+| lower_bound.test | COMPILE | 0.122381 | 0.316847 | 0.369858 | — | — | — |
+| map.test | COMPILE | 0.139028 | 0.390119 | 0.459961 | — | — | — |
+| max_element.test | COMPILE | 0.115698 | 0.301055 | 0.361609 | — | — | — |
+| min_max.test | COMPILE | 0.100098 | 0.248704 | 0.309986 | — | — | — |
+| multiset.test | COMPILE | 0.127109 | 0.333172 | 0.390170 | — | — | — |
+| next.test | COMPILE | 0.090183 | 0.242024 | 0.291675 | — | — | — |
+| no_has_xxx.test | COMPILE | 0.102074 | 0.260143 | 0.321658 | — | — | — |
+| numeric_ops.test | COMPILE | 0.107844 | 0.285621 | 0.352363 | — | — | — |
+| pair_view.test | COMPILE | 0.135192 | 0.336893 | 0.392505 | — | — | — |
+| partition.test | COMPILE | 0.127790 | 0.364905 | 0.433207 | — | — | — |
+| pop_front.test | COMPILE | 0.121160 | 0.301337 | 0.354970 | — | — | — |
+| push_back.test | COMPILE | 0.094651 | 0.246201 | 0.300364 | — | — | — |
+| push_front.test | COMPILE | 0.117808 | 0.291996 | 0.360755 | — | — | — |
+| quote.test | COMPILE | 0.093135 | 0.226940 | 0.292567 | — | — | — |
+| range_c.test | COMPILE | 0.122716 | 0.321939 | 0.357042 | — | — | — |
+| remove.test | COMPILE | 0.128955 | 0.336921 | 0.371729 | — | — | — |
+| remove_if.test | COMPILE | 0.129849 | 0.349766 | 0.417242 | — | — | — |
+| replace.test | COMPILE | 0.140956 | 0.379538 | 0.430831 | — | — | — |
+| replace_if.test | COMPILE | 0.142365 | 0.387660 | 0.444775 | — | — | — |
+| reverse.test | COMPILE | 0.137927 | 0.356654 | 0.420045 | — | — | — |
+| same_as.test | COMPILE | 0.103892 | 0.257082 | 0.316908 | — | — | — |
+| set.test | COMPILE | 0.165891 | 0.503016 | 0.609316 | — | — | — |
+| set_c.test | COMPILE | 0.133145 | 0.339335 | 0.420503 | — | — | — |
+| single_view.test | COMPILE | 0.119454 | 0.317532 | 0.365725 | — | — | — |
+| size.test | COMPILE | 0.115696 | 0.292629 | 0.347885 | — | — | — |
+| size_t.test | RUN | 0.098878 | 0.277494 | 0.325699 | 0.001039 | 0.001209 | 0.001059 |
+| sizeof.test | COMPILE | 0.092604 | 0.241540 | 0.278895 | — | — | — |
+| sort.test | COMPILE | 0.147057 | 0.393634 | 0.459815 | — | — | — |
+| stable_partition.test | COMPILE | 0.145475 | 0.366120 | 0.435330 | — | — | — |
+| transform.test | COMPILE | 0.152832 | 0.398896 | 0.474569 | — | — | — |
+| transform_view.test | COMPILE | 0.122471 | 0.320377 | 0.375425 | — | — | — |
+| unique.test | COMPILE | 0.130903 | 0.332427 | 0.390913 | — | — | — |
+| unpack_args.test | COMPILE | 0.122409 | 0.311278 | 0.363405 | — | — | — |
+| upper_bound.test | COMPILE | 0.125570 | 0.310178 | 0.371194 | — | — | — |
+| vector.test | COMPILE | 0.144298 | 0.376548 | 0.436676 | — | — | — |
+| vector_c.test | COMPILE | 0.121262 | 0.317572 | 0.382835 | — | — | — |
+| zip_view.test | COMPILE | 0.169992 | 0.479257 | 0.535556 | — | — | — |
+| string.test | RUN | 0.275654 | 0.923728 | 0.847403 | 0.000786 | 0.000865 | 0.000808 |
+| issue_69.test | RUN | 0.011893 | 0.034540 | 0.035037 | 0.000363 | 0.000434 | 0.001013 |
+| issue_84.test | RUN | 0.031245 | 0.068213 | 0.065865 | 0.000343 | 0.000385 | 0.000764 |
 
 ## Native runtime replay
 
@@ -110,25 +110,25 @@ Child CPU of successful native tests, with process startup included; GDB and exp
 
 | Reference | CPU speedup ↑ | Paired blocks | A/A speedup |
 |---|---:|---|---:|
-| gcc | 1.041× | 1.056×, 1.026× | 1.033× |
-| clang | 1.111× | 1.132×, 1.089× | 1.032× |
+| gcc | 0.993× | 0.986×, 1.001× | 0.999× |
+| clang | 1.109×† | 1.142×, 1.077× | 0.979× |
 
-† A/A drift or paired-block spread exceeds 5%; small differences are unresolved. 1375 native tests in the full cohort; 1360 have byte-identical output throughout. [Raw replay evidence in CI artifacts](https://github.com/vishvananda/cppgm/actions/runs/49005890949).
+† A/A drift or paired-block spread exceeds 5%; small differences are unresolved. 1375 native tests in the full cohort; 1364 have byte-identical output throughout. [Raw replay evidence in CI artifacts](https://github.com/vishvananda/cppgm/actions/runs/49037886003).
 
 | Test | Repeats | CPU cppgm | GCC | Clang | Output check |
 |---|---:|---:|---:|---:|---|
-| bool.test | 10 | 0.000832s | 0.000879s | 0.000835s | byte equality observed |
-| char.test | 10 | 0.000861s | 0.000859s | 0.000845s | byte equality observed |
-| char_unsigned.test | 10 | 0.000854s | 0.000874s | 0.000857s | byte equality observed |
-| for_each.test | 10 | 0.000854s | 0.000881s | 0.000870s | byte equality observed |
-| int.test | 10 | 0.000867s | 0.000903s | 0.000821s | byte equality observed |
-| integral_c.test | 10 | 0.000845s | 0.000926s | 0.000827s | byte equality observed |
-| integral_c_unsigned.test | 10 | 0.000840s | 0.000933s | 0.000839s | byte equality observed |
-| issue_69.test | 10 | 0.000397s | 0.000435s | 0.000802s | byte equality observed |
-| issue_84.test | 10 | 0.000383s | 0.000420s | 0.000784s | byte equality observed |
-| size_t.test | 10 | 0.000829s | 0.000902s | 0.000814s | byte equality observed |
-| string.test | 10 | 0.000840s | 0.000922s | 0.000829s | byte equality observed |
+| bool.test | 10 | 0.000791s | 0.000830s | 0.000846s | byte equality observed |
+| char.test | 10 | 0.000800s | 0.000813s | 0.000848s | byte equality observed |
+| char_unsigned.test | 10 | 0.000798s | 0.000800s | 0.000835s | byte equality observed |
+| for_each.test | 10 | 0.000814s | 0.000793s | 0.000829s | byte equality observed |
+| int.test | 10 | 0.000815s | 0.000769s | 0.000811s | byte equality observed |
+| integral_c.test | 10 | 0.000806s | 0.000774s | 0.000782s | byte equality observed |
+| integral_c_unsigned.test | 10 | 0.000815s | 0.000778s | 0.000793s | byte equality observed |
+| issue_69.test | 10 | 0.000360s | 0.000368s | 0.000758s | byte equality observed |
+| issue_84.test | 10 | 0.000361s | 0.000359s | 0.000791s | byte equality observed |
+| size_t.test | 10 | 0.000791s | 0.000787s | 0.000798s | byte equality observed |
+| string.test | 10 | 0.000802s | 0.000784s | 0.000798s | byte equality observed |
 
-[Raw outcomes, commands and timing observations in CI artifacts](https://github.com/vishvananda/cppgm/actions/runs/49005890949).
+[Raw outcomes, commands and timing observations in CI artifacts](https://github.com/vishvananda/cppgm/actions/runs/49037886003).
 
 [Comparison records](../results.json) · [Host and toolchains](../metadata.json)
