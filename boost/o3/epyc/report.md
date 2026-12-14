@@ -6,23 +6,23 @@ Compilation counts child CPU of C++ test compilations, including expected reject
 
 | Suite | Declarations | Compile CPU cppgm | GCC | Clang | Test CPU cppgm | GCC | Clang |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [libs/accumulators/test](suites/libs-accumulators-test.md) | 49 | 69.548s | 3.092× | 3.907× | 3.031s | 1.150× | 1.013× |
-| [libs/asio/test](suites/libs-asio-test.md) | 295 | 189.639s | 5.266× | 5.935× | 0.281s | 1.043× | 1.062× |
-| [libs/container/test](suites/libs-container-test.md) | 89 | 135.279s | 6.074× | 5.067× | 2.409s | 1.033× | 1.077× |
-| [libs/function/test](suites/libs-function-test.md) | 49 | 11.614s | 2.870× | 3.753× | 0.078s | 1.046× | 1.052× |
-| [libs/fusion/test](suites/libs-fusion-test.md) | 221 | 86.465s | 2.632× | 3.586× | 0.375s | 1.043× | 1.007× |
-| [libs/json/test](suites/libs-json-test.md) | 50 | 83.878s | 6.734× | 5.717× | 3.211s | 0.838× | 1.124× |
-| [libs/mp11/test](suites/libs-mp11-test.md) | 234 | 58.282s | 5.362× | 4.170× | 0.380s | 1.059× | 1.136× |
-| [libs/mpl/test](suites/libs-mpl-test.md) | 99 | 21.083s | 2.389× | 3.343× | 0.017s | 1.120× | 1.207× |
-| [libs/optional/test](suites/libs-optional-test.md) | 74 | 13.452s | 2.908× | 3.685× | 0.075s | 1.030× | 1.064× |
-| [libs/proto/test](suites/libs-proto-test.md) | 23 | 19.270s | 2.901× | 3.528× | 0.078s | 1.012× | 1.056× |
-| [libs/qvm/test](suites/libs-qvm-test.md) | 134 | 49.125s | 2.836× | 4.064× | 0.321s | 0.942× | 0.934× |
-| [libs/spirit/repository/test](suites/libs-spirit-repository-test.md) | 8 | 20.175s | 3.582× | 4.234× | 0.016s | 0.996× | 0.919× |
-| [libs/type_erasure/test](suites/libs-type_erasure-test.md) | 60 | 46.311s | 4.894× | 4.859× | 0.153s | 0.966× | 0.986× |
-| [libs/type_traits/test](suites/libs-type_traits-test.md) | 218 | 50.201s | 3.434× | 6.969× | 0.337s | 1.065× | 1.106× |
-| [libs/uuid/test](suites/libs-uuid-test.md) | 80 | 22.689s | 3.717× | 4.192× | 0.174s | 1.044× | 1.020× |
-| [libs/variant2/test](suites/libs-variant2-test.md) | 84 | 52.641s | 3.040× | 5.001× | 0.104s | 1.016× | 0.997× |
-| [libs/xpressive/test](suites/libs-xpressive-test.md) | 51 | 89.156s | 4.873× | 4.826× | 0.181s | 1.123× | 1.025× |
+| [libs/accumulators/test](suites/libs-accumulators-test.md) | 49 | 69.249s | 3.092× | 4.006× | 3.021s | 1.153× | 1.013× |
+| [libs/asio/test](suites/libs-asio-test.md) | 295 | 189.357s | 5.217× | 5.984× | 0.275s | 1.055× | 1.084× |
+| [libs/container/test](suites/libs-container-test.md) | 89 | 134.216s | 6.093× | 5.133× | 2.414s | 1.016× | 1.067× |
+| [libs/function/test](suites/libs-function-test.md) | 49 | 11.669s | 2.862× | 3.809× | 0.077s | 1.061× | 1.094× |
+| [libs/fusion/test](suites/libs-fusion-test.md) | 221 | 87.412s | 2.604× | 3.631× | 0.377s | 1.049× | 1.035× |
+| [libs/json/test](suites/libs-json-test.md) | 50 | 83.693s | 6.701× | 5.704× | 3.275s | 0.893× | 1.137× |
+| [libs/mp11/test](suites/libs-mp11-test.md) | 234 | 58.702s | 5.248× | 4.165× | 0.376s | 1.056× | 1.163× |
+| [libs/mpl/test](suites/libs-mpl-test.md) | 99 | 21.236s | 2.356× | 3.385× | 0.018s | 1.025× | 1.089× |
+| [libs/optional/test](suites/libs-optional-test.md) | 74 | 13.528s | 2.875× | 3.688× | 0.074s | 1.026× | 1.096× |
+| [libs/proto/test](suites/libs-proto-test.md) | 23 | 19.247s | 2.900× | 3.565× | 0.077s | 1.035× | 1.050× |
+| [libs/qvm/test](suites/libs-qvm-test.md) | 134 | 49.382s | 2.839× | 4.122× | 0.315s | 0.965× | 0.957× |
+| [libs/spirit/repository/test](suites/libs-spirit-repository-test.md) | 8 | 19.866s | 3.682× | 4.400× | 0.015s | 0.995× | 0.991× |
+| [libs/type_erasure/test](suites/libs-type_erasure-test.md) | 60 | 45.757s | 4.986× | 4.919× | 0.155s | 0.957× | 1.004× |
+| [libs/type_traits/test](suites/libs-type_traits-test.md) | 218 | 50.705s | 3.354× | 6.970× | 0.338s | 1.048× | 1.106× |
+| [libs/uuid/test](suites/libs-uuid-test.md) | 80 | 23.239s | 3.601× | 4.146× | 0.180s | 1.000× | 1.023× |
+| [libs/variant2/test](suites/libs-variant2-test.md) | 84 | 53.006s | 3.023× | 5.043× | 0.105s | 1.027× | 1.040× |
+| [libs/xpressive/test](suites/libs-xpressive-test.md) | 51 | 90.570s | 4.822× | 4.786× | 0.182s | 1.133× | 1.038× |
 
 Performance uses O3 with assertions enabled; the GDB test remains Og and is correctness-only.
 
@@ -32,11 +32,11 @@ Child CPU of successful native tests, with process startup included; GDB and exp
 
 | Reference | CPU speedup ↑ | Paired blocks | A/A speedup |
 |---|---:|---|---:|
-| gcc | 1.039× | 1.045×, 1.034× | 0.996× |
-| clang | 1.034× | 1.036×, 1.031× | 1.000× |
+| gcc | 1.041× | 1.046×, 1.036× | 1.001× |
+| clang | 1.023× | 1.019×, 1.027× | 1.004× |
 
-† A/A drift or paired-block spread exceeds 5%; small differences are unresolved. 1375 native tests in the full cohort; 1360 have byte-identical output throughout. [Raw replay evidence in CI artifacts](https://github.com/vishvananda/cppgm/actions/runs/49020109664).
+† A/A drift or paired-block spread exceeds 5%; small differences are unresolved. 1375 native tests in the full cohort; 1359 have byte-identical output throughout. [Raw replay evidence in CI artifacts](https://github.com/vishvananda/cppgm/actions/runs/49199086349).
 
 Exact commands, per-test times, native outcomes and toolchain/host identities are retained with the results.
 
-[Shared comparison](standard/summary.md) · [Version-1 records](standard/records.json) · [CI run](https://github.com/vishvananda/cppgm/actions/runs/49020109664)
+[Shared comparison](standard/summary.md) · [Version-1 records](standard/records.json) · [CI run](https://github.com/vishvananda/cppgm/actions/runs/49199086349)
