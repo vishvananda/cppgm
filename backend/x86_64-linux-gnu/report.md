@@ -1,14 +1,14 @@
 # x86-64 backend performance
 
-Measured `245df713a29076ad7ba397ffae6caf81dfccc1e5` on Intel(R) Xeon(R) 6973P-C. [CI run and raw observations](https://github.com/vishvananda/cppgm/actions/runs/49129567560)
+Measured `4c83c8436fad08d87e00bebb36a32d46545c559e` on Intel(R) Xeon(R) 6975P-C. [CI run and raw observations](https://github.com/vishvananda/cppgm/actions/runs/49199086349)
 
 ### Portable public benchmarks on x86_64-linux-gnu
 
 | Program | Runtime speedup vs Clang O3 |
 | --- | ---: |
-| Prolangs-C++/primes | 1.00× |
-| Stanford/Bubblesort | 0.98× |
-| Stanford/FloatMM | 0.78× |
+| Prolangs-C++/primes | 1.01× |
+| Stanford/Bubblesort | 1.00× |
+| Stanford/FloatMM | 0.85× |
 | Stanford/Puzzle | 0.99× |
 | Stanford/Treesort | 1.05× |
 
