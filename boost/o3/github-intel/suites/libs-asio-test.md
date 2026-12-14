@@ -4,301 +4,301 @@ All original oracles passed for all three compilers. Seconds are child CPU, one 
 
 | Test | Kind | Compile cppgm | GCC | Clang | Test cppgm | GCC | Clang |
 |---|---|---:|---:|---:|---:|---:|---:|
-| any_completion_executor.test | RUN | 0.532463 | 3.411996 | 3.024808 | 0.001683 | 0.001594 | 0.002053 |
-| any_completion_executor_select.test | RUN | 0.545519 | 3.431622 | 3.172900 | 0.001737 | 0.001733 | 0.001920 |
-| any_completion_handler.test | RUN | 0.612916 | 3.123784 | 2.812129 | 0.001276 | 0.001282 | 0.001249 |
-| any_completion_handler_select.test | RUN | 0.608847 | 3.221997 | 2.971695 | 0.001573 | 0.001317 | 0.001588 |
-| any_io_executor.test | RUN | 0.559616 | 3.670749 | 3.310998 | 0.001819 | 0.001873 | 0.002005 |
-| any_io_executor_select.test | RUN | 0.577868 | 3.623844 | 3.468470 | 0.001384 | 0.002132 | 0.001997 |
-| append.test | RUN | 0.516038 | 2.934436 | 2.480316 | 0.001107 | 0.001520 | 0.001345 |
-| append_select.test | RUN | 0.532310 | 3.026541 | 2.467222 | 0.001203 | 0.001430 | 0.001397 |
-| as_tuple.test | RUN | 0.687513 | 3.567947 | 3.523668 | 0.001420 | 0.001463 | 0.001469 |
-| as_tuple_select.test | RUN | 0.694113 | 3.544572 | 3.472954 | 0.001391 | 0.001571 | 0.001520 |
-| associated_allocator.test | LINK | 0.126966 | 0.293099 | 0.367411 | — | — | — |
-| associated_allocator_select.test | LINK | 0.132131 | 0.288143 | 0.360550 | — | — | — |
-| associated_cancellation_slot.test | LINK | 0.142686 | 0.313750 | 0.400797 | — | — | — |
-| associated_cancellation_slot_select.test | LINK | 0.148747 | 0.316364 | 0.395796 | — | — | — |
-| associated_executor.test | LINK | 0.206828 | 0.539963 | 0.693523 | — | — | — |
-| associated_executor_select.test | LINK | 0.208707 | 0.542765 | 0.683410 | — | — | — |
-| associated_immediate_executor.test | LINK | 0.190767 | 0.504997 | 0.598596 | — | — | — |
-| associated_immediate_executor_select.test | LINK | 0.195302 | 0.505148 | 0.598130 | — | — | — |
-| associator.test | LINK | 0.104311 | 0.232737 | 0.302625 | — | — | — |
-| associator_select.test | LINK | 0.104942 | 0.239454 | 0.301306 | — | — | — |
-| awaitable.test | LINK | 0.105038 | 0.240840 | 0.297311 | — | — | — |
-| awaitable_select.test | LINK | 0.110346 | 0.241782 | 0.303151 | — | — | — |
-| basic_datagram_socket.test | LINK | 0.330583 | 0.760809 | 1.144370 | — | — | — |
-| basic_datagram_socket_select.test | LINK | 0.335753 | 0.784518 | 1.165120 | — | — | — |
-| basic_deadline_timer.test | LINK | 0.390538 | 0.922757 | 1.310090 | — | — | — |
-| basic_deadline_timer_select.test | LINK | 0.403055 | 0.918723 | 1.330161 | — | — | — |
-| basic_file.test | LINK | 0.105490 | 0.238593 | 0.301566 | — | — | — |
-| basic_file_select.test | LINK | 0.103717 | 0.244702 | 0.302415 | — | — | — |
-| basic_random_access_file.test | LINK | 0.110911 | 0.243058 | 0.303469 | — | — | — |
-| basic_random_access_file_select.test | LINK | 0.109644 | 0.240187 | 0.302572 | — | — | — |
-| basic_raw_socket.test | LINK | 0.335720 | 0.763537 | 1.141759 | — | — | — |
-| basic_raw_socket_select.test | LINK | 0.339240 | 0.786934 | 1.158226 | — | — | — |
-| basic_readable_pipe.test | LINK | 0.318054 | 0.735023 | 0.988134 | — | — | — |
-| basic_readable_pipe_select.test | LINK | 0.342640 | 0.776969 | 1.197719 | — | — | — |
-| basic_seq_packet_socket.test | LINK | 0.333587 | 0.774869 | 1.128787 | — | — | — |
-| basic_seq_packet_socket_select.test | LINK | 0.336648 | 0.784276 | 1.168106 | — | — | — |
-| basic_signal_set.test | LINK | 0.307768 | 0.707580 | 0.892377 | — | — | — |
-| basic_signal_set_select.test | LINK | 0.323306 | 0.753936 | 1.114101 | — | — | — |
-| basic_socket_acceptor.test | LINK | 0.341830 | 0.772828 | 1.141224 | — | — | — |
-| basic_socket_acceptor_select.test | LINK | 0.343719 | 0.783128 | 1.167137 | — | — | — |
-| basic_stream_file.test | LINK | 0.104110 | 0.239037 | 0.300613 | — | — | — |
-| basic_stream_file_select.test | LINK | 0.105366 | 0.238915 | 0.296922 | — | — | — |
-| basic_stream_socket.test | LINK | 0.334540 | 0.762473 | 1.139455 | — | — | — |
-| basic_stream_socket_select.test | LINK | 0.340291 | 0.787115 | 1.164984 | — | — | — |
-| basic_streambuf.test | LINK | 0.161541 | 0.345011 | 0.446688 | — | — | — |
-| basic_streambuf_select.test | LINK | 0.162108 | 0.345162 | 0.441109 | — | — | — |
-| basic_waitable_timer.test | LINK | 0.311704 | 0.718145 | 1.062023 | — | — | — |
-| basic_waitable_timer_select.test | LINK | 0.318497 | 0.736459 | 1.090161 | — | — | — |
-| basic_writable_pipe.test | LINK | 0.321406 | 0.723429 | 0.986778 | — | — | — |
-| basic_writable_pipe_select.test | LINK | 0.330731 | 0.779217 | 1.194940 | — | — | — |
-| bind_allocator.test | RUN | 0.564914 | 2.932656 | 2.734043 | 0.001922 | 0.001704 | 0.001706 |
-| bind_allocator_select.test | RUN | 0.581021 | 3.001616 | 2.674072 | 0.001567 | 0.001631 | 0.001685 |
-| bind_cancellation_slot.test | RUN | 0.578222 | 3.020696 | 2.749684 | 0.001424 | 0.000927 | 0.001029 |
-| bind_cancellation_slot_select.test | RUN | 0.590467 | 3.001414 | 2.652597 | 0.001004 | 0.000959 | 0.001047 |
-| bind_executor.test | RUN | 0.391591 | 2.057039 | 1.739213 | 0.001697 | 0.001582 | 0.001650 |
-| bind_executor_select.test | RUN | 0.399722 | 2.057797 | 1.716201 | 0.001519 | 0.001331 | 0.001641 |
-| bind_immediate_executor.test | RUN | 0.294935 | 1.685929 | 1.092771 | 0.001059 | 0.000920 | 0.000968 |
-| bind_immediate_executor_select.test | RUN | 0.300998 | 1.630057 | 1.202628 | 0.001014 | 0.000956 | 0.001006 |
-| buffer.test | RUN | 0.175500 | 0.689437 | 0.643131 | 0.000994 | 0.000890 | 0.000993 |
-| buffer_select.test | RUN | 0.175008 | 0.687883 | 0.639884 | 0.000979 | 0.000952 | 0.001005 |
-| buffer_registration.test | LINK | 0.138248 | 0.337864 | 0.379968 | — | — | — |
-| buffer_registration_select.test | LINK | 0.138223 | 0.338899 | 0.374258 | — | — | — |
-| buffered_read_stream.test | RUN | 0.682590 | 4.482109 | 3.967976 | 0.001266 | 0.001516 | 0.001570 |
-| buffered_read_stream_select.test | RUN | 0.690028 | 4.624019 | 3.825319 | 0.001350 | 0.001490 | 0.001673 |
-| buffered_stream.test | RUN | 0.977965 | 7.124025 | 6.962408 | 0.001936 | 0.001549 | 0.001819 |
-| buffered_stream_select.test | RUN | 1.032598 | 7.205164 | 6.688628 | 0.001698 | 0.001707 | 0.001730 |
-| buffered_write_stream.test | RUN | 1.130016 | 6.141833 | 5.900181 | 0.001916 | 0.001491 | 0.001884 |
-| buffered_write_stream_select.test | RUN | 1.143858 | 6.197857 | 5.639101 | 0.001766 | 0.001629 | 0.001681 |
-| buffers_iterator.test | RUN | 0.331883 | 0.545661 | 0.898082 | 0.001337 | 0.001254 | 0.001212 |
-| buffers_iterator_select.test | RUN | 0.327801 | 0.552105 | 0.896378 | 0.001233 | 0.001292 | 0.001196 |
-| cancel_after.test | RUN | 0.936842 | 4.853858 | 4.214956 | 0.004042 | 0.003205 | 0.003368 |
-| cancel_after_select.test | RUN | 0.941864 | 4.771213 | 4.170511 | 0.003673 | 0.002604 | 0.003992 |
-| cancel_at.test | RUN | 0.888528 | 4.365861 | 4.169719 | 0.003495 | 0.002701 | 0.003322 |
-| cancel_at_select.test | RUN | 0.839391 | 4.284610 | 4.111068 | 0.003598 | 0.002589 | 0.003361 |
-| cancellation_signal.test | LINK | 0.093828 | 0.200058 | 0.289394 | — | — | — |
-| cancellation_signal_select.test | LINK | 0.095803 | 0.201972 | 0.256545 | — | — | — |
-| cancellation_state.test | LINK | 0.120902 | 0.200898 | 0.380339 | — | — | — |
-| cancellation_state_select.test | LINK | 0.142345 | 0.199719 | 0.378821 | — | — | — |
-| cancellation_type.test | LINK | 0.106608 | 0.158373 | 0.291821 | — | — | — |
-| cancellation_type_select.test | LINK | 0.107208 | 0.156802 | 0.299462 | — | — | — |
-| co_composed.test | RUN | 0.110531 | 0.158843 | 0.294096 | 0.001241 | 0.000875 | 0.001315 |
-| co_composed_select.test | RUN | 0.106842 | 0.162241 | 0.291953 | 0.001190 | 0.001348 | 0.001169 |
-| co_spawn.test | LINK | 0.104038 | 0.220406 | 0.298601 | — | — | — |
-| co_spawn_select.test | LINK | 0.108915 | 0.204390 | 0.289271 | — | — | — |
-| completion_condition.test | LINK | 0.143211 | 0.367890 | 0.401055 | — | — | — |
-| completion_condition_select.test | LINK | 0.136855 | 0.370712 | 0.400538 | — | — | — |
-| compose.test | RUN | 0.697532 | 3.701362 | 3.419026 | 0.002044 | 0.001804 | 0.001878 |
-| compose_select.test | RUN | 0.715649 | 3.687276 | 3.387717 | 0.001988 | 0.001285 | 0.001584 |
-| composed.test | RUN | 0.684132 | 3.636710 | 3.307791 | 0.001465 | 0.001425 | 0.001636 |
-| composed_select.test | RUN | 0.675494 | 3.612435 | 3.275892 | 0.001557 | 0.001338 | 0.001443 |
-| config.test | RUN | 0.324784 | 2.375972 | 1.435451 | 0.001396 | 0.001225 | 0.001371 |
-| config_select.test | RUN | 0.383441 | 2.468153 | 1.602998 | 0.001418 | 0.001179 | 0.001225 |
-| connect.test | LINK | 1.138007 | 7.973287 | 6.982786 | — | — | — |
-| connect_select.test | LINK | 1.152118 | 7.934434 | 7.048911 | — | — | — |
-| connect_pipe.test | RUN | 0.599372 | 2.984498 | 2.573273 | 0.001451 | 0.001391 | 0.001457 |
-| connect_pipe_select.test | RUN | 0.625434 | 3.085068 | 2.760743 | 0.001578 | 0.001243 | 0.001314 |
-| consign.test | RUN | 0.522666 | 2.926225 | 2.401742 | 0.001494 | 0.001311 | 0.001295 |
-| consign_select.test | RUN | 0.530415 | 2.970687 | 2.365236 | 0.001443 | 0.001276 | 0.001222 |
-| coroutine.test | LINK | 0.114161 | 0.280326 | 0.333695 | — | — | — |
-| coroutine_select.test | LINK | 0.115439 | 0.277258 | 0.329235 | — | — | — |
-| deadline_timer.test | RUN | 0.767045 | 3.882508 | 3.404601 | 0.002804 | 0.002948 | 0.003030 |
-| deadline_timer_select.test | RUN | 0.771654 | 3.833855 | 3.394385 | 0.002612 | 0.003208 | 0.002193 |
-| deferred.test | RUN | 0.121930 | 0.255973 | 0.312678 | 0.001350 | 0.001387 | 0.001213 |
-| deferred_select.test | RUN | 0.119256 | 0.261841 | 0.312708 | 0.001263 | 0.001227 | 0.001378 |
-| detached.test | LINK | 0.136629 | 0.294121 | 0.350027 | — | — | — |
-| detached_select.test | LINK | 0.136246 | 0.286808 | 0.353839 | — | — | — |
-| disposition.test | RUN | 0.161058 | 0.705853 | 0.655778 | 0.000983 | 0.001352 | 0.001359 |
-| disposition_select.test | RUN | 0.131975 | 0.695020 | 0.662001 | 0.000962 | 0.001407 | 0.001262 |
-| error.test | RUN | 0.118065 | 0.674426 | 0.582903 | 0.000953 | 0.001299 | 0.001377 |
-| error_select.test | RUN | 0.118784 | 0.668045 | 0.586844 | 0.000967 | 0.001339 | 0.001310 |
-| file_base.test | LINK | 0.146213 | 0.554533 | 0.639691 | — | — | — |
-| file_base_select.test | LINK | 0.146534 | 0.550188 | 0.563588 | — | — | — |
-| fwd_first.test | LINK | 0.341028 | 0.962574 | 1.153048 | — | — | — |
-| fwd_last.test | LINK | 0.337905 | 0.899914 | 1.153846 | — | — | — |
-| generic_basic_endpoint.test | LINK | 0.127481 | 0.323333 | 0.412044 | — | — | — |
-| generic_basic_endpoint_select.test | LINK | 0.125040 | 0.321255 | 0.408825 | — | — | — |
-| generic_datagram_protocol.test | LINK | 0.575938 | 3.021373 | 2.432298 | — | — | — |
-| generic_datagram_protocol_select.test | LINK | 0.569639 | 3.087415 | 2.392094 | — | — | — |
-| generic_raw_protocol.test | LINK | 0.578565 | 2.997717 | 2.407780 | — | — | — |
-| generic_raw_protocol_select.test | LINK | 0.569081 | 3.076983 | 2.367522 | — | — | — |
-| generic_seq_packet_protocol.test | LINK | 0.496138 | 2.544904 | 2.075476 | — | — | — |
-| generic_seq_packet_protocol_select.test | LINK | 0.492941 | 2.559461 | 2.067602 | — | — | — |
-| generic_stream_protocol.test | LINK | 0.525761 | 2.724374 | 2.234525 | — | — | — |
-| generic_stream_protocol_select.test | LINK | 0.518674 | 2.781354 | 2.212848 | — | — | — |
-| high_resolution_timer.test | LINK | 0.214946 | 0.475794 | 0.643753 | — | — | — |
-| high_resolution_timer_select.test | LINK | 0.213613 | 0.487478 | 0.655472 | — | — | — |
-| immediate.test | LINK | 0.144180 | 0.369485 | 0.396184 | — | — | — |
-| immediate_select.test | LINK | 0.146439 | 0.368561 | 0.390675 | — | — | — |
-| inline_executor.test | RUN | 0.186674 | 0.576822 | 0.596706 | 0.000972 | 0.000982 | 0.000989 |
-| inline_executor_select.test | RUN | 0.184588 | 0.577355 | 0.590880 | 0.000966 | 0.000970 | 0.000857 |
-| inline_or_executor.test | RUN | 0.309506 | 1.772561 | 1.189097 | 0.000972 | 0.000958 | 0.000953 |
-| inline_or_executor_select.test | RUN | 0.314983 | 1.827024 | 1.286893 | 0.000935 | 0.001003 | 0.000918 |
-| io_context.test | RUN | 0.444422 | 2.732390 | 2.091145 | 0.001802 | 0.001932 | 0.001926 |
-| io_context_select.test | RUN | 0.449636 | 2.678011 | 2.087454 | 0.001689 | 0.001775 | 0.001832 |
-| io_context_strand.test | RUN | 0.424818 | 2.264854 | 1.819920 | 0.001892 | 0.001827 | 0.001882 |
-| io_context_strand_select.test | RUN | 0.429461 | 2.228687 | 1.824646 | 0.001555 | 0.001593 | 0.001631 |
-| ip_address.test | LINK | 0.148028 | 0.516314 | 0.525580 | — | — | — |
-| ip_address_select.test | LINK | 0.149968 | 0.512082 | 0.531776 | — | — | — |
-| ip_address_v4.test | LINK | 0.153214 | 0.541224 | 0.872129 | — | — | — |
-| ip_address_v4_select.test | LINK | 0.152306 | 0.541147 | 0.891424 | — | — | — |
-| ip_address_v6.test | LINK | 0.174266 | 0.708920 | 1.090472 | — | — | — |
-| ip_address_v6_select.test | LINK | 0.174871 | 0.707354 | 1.097964 | — | — | — |
-| ip_basic_endpoint.test | LINK | 0.130160 | 0.338353 | 0.705003 | — | — | — |
-| ip_basic_endpoint_select.test | LINK | 0.130107 | 0.338097 | 0.693428 | — | — | — |
-| ip_basic_resolver.test | LINK | 0.215996 | 0.492339 | 1.057852 | — | — | — |
-| ip_basic_resolver_select.test | LINK | 0.219020 | 0.549588 | 1.065649 | — | — | — |
-| ip_basic_resolver_entry.test | LINK | 0.072188 | 0.212533 | 0.301374 | — | — | — |
-| ip_basic_resolver_entry_select.test | LINK | 0.071562 | 0.223707 | 0.292491 | — | — | — |
-| ip_basic_resolver_iterator.test | LINK | 0.130681 | 0.496819 | 0.681845 | — | — | — |
-| ip_basic_resolver_iterator_select.test | LINK | 0.128440 | 0.500141 | 0.680951 | — | — | — |
-| ip_basic_resolver_query.test | LINK | 0.129564 | 0.482043 | 0.652799 | — | — | — |
-| ip_basic_resolver_query_select.test | LINK | 0.126230 | 0.483085 | 0.648137 | — | — | — |
-| ip_host_name.test | RUN | 0.135293 | 0.650629 | 0.759499 | 0.000950 | 0.001383 | 0.001279 |
-| ip_host_name_select.test | RUN | 0.133058 | 0.651259 | 0.746825 | 0.000902 | 0.001178 | 0.001206 |
-| ip_icmp.test | RUN | 0.710605 | 6.323778 | 5.037908 | 0.000944 | 0.001318 | 0.001205 |
-| ip_icmp_select.test | RUN | 0.707510 | 6.409051 | 4.901229 | 0.000897 | 0.001345 | 0.001263 |
-| ip_multicast.test | RUN | 0.384598 | 3.129287 | 2.792147 | 0.001025 | 0.001410 | 0.001365 |
-| ip_multicast_select.test | RUN | 0.394733 | 3.127707 | 2.768763 | 0.000956 | 0.001301 | 0.001354 |
-| ip_resolver_query_base.test | LINK | 0.081181 | 0.258556 | 0.305093 | — | — | — |
-| ip_resolver_query_base_select.test | LINK | 0.080554 | 0.260727 | 0.311815 | — | — | — |
-| ip_tcp.test | RUN | 1.043792 | 9.449431 | 7.753053 | 0.001313 | 0.001944 | 0.001554 |
-| ip_tcp_select.test | RUN | 1.052339 | 9.787911 | 7.456810 | 0.001336 | 0.001866 | 0.001773 |
-| ip_udp.test | RUN | 0.761203 | 6.657897 | 5.273127 | 0.001106 | 0.001592 | 0.001391 |
-| ip_udp_select.test | RUN | 0.752208 | 6.860193 | 5.174132 | 0.001026 | 0.001532 | 0.001353 |
-| ip_unicast.test | RUN | 0.355197 | 2.917877 | 2.471001 | 0.000989 | 0.001493 | 0.001222 |
-| ip_unicast_select.test | RUN | 0.358556 | 2.930759 | 2.438469 | 0.000960 | 0.001479 | 0.001241 |
-| ip_v6_only.test | RUN | 0.375819 | 2.999284 | 2.571596 | 0.001026 | 0.001758 | 0.001221 |
-| ip_v6_only_select.test | RUN | 0.386958 | 3.108101 | 2.541549 | 0.000968 | 0.001632 | 0.001129 |
-| is_read_buffered.test | RUN | 0.253022 | 0.889554 | 1.316754 | 0.000944 | 0.001350 | 0.001170 |
-| is_read_buffered_select.test | RUN | 0.255727 | 0.919199 | 1.351495 | 0.000931 | 0.001516 | 0.000931 |
-| is_write_buffered.test | RUN | 0.251384 | 0.893411 | 1.274343 | 0.000965 | 0.001175 | 0.001213 |
-| is_write_buffered_select.test | RUN | 0.256113 | 0.923289 | 1.296436 | 0.000953 | 0.001404 | 0.001134 |
-| local_basic_endpoint.test | LINK | 0.125155 | 0.501544 | 0.661324 | — | — | — |
-| local_basic_endpoint_select.test | LINK | 0.124058 | 0.494906 | 0.666032 | — | — | — |
-| local_connect_pair.test | LINK | 0.349939 | 2.932978 | 2.329523 | — | — | — |
-| local_connect_pair_select.test | LINK | 0.351090 | 2.958528 | 2.296651 | — | — | — |
-| local_datagram_protocol.test | LINK | 0.484488 | 3.870558 | 3.307904 | — | — | — |
-| local_datagram_protocol_select.test | LINK | 0.491380 | 3.857485 | 3.259243 | — | — | — |
-| local_seq_packet_protocol.test | LINK | 0.492014 | 3.792682 | 3.329433 | — | — | — |
-| local_seq_packet_protocol_select.test | LINK | 0.485370 | 3.852423 | 3.282435 | — | — | — |
-| local_stream_protocol.test | LINK | 0.447287 | 3.587639 | 3.122311 | — | — | — |
-| local_stream_protocol_select.test | LINK | 0.455067 | 3.593575 | 3.111721 | — | — | — |
-| placeholders.test | LINK | 0.080046 | 0.262238 | 0.329730 | — | — | — |
-| placeholders_select.test | LINK | 0.082219 | 0.260587 | 0.329899 | — | — | — |
-| posix_basic_descriptor.test | LINK | 0.218205 | 0.735812 | 0.976124 | — | — | — |
-| posix_basic_descriptor_select.test | LINK | 0.227657 | 0.779261 | 1.173018 | — | — | — |
-| posix_basic_stream_descriptor.test | LINK | 0.221103 | 0.735914 | 0.953909 | — | — | — |
-| posix_basic_stream_descriptor_select.test | LINK | 0.227331 | 0.780855 | 1.163891 | — | — | — |
-| posix_descriptor_base.test | LINK | 0.087413 | 0.275668 | 0.324021 | — | — | — |
-| posix_descriptor_base_select.test | LINK | 0.086892 | 0.273586 | 0.318945 | — | — | — |
-| posix_stream_descriptor.test | LINK | 0.479132 | 3.655090 | 3.104609 | — | — | — |
-| posix_stream_descriptor_select.test | LINK | 0.548136 | 3.689029 | 3.120693 | — | — | — |
-| prepend.test | RUN | 0.500361 | 2.925740 | 2.400531 | 0.001250 | 0.001228 | 0.001408 |
-| prepend_select.test | RUN | 0.526496 | 2.999230 | 2.425557 | 0.001351 | 0.001337 | 0.001286 |
-| random_access_file.test | LINK | 0.293494 | 0.659981 | 0.790658 | — | — | — |
-| random_access_file_select.test | LINK | 0.311840 | 0.710035 | 0.991250 | — | — | — |
-| read.test | RUN | 1.703913 | 18.724343 | 14.180597 | 0.001726 | 0.001839 | 0.001888 |
-| read_select.test | RUN | 1.719680 | 18.698382 | 14.348294 | 0.001708 | 0.002100 | 0.001702 |
-| read_at.test | RUN | 1.712356 | 24.515526 | 18.787132 | 0.002132 | 0.002258 | 0.002028 |
-| read_at_select.test | RUN | 1.720093 | 24.594343 | 18.896563 | 0.002142 | 0.002442 | 0.002228 |
-| read_until.test | RUN | 0.889877 | 7.295005 | 5.344317 | 0.001465 | 0.001435 | 0.001487 |
-| read_until_select.test | RUN | 0.902203 | 7.381569 | 5.526185 | 0.001624 | 0.001452 | 0.001397 |
-| readable_pipe.test | LINK | 0.545796 | 2.998473 | 2.443829 | — | — | — |
-| readable_pipe_select.test | LINK | 0.564069 | 3.138299 | 2.565856 | — | — | — |
-| recycling_allocator.test | RUN | 0.157763 | 0.419795 | 0.478529 | 0.001145 | 0.001237 | 0.001182 |
-| recycling_allocator_select.test | RUN | 0.154971 | 0.419727 | 0.476534 | 0.001188 | 0.001362 | 0.001317 |
-| redirect_disposition.test | LINK | 0.705010 | 4.182930 | 3.756227 | — | — | — |
-| redirect_disposition_select.test | LINK | 0.711199 | 4.124008 | 3.712022 | — | — | — |
-| redirect_error.test | LINK | 0.629680 | 3.473121 | 3.263751 | — | — | — |
-| redirect_error_select.test | LINK | 0.639686 | 3.437484 | 3.242803 | — | — | — |
-| registered_buffer.test | LINK | 0.157272 | 0.339059 | 0.434850 | — | — | — |
-| registered_buffer_select.test | LINK | 0.150477 | 0.337559 | 0.436012 | — | — | — |
-| signal_set.test | RUN | 0.521791 | 2.942801 | 2.291659 | 0.001394 | 0.001328 | 0.001264 |
-| signal_set_select.test | RUN | 0.551383 | 3.024492 | 2.500334 | 0.001191 | 0.001447 | 0.001198 |
-| signal_set_base.test | LINK | 0.123329 | 0.271281 | 0.313234 | — | — | — |
-| signal_set_base_select.test | LINK | 0.126818 | 0.267235 | 0.308737 | — | — | — |
-| socket_base.test | RUN | 0.632661 | 4.296338 | 3.473165 | 0.001395 | 0.001498 | 0.001502 |
-| socket_base_select.test | RUN | 0.645239 | 4.162125 | 3.444871 | 0.001270 | 0.001540 | 0.001516 |
-| spawn.test | RUN | 1.116602 | 7.100661 | 6.043235 | 0.001594 | 0.001518 | 0.001498 |
-| spawn_select.test | RUN | 1.128837 | 7.116689 | 5.974209 | 0.001535 | 0.001632 | 0.001412 |
-| static_thread_pool.test | RUN | 0.279286 | 0.652166 | 0.777529 | 0.001444 | 0.001071 | 0.001405 |
-| static_thread_pool_select.test | RUN | 0.293640 | 0.704134 | 0.998192 | 0.001197 | 0.001327 | 0.001119 |
-| steady_timer.test | LINK | 0.315271 | 0.739242 | 1.073216 | — | — | — |
-| steady_timer_select.test | LINK | 0.321234 | 0.756827 | 1.107551 | — | — | — |
-| strand.test | RUN | 0.691578 | 4.002132 | 3.554526 | 0.002092 | 0.001831 | 0.002147 |
-| strand_select.test | RUN | 0.715893 | 3.929775 | 3.544860 | 0.002123 | 0.002085 | 0.002026 |
-| stream_file.test | LINK | 0.296750 | 0.657490 | 0.817754 | — | — | — |
-| stream_file_select.test | LINK | 0.309345 | 0.603576 | 0.994664 | — | — | — |
-| streambuf.test | RUN | 0.181335 | 0.372631 | 0.566294 | 0.000926 | 0.001014 | 0.001278 |
-| streambuf_select.test | RUN | 0.160088 | 0.373559 | 0.429463 | 0.000892 | 0.000993 | 0.000912 |
-| system_timer.test | LINK | 0.455241 | 2.565262 | 2.208132 | — | — | — |
-| system_timer_select.test | LINK | 0.455628 | 2.508462 | 2.035679 | — | — | — |
-| system_context.test | LINK | 0.195625 | 0.433058 | 0.470692 | — | — | — |
-| system_context_select.test | LINK | 0.201235 | 0.457823 | 0.597830 | — | — | — |
-| system_executor.test | LINK | 0.261826 | 1.447216 | 0.953717 | — | — | — |
-| system_executor_select.test | LINK | 0.270290 | 1.407567 | 1.048688 | — | — | — |
-| this_coro.test | LINK | 0.070849 | 0.160674 | 0.187537 | — | — | — |
-| this_coro_select.test | LINK | 0.073358 | 0.162473 | 0.186705 | — | — | — |
-| thread_pool.test | RUN | 0.315342 | 1.869011 | 1.256396 | 0.001708 | 0.001800 | 0.001606 |
-| thread_pool_select.test | RUN | 0.325310 | 1.869992 | 1.353913 | 0.001682 | 0.001561 | 0.001665 |
-| time_traits.test | LINK | 0.163905 | 0.331841 | 0.383959 | — | — | — |
-| time_traits_select.test | LINK | 0.164066 | 0.428556 | 0.377417 | — | — | — |
-| ts_buffer.test | LINK | 0.157297 | 0.567991 | 0.399112 | — | — | — |
-| ts_buffer_select.test | LINK | 0.160819 | 0.555832 | 0.404650 | — | — | — |
-| ts_executor.test | LINK | 0.230317 | 0.783984 | 0.637729 | — | — | — |
-| ts_executor_select.test | LINK | 0.243323 | 0.824261 | 0.795963 | — | — | — |
-| ts_internet.test | LINK | 0.253567 | 0.856117 | 1.053843 | — | — | — |
-| ts_internet_select.test | LINK | 0.253340 | 0.879447 | 1.107818 | — | — | — |
-| ts_io_context.test | LINK | 0.195030 | 0.656977 | 0.760027 | — | — | — |
-| ts_io_context_select.test | LINK | 0.205135 | 0.697243 | 0.991001 | — | — | — |
-| ts_net.test | LINK | 0.289933 | 1.031904 | 1.601406 | — | — | — |
-| ts_net_select.test | LINK | 0.296411 | 1.051076 | 1.612516 | — | — | — |
-| ts_netfwd.test | LINK | 0.289839 | 1.017527 | 1.550084 | — | — | — |
-| ts_netfwd_select.test | LINK | 0.295287 | 1.067100 | 1.607868 | — | — | — |
-| ts_socket.test | LINK | 0.237328 | 0.806549 | 1.195513 | — | — | — |
-| ts_socket_select.test | LINK | 0.245513 | 0.834737 | 1.229169 | — | — | — |
-| ts_timer.test | LINK | 0.217137 | 0.719345 | 1.035851 | — | — | — |
-| ts_timer_select.test | LINK | 0.218506 | 0.746396 | 1.075393 | — | — | — |
-| use_awaitable.test | LINK | 0.073796 | 0.245173 | 0.287054 | — | — | — |
-| use_awaitable_select.test | LINK | 0.072461 | 0.237749 | 0.287827 | — | — | — |
-| wait_traits.test | LINK | 0.074068 | 0.243690 | 0.295805 | — | — | — |
-| wait_traits_select.test | LINK | 0.073302 | 0.243776 | 0.288502 | — | — | — |
-| windows_basic_object_handle.test | LINK | 0.072095 | 0.241858 | 0.297766 | — | — | — |
-| windows_basic_object_handle_select.test | LINK | 0.073098 | 0.241522 | 0.295807 | — | — | — |
-| windows_basic_overlapped_handle.test | LINK | 0.073692 | 0.239324 | 0.291597 | — | — | — |
-| windows_basic_overlapped_handle_select.test | LINK | 0.072308 | 0.243812 | 0.292408 | — | — | — |
-| windows_basic_random_access_handle.test | LINK | 0.072961 | 0.239530 | 0.292821 | — | — | — |
-| windows_basic_random_access_handle_select.test | LINK | 0.072644 | 0.243530 | 0.291072 | — | — | — |
-| windows_basic_stream_handle.test | LINK | 0.073068 | 0.244841 | 0.286389 | — | — | — |
-| windows_basic_stream_handle_select.test | LINK | 0.075477 | 0.237416 | 0.294267 | — | — | — |
-| windows_object_handle.test | LINK | 0.199699 | 0.667925 | 0.785567 | — | — | — |
-| windows_object_handle_select.test | LINK | 0.211169 | 0.717867 | 0.985543 | — | — | — |
-| windows_overlapped_ptr.test | LINK | 0.207429 | 0.703567 | 0.857279 | — | — | — |
-| windows_overlapped_ptr_select.test | LINK | 0.216461 | 0.753770 | 1.078536 | — | — | — |
-| windows_random_access_handle.test | LINK | 0.203035 | 0.672467 | 0.784198 | — | — | — |
-| windows_random_access_handle_select.test | LINK | 0.213704 | 0.708076 | 0.987946 | — | — | — |
-| windows_stream_handle.test | LINK | 0.203023 | 0.677723 | 0.787718 | — | — | — |
-| windows_stream_handle_select.test | LINK | 0.210009 | 0.718915 | 0.997977 | — | — | — |
-| writable_pipe.test | LINK | 0.396164 | 2.927525 | 2.499157 | — | — | — |
-| writable_pipe_select.test | LINK | 0.468587 | 3.079159 | 2.622082 | — | — | — |
-| write.test | RUN | 1.698922 | 15.454923 | 13.931470 | 0.001909 | 0.001968 | 0.001831 |
-| write_select.test | RUN | 1.727677 | 15.608014 | 14.177786 | 0.001911 | 0.001812 | 0.001966 |
-| write_at.test | RUN | 1.752188 | 20.837625 | 17.844456 | 0.001982 | 0.001955 | 0.001970 |
-| write_at_select.test | RUN | 1.764626 | 20.820545 | 18.007836 | 0.001994 | 0.002167 | 0.002164 |
-| any_executor.test | RUN | 0.693351 | 6.853333 | 5.798452 | 0.001667 | 0.001596 | 0.001800 |
-| blocking.test | RUN | 1.482760 | 9.141711 | 11.667319 | 0.003429 | 0.003181 | 0.003436 |
-| blocking_adaptation.test | RUN | 0.746548 | 3.862420 | 5.229554 | 0.002229 | 0.002285 | 0.002274 |
-| context_as.test | RUN | 0.435286 | 2.716814 | 1.782511 | 0.001461 | 0.001592 | 0.001439 |
-| executor.test | RUN | 0.110537 | 0.251933 | 0.310602 | 0.001267 | 0.001318 | 0.001273 |
-| inline_exception_handling.test | RUN | 1.370466 | 8.604465 | 11.272487 | 0.002408 | 0.002374 | 0.002301 |
-| invocable_archetype.test | RUN | 0.106593 | 0.244652 | 0.298186 | 0.001301 | 0.001242 | 0.001256 |
-| mapping.test | RUN | 1.514219 | 8.148850 | 11.651154 | 0.002504 | 0.002367 | 0.002434 |
-| outstanding_work.test | RUN | 0.682635 | 3.623022 | 5.011840 | 0.002174 | 0.002140 | 0.002160 |
-| prefer_only.test | RUN | 0.222058 | 1.464264 | 1.112210 | 0.001237 | 0.001339 | 0.001267 |
-| relationship.test | RUN | 0.582106 | 3.516955 | 4.566058 | 0.001608 | 0.002072 | 0.002115 |
+| any_completion_executor.test | RUN | 0.551440 | 3.508521 | 2.963847 | 0.001875 | 0.001622 | 0.001917 |
+| any_completion_executor_select.test | RUN | 0.559221 | 3.547884 | 3.096926 | 0.001570 | 0.001727 | 0.001505 |
+| any_completion_handler.test | RUN | 0.601131 | 3.164019 | 2.761971 | 0.001513 | 0.001627 | 0.001396 |
+| any_completion_handler_select.test | RUN | 0.613718 | 3.227850 | 2.871779 | 0.001620 | 0.001410 | 0.001273 |
+| any_io_executor.test | RUN | 0.574917 | 3.760509 | 3.260451 | 0.001788 | 0.002039 | 0.001690 |
+| any_io_executor_select.test | RUN | 0.572390 | 3.664893 | 3.344268 | 0.001428 | 0.001815 | 0.001548 |
+| append.test | RUN | 0.515009 | 2.987069 | 2.487198 | 0.001250 | 0.001518 | 0.001268 |
+| append_select.test | RUN | 0.534922 | 3.110290 | 2.417624 | 0.001465 | 0.001599 | 0.001240 |
+| as_tuple.test | RUN | 0.683879 | 3.630867 | 3.420443 | 0.001654 | 0.001467 | 0.001420 |
+| as_tuple_select.test | RUN | 0.704722 | 3.553038 | 3.357726 | 0.001260 | 0.001427 | 0.001149 |
+| associated_allocator.test | LINK | 0.129581 | 0.299473 | 0.348771 | — | — | — |
+| associated_allocator_select.test | LINK | 0.137087 | 0.293265 | 0.361987 | — | — | — |
+| associated_cancellation_slot.test | LINK | 0.147872 | 0.318187 | 0.384537 | — | — | — |
+| associated_cancellation_slot_select.test | LINK | 0.151049 | 0.321758 | 0.399368 | — | — | — |
+| associated_executor.test | LINK | 0.218639 | 0.552742 | 0.634791 | — | — | — |
+| associated_executor_select.test | LINK | 0.215637 | 0.551858 | 0.661682 | — | — | — |
+| associated_immediate_executor.test | LINK | 0.194243 | 0.512425 | 0.604982 | — | — | — |
+| associated_immediate_executor_select.test | LINK | 0.197537 | 0.511591 | 0.581181 | — | — | — |
+| associator.test | LINK | 0.108382 | 0.242742 | 0.294277 | — | — | — |
+| associator_select.test | LINK | 0.107255 | 0.238926 | 0.302012 | — | — | — |
+| awaitable.test | LINK | 0.105682 | 0.243567 | 0.297047 | — | — | — |
+| awaitable_select.test | LINK | 0.111110 | 0.243870 | 0.296320 | — | — | — |
+| basic_datagram_socket.test | LINK | 0.337692 | 0.774435 | 1.112808 | — | — | — |
+| basic_datagram_socket_select.test | LINK | 0.339692 | 0.798710 | 1.142782 | — | — | — |
+| basic_deadline_timer.test | LINK | 0.403027 | 0.905584 | 1.274092 | — | — | — |
+| basic_deadline_timer_select.test | LINK | 0.422647 | 0.936585 | 1.302923 | — | — | — |
+| basic_file.test | LINK | 0.112996 | 0.242838 | 0.294413 | — | — | — |
+| basic_file_select.test | LINK | 0.107988 | 0.245165 | 0.295970 | — | — | — |
+| basic_random_access_file.test | LINK | 0.109347 | 0.245489 | 0.287988 | — | — | — |
+| basic_random_access_file_select.test | LINK | 0.112632 | 0.249588 | 0.299485 | — | — | — |
+| basic_raw_socket.test | LINK | 0.340102 | 0.780667 | 1.127530 | — | — | — |
+| basic_raw_socket_select.test | LINK | 0.348266 | 0.790202 | 1.147125 | — | — | — |
+| basic_readable_pipe.test | LINK | 0.321492 | 0.738011 | 0.964206 | — | — | — |
+| basic_readable_pipe_select.test | LINK | 0.346590 | 0.779764 | 1.191472 | — | — | — |
+| basic_seq_packet_socket.test | LINK | 0.338914 | 0.785747 | 1.131307 | — | — | — |
+| basic_seq_packet_socket_select.test | LINK | 0.341383 | 0.797358 | 1.147784 | — | — | — |
+| basic_signal_set.test | LINK | 0.312568 | 0.716550 | 0.883499 | — | — | — |
+| basic_signal_set_select.test | LINK | 0.333335 | 0.766597 | 1.100995 | — | — | — |
+| basic_socket_acceptor.test | LINK | 0.337752 | 0.783621 | 1.126588 | — | — | — |
+| basic_socket_acceptor_select.test | LINK | 0.345813 | 0.800290 | 1.164415 | — | — | — |
+| basic_stream_file.test | LINK | 0.112614 | 0.241744 | 0.297638 | — | — | — |
+| basic_stream_file_select.test | LINK | 0.112168 | 0.240639 | 0.294592 | — | — | — |
+| basic_stream_socket.test | LINK | 0.341069 | 0.774697 | 1.120267 | — | — | — |
+| basic_stream_socket_select.test | LINK | 0.356177 | 0.808024 | 1.171190 | — | — | — |
+| basic_streambuf.test | LINK | 0.162699 | 0.352845 | 0.428570 | — | — | — |
+| basic_streambuf_select.test | LINK | 0.162022 | 0.353941 | 0.437426 | — | — | — |
+| basic_waitable_timer.test | LINK | 0.319724 | 0.728345 | 1.065457 | — | — | — |
+| basic_waitable_timer_select.test | LINK | 0.326865 | 0.752009 | 1.085637 | — | — | — |
+| basic_writable_pipe.test | LINK | 0.323266 | 0.736581 | 0.982552 | — | — | — |
+| basic_writable_pipe_select.test | LINK | 0.342663 | 0.788599 | 1.199835 | — | — | — |
+| bind_allocator.test | RUN | 0.568541 | 2.999543 | 2.656415 | 0.001804 | 0.001964 | 0.001799 |
+| bind_allocator_select.test | RUN | 0.583245 | 3.075343 | 2.706424 | 0.001564 | 0.001637 | 0.001595 |
+| bind_cancellation_slot.test | RUN | 0.584182 | 3.028316 | 2.715950 | 0.000984 | 0.001059 | 0.000974 |
+| bind_cancellation_slot_select.test | RUN | 0.563019 | 3.060907 | 2.629893 | 0.001003 | 0.001040 | 0.000967 |
+| bind_executor.test | RUN | 0.393668 | 2.098623 | 1.683813 | 0.001802 | 0.001714 | 0.001643 |
+| bind_executor_select.test | RUN | 0.402226 | 2.140903 | 1.672326 | 0.001593 | 0.001646 | 0.001503 |
+| bind_immediate_executor.test | RUN | 0.295463 | 1.742306 | 1.072865 | 0.000953 | 0.001054 | 0.000922 |
+| bind_immediate_executor_select.test | RUN | 0.303423 | 1.701861 | 1.168338 | 0.000953 | 0.001015 | 0.000940 |
+| buffer.test | RUN | 0.175735 | 0.711738 | 0.628090 | 0.000979 | 0.000936 | 0.000889 |
+| buffer_select.test | RUN | 0.173749 | 0.706325 | 0.623621 | 0.000989 | 0.000948 | 0.000896 |
+| buffer_registration.test | LINK | 0.136770 | 0.351283 | 0.366501 | — | — | — |
+| buffer_registration_select.test | LINK | 0.134426 | 0.347899 | 0.362385 | — | — | — |
+| buffered_read_stream.test | RUN | 0.672083 | 4.727720 | 3.780088 | 0.001251 | 0.001628 | 0.001642 |
+| buffered_read_stream_select.test | RUN | 0.683330 | 4.741458 | 3.566297 | 0.001205 | 0.001764 | 0.001777 |
+| buffered_stream.test | RUN | 0.936288 | 7.401239 | 6.654594 | 0.001781 | 0.001681 | 0.001434 |
+| buffered_stream_select.test | RUN | 0.992847 | 7.521198 | 6.424038 | 0.001737 | 0.001818 | 0.001613 |
+| buffered_write_stream.test | RUN | 1.135812 | 6.372153 | 5.655860 | 0.001765 | 0.001654 | 0.001545 |
+| buffered_write_stream_select.test | RUN | 1.143167 | 6.498664 | 5.444715 | 0.001664 | 0.001736 | 0.001586 |
+| buffers_iterator.test | RUN | 0.322027 | 0.575079 | 0.900503 | 0.001085 | 0.001380 | 0.001366 |
+| buffers_iterator_select.test | RUN | 0.315313 | 0.568518 | 0.908770 | 0.001189 | 0.001452 | 0.001198 |
+| cancel_after.test | RUN | 0.928635 | 4.964675 | 4.156966 | 0.003771 | 0.003988 | 0.003797 |
+| cancel_after_select.test | RUN | 0.937621 | 4.964831 | 4.098513 | 0.003612 | 0.003786 | 0.003597 |
+| cancel_at.test | RUN | 0.877062 | 4.425872 | 4.128674 | 0.003422 | 0.003300 | 0.003343 |
+| cancel_at_select.test | RUN | 0.842482 | 4.371516 | 4.078485 | 0.003358 | 0.003176 | 0.003238 |
+| cancellation_signal.test | LINK | 0.094173 | 0.207946 | 0.328874 | — | — | — |
+| cancellation_signal_select.test | LINK | 0.094466 | 0.205877 | 0.345599 | — | — | — |
+| cancellation_state.test | LINK | 0.095392 | 0.204246 | 0.383268 | — | — | — |
+| cancellation_state_select.test | LINK | 0.121011 | 0.204679 | 0.376210 | — | — | — |
+| cancellation_type.test | LINK | 0.105544 | 0.161563 | 0.297867 | — | — | — |
+| cancellation_type_select.test | LINK | 0.105765 | 0.161919 | 0.296925 | — | — | — |
+| co_composed.test | RUN | 0.106405 | 0.160659 | 0.293801 | 0.001260 | 0.000970 | 0.001407 |
+| co_composed_select.test | RUN | 0.101695 | 0.168575 | 0.298282 | 0.001382 | 0.001208 | 0.001226 |
+| co_spawn.test | LINK | 0.107550 | 0.180524 | 0.298062 | — | — | — |
+| co_spawn_select.test | LINK | 0.107522 | 0.246127 | 0.293031 | — | — | — |
+| completion_condition.test | LINK | 0.138880 | 0.369187 | 0.405922 | — | — | — |
+| completion_condition_select.test | LINK | 0.137561 | 0.374174 | 0.405927 | — | — | — |
+| compose.test | RUN | 0.704917 | 3.801010 | 3.370327 | 0.001913 | 0.001944 | 0.001921 |
+| compose_select.test | RUN | 0.711975 | 3.761134 | 3.329496 | 0.001428 | 0.001643 | 0.001258 |
+| composed.test | RUN | 0.701026 | 3.720129 | 3.326937 | 0.001532 | 0.001611 | 0.001612 |
+| composed_select.test | RUN | 0.677730 | 3.694637 | 3.305773 | 0.001479 | 0.001347 | 0.001438 |
+| config.test | RUN | 0.340802 | 2.420761 | 1.483399 | 0.001436 | 0.001511 | 0.001572 |
+| config_select.test | RUN | 0.372540 | 2.579202 | 1.619035 | 0.001316 | 0.001344 | 0.001424 |
+| connect.test | LINK | 1.120230 | 8.249673 | 7.137266 | — | — | — |
+| connect_select.test | LINK | 1.138230 | 8.173504 | 7.070285 | — | — | — |
+| connect_pipe.test | RUN | 0.587920 | 3.055627 | 2.629247 | 0.001219 | 0.001763 | 0.001371 |
+| connect_pipe_select.test | RUN | 0.613704 | 3.238988 | 2.784671 | 0.001225 | 0.001660 | 0.001456 |
+| consign.test | RUN | 0.517554 | 3.036554 | 2.420311 | 0.001543 | 0.001522 | 0.001306 |
+| consign_select.test | RUN | 0.525442 | 3.112981 | 2.380437 | 0.001128 | 0.001305 | 0.001246 |
+| coroutine.test | LINK | 0.116917 | 0.290406 | 0.332117 | — | — | — |
+| coroutine_select.test | LINK | 0.117079 | 0.292440 | 0.332100 | — | — | — |
+| deadline_timer.test | RUN | 0.766996 | 3.859347 | 3.446539 | 0.002776 | 0.002679 | 0.003027 |
+| deadline_timer_select.test | RUN | 0.771710 | 3.827393 | 3.498714 | 0.002708 | 0.003534 | 0.002832 |
+| deferred.test | RUN | 0.119260 | 0.268487 | 0.335663 | 0.001412 | 0.001359 | 0.001329 |
+| deferred_select.test | RUN | 0.117487 | 0.262584 | 0.321861 | 0.001308 | 0.001420 | 0.001224 |
+| detached.test | LINK | 0.131744 | 0.296842 | 0.358938 | — | — | — |
+| detached_select.test | LINK | 0.131475 | 0.290562 | 0.356443 | — | — | — |
+| disposition.test | RUN | 0.139977 | 0.722490 | 0.677664 | 0.000946 | 0.001471 | 0.001436 |
+| disposition_select.test | RUN | 0.130721 | 0.718625 | 0.664834 | 0.000944 | 0.001625 | 0.001412 |
+| error.test | RUN | 0.116360 | 0.691683 | 0.625779 | 0.000937 | 0.001409 | 0.001397 |
+| error_select.test | RUN | 0.117299 | 0.692590 | 0.603073 | 0.000942 | 0.001609 | 0.001300 |
+| file_base.test | LINK | 0.145726 | 0.569727 | 0.662171 | — | — | — |
+| file_base_select.test | LINK | 0.147753 | 0.559500 | 0.592156 | — | — | — |
+| fwd_first.test | LINK | 0.335697 | 0.930823 | 1.177551 | — | — | — |
+| fwd_last.test | LINK | 0.333978 | 0.795805 | 1.169165 | — | — | — |
+| generic_basic_endpoint.test | LINK | 0.125354 | 0.325281 | 0.421145 | — | — | — |
+| generic_basic_endpoint_select.test | LINK | 0.124367 | 0.328572 | 0.418220 | — | — | — |
+| generic_datagram_protocol.test | LINK | 0.567000 | 3.098062 | 2.497773 | — | — | — |
+| generic_datagram_protocol_select.test | LINK | 0.565572 | 3.178481 | 2.445922 | — | — | — |
+| generic_raw_protocol.test | LINK | 0.566881 | 3.081771 | 2.484834 | — | — | — |
+| generic_raw_protocol_select.test | LINK | 0.562702 | 3.155451 | 2.437017 | — | — | — |
+| generic_seq_packet_protocol.test | LINK | 0.489579 | 2.586658 | 2.096345 | — | — | — |
+| generic_seq_packet_protocol_select.test | LINK | 0.488210 | 2.603856 | 2.067808 | — | — | — |
+| generic_stream_protocol.test | LINK | 0.522064 | 2.778724 | 2.214042 | — | — | — |
+| generic_stream_protocol_select.test | LINK | 0.523581 | 2.817687 | 2.194845 | — | — | — |
+| high_resolution_timer.test | LINK | 0.213431 | 0.500839 | 0.651576 | — | — | — |
+| high_resolution_timer_select.test | LINK | 0.216041 | 0.504722 | 0.658533 | — | — | — |
+| immediate.test | LINK | 0.145739 | 0.374734 | 0.398384 | — | — | — |
+| immediate_select.test | LINK | 0.147118 | 0.374693 | 0.396520 | — | — | — |
+| inline_executor.test | RUN | 0.181517 | 0.578873 | 0.602958 | 0.000995 | 0.000948 | 0.000874 |
+| inline_executor_select.test | RUN | 0.180719 | 0.581516 | 0.602041 | 0.000989 | 0.000969 | 0.000883 |
+| inline_or_executor.test | RUN | 0.302075 | 1.784987 | 1.216754 | 0.000938 | 0.001081 | 0.000964 |
+| inline_or_executor_select.test | RUN | 0.309871 | 1.837953 | 1.310286 | 0.000926 | 0.000964 | 0.000927 |
+| io_context.test | RUN | 0.445872 | 2.724342 | 2.161780 | 0.001922 | 0.002018 | 0.001938 |
+| io_context_select.test | RUN | 0.450762 | 2.697840 | 2.130415 | 0.001614 | 0.001918 | 0.001842 |
+| io_context_strand.test | RUN | 0.425625 | 2.295382 | 1.869088 | 0.001688 | 0.001686 | 0.001720 |
+| io_context_strand_select.test | RUN | 0.432254 | 2.279632 | 1.843875 | 0.001610 | 0.001703 | 0.001656 |
+| ip_address.test | LINK | 0.147718 | 0.520252 | 0.515869 | — | — | — |
+| ip_address_select.test | LINK | 0.147423 | 0.513718 | 0.510001 | — | — | — |
+| ip_address_v4.test | LINK | 0.151575 | 0.547757 | 0.835652 | — | — | — |
+| ip_address_v4_select.test | LINK | 0.152014 | 0.546158 | 0.860178 | — | — | — |
+| ip_address_v6.test | LINK | 0.173055 | 0.724295 | 1.104908 | — | — | — |
+| ip_address_v6_select.test | LINK | 0.173422 | 0.722002 | 1.113632 | — | — | — |
+| ip_basic_endpoint.test | LINK | 0.128558 | 0.338520 | 0.719965 | — | — | — |
+| ip_basic_endpoint_select.test | LINK | 0.127569 | 0.341066 | 0.700681 | — | — | — |
+| ip_basic_resolver.test | LINK | 0.213151 | 0.489765 | 1.055550 | — | — | — |
+| ip_basic_resolver_select.test | LINK | 0.216441 | 0.499903 | 1.103671 | — | — | — |
+| ip_basic_resolver_entry.test | LINK | 0.071716 | 0.159411 | 0.299734 | — | — | — |
+| ip_basic_resolver_entry_select.test | LINK | 0.071879 | 0.157532 | 0.293946 | — | — | — |
+| ip_basic_resolver_iterator.test | LINK | 0.128997 | 0.408910 | 0.696461 | — | — | — |
+| ip_basic_resolver_iterator_select.test | LINK | 0.128754 | 0.478485 | 0.685764 | — | — | — |
+| ip_basic_resolver_query.test | LINK | 0.124132 | 0.378136 | 0.666832 | — | — | — |
+| ip_basic_resolver_query_select.test | LINK | 0.124351 | 0.474450 | 0.670323 | — | — | — |
+| ip_host_name.test | RUN | 0.132751 | 0.644550 | 0.760999 | 0.000976 | 0.001226 | 0.001325 |
+| ip_host_name_select.test | RUN | 0.132690 | 0.653393 | 0.750348 | 0.000907 | 0.001288 | 0.001175 |
+| ip_icmp.test | RUN | 0.707885 | 6.510965 | 5.038615 | 0.000994 | 0.001487 | 0.001281 |
+| ip_icmp_select.test | RUN | 0.708328 | 6.578508 | 4.984304 | 0.000968 | 0.001435 | 0.001247 |
+| ip_multicast.test | RUN | 0.391974 | 3.198451 | 2.818383 | 0.001059 | 0.001406 | 0.001323 |
+| ip_multicast_select.test | RUN | 0.396710 | 3.148822 | 2.772756 | 0.000979 | 0.001468 | 0.001228 |
+| ip_resolver_query_base.test | LINK | 0.083019 | 0.267353 | 0.309589 | — | — | — |
+| ip_resolver_query_base_select.test | LINK | 0.082546 | 0.264360 | 0.302481 | — | — | — |
+| ip_tcp.test | RUN | 1.063462 | 9.537901 | 7.691432 | 0.001248 | 0.001894 | 0.001738 |
+| ip_tcp_select.test | RUN | 1.064670 | 10.006477 | 7.554948 | 0.001284 | 0.001978 | 0.001660 |
+| ip_udp.test | RUN | 0.754101 | 6.863989 | 5.317674 | 0.001024 | 0.001720 | 0.001350 |
+| ip_udp_select.test | RUN | 0.750544 | 6.928652 | 5.230189 | 0.001072 | 0.001570 | 0.001321 |
+| ip_unicast.test | RUN | 0.358365 | 2.931240 | 2.439766 | 0.000993 | 0.001467 | 0.001405 |
+| ip_unicast_select.test | RUN | 0.359252 | 2.911302 | 2.414274 | 0.001021 | 0.001359 | 0.001261 |
+| ip_v6_only.test | RUN | 0.372922 | 2.961491 | 2.562725 | 0.001072 | 0.001398 | 0.001384 |
+| ip_v6_only_select.test | RUN | 0.378509 | 3.118448 | 2.519194 | 0.000922 | 0.001300 | 0.001443 |
+| is_read_buffered.test | RUN | 0.247173 | 0.885701 | 1.338157 | 0.000902 | 0.001196 | 0.001073 |
+| is_read_buffered_select.test | RUN | 0.252724 | 0.890787 | 1.345666 | 0.000852 | 0.001329 | 0.001273 |
+| is_write_buffered.test | RUN | 0.250345 | 0.879848 | 1.270676 | 0.000919 | 0.001240 | 0.001262 |
+| is_write_buffered_select.test | RUN | 0.252731 | 0.898147 | 1.311826 | 0.000854 | 0.001379 | 0.001120 |
+| local_basic_endpoint.test | LINK | 0.126133 | 0.494915 | 0.665518 | — | — | — |
+| local_basic_endpoint_select.test | LINK | 0.124126 | 0.485297 | 0.662750 | — | — | — |
+| local_connect_pair.test | LINK | 0.345393 | 2.955660 | 2.328915 | — | — | — |
+| local_connect_pair_select.test | LINK | 0.350265 | 2.943437 | 2.337949 | — | — | — |
+| local_datagram_protocol.test | LINK | 0.477000 | 3.893758 | 3.345296 | — | — | — |
+| local_datagram_protocol_select.test | LINK | 0.486789 | 3.883502 | 3.249534 | — | — | — |
+| local_seq_packet_protocol.test | LINK | 0.486244 | 3.818430 | 3.305295 | — | — | — |
+| local_seq_packet_protocol_select.test | LINK | 0.485843 | 3.894406 | 3.316331 | — | — | — |
+| local_stream_protocol.test | LINK | 0.447212 | 3.672014 | 3.176639 | — | — | — |
+| local_stream_protocol_select.test | LINK | 0.455862 | 3.667018 | 3.096795 | — | — | — |
+| placeholders.test | LINK | 0.077561 | 0.265567 | 0.328631 | — | — | — |
+| placeholders_select.test | LINK | 0.076764 | 0.266555 | 0.330025 | — | — | — |
+| posix_basic_descriptor.test | LINK | 0.218928 | 0.746423 | 0.975767 | — | — | — |
+| posix_basic_descriptor_select.test | LINK | 0.225143 | 0.787469 | 1.193756 | — | — | — |
+| posix_basic_stream_descriptor.test | LINK | 0.217136 | 0.756348 | 0.972812 | — | — | — |
+| posix_basic_stream_descriptor_select.test | LINK | 0.224138 | 0.799846 | 1.184566 | — | — | — |
+| posix_descriptor_base.test | LINK | 0.084613 | 0.272825 | 0.323340 | — | — | — |
+| posix_descriptor_base_select.test | LINK | 0.084049 | 0.275123 | 0.318997 | — | — | — |
+| posix_stream_descriptor.test | LINK | 0.478896 | 3.659810 | 3.073759 | — | — | — |
+| posix_stream_descriptor_select.test | LINK | 0.482542 | 3.755215 | 3.155807 | — | — | — |
+| prepend.test | RUN | 0.490126 | 3.008693 | 2.452136 | 0.001266 | 0.001573 | 0.001326 |
+| prepend_select.test | RUN | 0.518122 | 3.050154 | 2.439347 | 0.001290 | 0.001439 | 0.001284 |
+| random_access_file.test | LINK | 0.287396 | 0.674773 | 0.785093 | — | — | — |
+| random_access_file_select.test | LINK | 0.302109 | 0.720247 | 0.989580 | — | — | — |
+| read.test | RUN | 1.687136 | 18.517262 | 13.850538 | 0.001810 | 0.002024 | 0.001770 |
+| read_select.test | RUN | 1.722272 | 18.544141 | 14.025801 | 0.001717 | 0.001718 | 0.001788 |
+| read_at.test | RUN | 1.694235 | 24.740737 | 18.834959 | 0.002113 | 0.002562 | 0.002018 |
+| read_at_select.test | RUN | 1.715359 | 24.634493 | 18.759911 | 0.002091 | 0.002342 | 0.002024 |
+| read_until.test | RUN | 0.884407 | 7.296926 | 5.143309 | 0.001392 | 0.001659 | 0.001416 |
+| read_until_select.test | RUN | 0.892913 | 7.259342 | 5.335389 | 0.001419 | 0.001801 | 0.001330 |
+| readable_pipe.test | LINK | 0.542613 | 3.026508 | 2.405589 | — | — | — |
+| readable_pipe_select.test | LINK | 0.559541 | 3.162131 | 2.578180 | — | — | — |
+| recycling_allocator.test | RUN | 0.157875 | 0.427056 | 0.475501 | 0.001079 | 0.001391 | 0.001110 |
+| recycling_allocator_select.test | RUN | 0.159279 | 0.421583 | 0.466957 | 0.001192 | 0.001235 | 0.001109 |
+| redirect_disposition.test | LINK | 0.711863 | 4.203027 | 3.727349 | — | — | — |
+| redirect_disposition_select.test | LINK | 0.716699 | 4.125886 | 3.666824 | — | — | — |
+| redirect_error.test | LINK | 0.635224 | 3.483035 | 3.210378 | — | — | — |
+| redirect_error_select.test | LINK | 0.641304 | 3.523735 | 3.240947 | — | — | — |
+| registered_buffer.test | LINK | 0.152621 | 0.343934 | 0.428525 | — | — | — |
+| registered_buffer_select.test | LINK | 0.151826 | 0.344584 | 0.449697 | — | — | — |
+| signal_set.test | RUN | 0.527359 | 2.973405 | 2.302515 | 0.001289 | 0.001373 | 0.001163 |
+| signal_set_select.test | RUN | 0.545553 | 3.070032 | 2.488834 | 0.001307 | 0.001278 | 0.001338 |
+| signal_set_base.test | LINK | 0.122244 | 0.266957 | 0.310325 | — | — | — |
+| signal_set_base_select.test | LINK | 0.120786 | 0.268019 | 0.306163 | — | — | — |
+| socket_base.test | RUN | 0.639149 | 4.290886 | 3.484295 | 0.001302 | 0.001489 | 0.001326 |
+| socket_base_select.test | RUN | 0.643445 | 4.244900 | 3.423440 | 0.001357 | 0.001568 | 0.001209 |
+| spawn.test | RUN | 1.130155 | 7.063843 | 6.009564 | 0.001469 | 0.001676 | 0.001582 |
+| spawn_select.test | RUN | 1.135386 | 7.047387 | 5.947927 | 0.001516 | 0.001535 | 0.001514 |
+| static_thread_pool.test | RUN | 0.278628 | 0.646674 | 0.777936 | 0.001335 | 0.001293 | 0.001244 |
+| static_thread_pool_select.test | RUN | 0.286761 | 0.695475 | 0.983952 | 0.001150 | 0.001423 | 0.001253 |
+| steady_timer.test | LINK | 0.313247 | 0.724755 | 1.097202 | — | — | — |
+| steady_timer_select.test | LINK | 0.320984 | 0.741758 | 1.113427 | — | — | — |
+| strand.test | RUN | 0.700723 | 3.982868 | 3.573099 | 0.002096 | 0.002066 | 0.001939 |
+| strand_select.test | RUN | 0.703762 | 3.891945 | 3.517698 | 0.001524 | 0.002027 | 0.001640 |
+| stream_file.test | LINK | 0.290730 | 0.676209 | 0.830188 | — | — | — |
+| stream_file_select.test | LINK | 0.302060 | 0.700210 | 1.012639 | — | — | — |
+| streambuf.test | RUN | 0.181215 | 0.425498 | 0.564484 | 0.000945 | 0.000952 | 0.001237 |
+| streambuf_select.test | RUN | 0.180607 | 0.370508 | 0.557494 | 0.000938 | 0.000956 | 0.001215 |
+| system_timer.test | LINK | 0.452208 | 2.520729 | 2.109495 | — | — | — |
+| system_timer_select.test | LINK | 0.456210 | 2.487344 | 2.007277 | — | — | — |
+| system_context.test | LINK | 0.193288 | 0.421655 | 0.474604 | — | — | — |
+| system_context_select.test | LINK | 0.199615 | 0.455289 | 0.591230 | — | — | — |
+| system_executor.test | LINK | 0.263816 | 1.424972 | 0.967491 | — | — | — |
+| system_executor_select.test | LINK | 0.273123 | 1.404472 | 1.060319 | — | — | — |
+| this_coro.test | LINK | 0.072063 | 0.159744 | 0.185536 | — | — | — |
+| this_coro_select.test | LINK | 0.072655 | 0.161984 | 0.188308 | — | — | — |
+| thread_pool.test | RUN | 0.316442 | 1.844918 | 1.243854 | 0.001716 | 0.001564 | 0.001572 |
+| thread_pool_select.test | RUN | 0.324883 | 1.866435 | 1.356800 | 0.001606 | 0.001587 | 0.001468 |
+| time_traits.test | LINK | 0.161505 | 0.330857 | 0.375646 | — | — | — |
+| time_traits_select.test | LINK | 0.161183 | 0.383493 | 0.375595 | — | — | — |
+| ts_buffer.test | LINK | 0.156032 | 0.470680 | 0.397873 | — | — | — |
+| ts_buffer_select.test | LINK | 0.154619 | 0.525839 | 0.400843 | — | — | — |
+| ts_executor.test | LINK | 0.222500 | 0.793440 | 0.625036 | — | — | — |
+| ts_executor_select.test | LINK | 0.232688 | 0.821641 | 0.760378 | — | — | — |
+| ts_internet.test | LINK | 0.243705 | 0.859178 | 0.874572 | — | — | — |
+| ts_internet_select.test | LINK | 0.248664 | 0.873104 | 1.125185 | — | — | — |
+| ts_io_context.test | LINK | 0.197415 | 0.650396 | 0.774442 | — | — | — |
+| ts_io_context_select.test | LINK | 0.206407 | 0.700663 | 0.985454 | — | — | — |
+| ts_net.test | LINK | 0.287293 | 1.025199 | 1.553861 | — | — | — |
+| ts_net_select.test | LINK | 0.294236 | 1.055922 | 1.590195 | — | — | — |
+| ts_netfwd.test | LINK | 0.288128 | 1.021883 | 1.561199 | — | — | — |
+| ts_netfwd_select.test | LINK | 0.296511 | 1.054536 | 1.616842 | — | — | — |
+| ts_socket.test | LINK | 0.237481 | 0.810263 | 1.193725 | — | — | — |
+| ts_socket_select.test | LINK | 0.242973 | 0.822496 | 1.199777 | — | — | — |
+| ts_timer.test | LINK | 0.211318 | 0.722082 | 1.038370 | — | — | — |
+| ts_timer_select.test | LINK | 0.213955 | 0.750543 | 1.061711 | — | — | — |
+| use_awaitable.test | LINK | 0.070378 | 0.246982 | 0.295644 | — | — | — |
+| use_awaitable_select.test | LINK | 0.074885 | 0.237538 | 0.294858 | — | — | — |
+| wait_traits.test | LINK | 0.071120 | 0.242449 | 0.293593 | — | — | — |
+| wait_traits_select.test | LINK | 0.071638 | 0.245140 | 0.288087 | — | — | — |
+| windows_basic_object_handle.test | LINK | 0.070852 | 0.237396 | 0.296509 | — | — | — |
+| windows_basic_object_handle_select.test | LINK | 0.071276 | 0.240839 | 0.292460 | — | — | — |
+| windows_basic_overlapped_handle.test | LINK | 0.071446 | 0.233466 | 0.289490 | — | — | — |
+| windows_basic_overlapped_handle_select.test | LINK | 0.070808 | 0.243237 | 0.294679 | — | — | — |
+| windows_basic_random_access_handle.test | LINK | 0.071659 | 0.238867 | 0.294592 | — | — | — |
+| windows_basic_random_access_handle_select.test | LINK | 0.071371 | 0.243106 | 0.292250 | — | — | — |
+| windows_basic_stream_handle.test | LINK | 0.072735 | 0.245435 | 0.292671 | — | — | — |
+| windows_basic_stream_handle_select.test | LINK | 0.072568 | 0.236911 | 0.291566 | — | — | — |
+| windows_object_handle.test | LINK | 0.199227 | 0.663465 | 0.796310 | — | — | — |
+| windows_object_handle_select.test | LINK | 0.208079 | 0.708790 | 0.976868 | — | — | — |
+| windows_overlapped_ptr.test | LINK | 0.207557 | 0.704067 | 0.862824 | — | — | — |
+| windows_overlapped_ptr_select.test | LINK | 0.215890 | 0.748321 | 1.053884 | — | — | — |
+| windows_random_access_handle.test | LINK | 0.200357 | 0.661682 | 0.791570 | — | — | — |
+| windows_random_access_handle_select.test | LINK | 0.207912 | 0.708062 | 0.995194 | — | — | — |
+| windows_stream_handle.test | LINK | 0.204381 | 0.674352 | 0.778059 | — | — | — |
+| windows_stream_handle_select.test | LINK | 0.210046 | 0.710426 | 0.985671 | — | — | — |
+| writable_pipe.test | LINK | 0.383924 | 2.973815 | 2.564575 | — | — | — |
+| writable_pipe_select.test | LINK | 0.412735 | 3.101244 | 2.623810 | — | — | — |
+| write.test | RUN | 1.694659 | 15.481468 | 13.888116 | 0.001820 | 0.001820 | 0.001699 |
+| write_select.test | RUN | 1.706914 | 15.439851 | 13.888812 | 0.001792 | 0.001837 | 0.001716 |
+| write_at.test | RUN | 1.740171 | 21.050060 | 17.651563 | 0.001908 | 0.001998 | 0.001856 |
+| write_at_select.test | RUN | 1.760882 | 20.856652 | 17.539882 | 0.001847 | 0.001911 | 0.001849 |
+| any_executor.test | RUN | 0.688246 | 6.852087 | 5.619949 | 0.001479 | 0.001722 | 0.001478 |
+| blocking.test | RUN | 1.489189 | 8.970098 | 11.539485 | 0.003483 | 0.003245 | 0.003382 |
+| blocking_adaptation.test | RUN | 0.728418 | 3.813086 | 5.248722 | 0.002038 | 0.001958 | 0.002052 |
+| context_as.test | RUN | 0.432441 | 2.704961 | 1.733724 | 0.001358 | 0.001394 | 0.001259 |
+| executor.test | RUN | 0.111191 | 0.247250 | 0.306028 | 0.001196 | 0.001434 | 0.001123 |
+| inline_exception_handling.test | RUN | 1.449960 | 8.526395 | 11.059961 | 0.002402 | 0.002284 | 0.002294 |
+| invocable_archetype.test | RUN | 0.109303 | 0.240868 | 0.287040 | 0.001302 | 0.001151 | 0.001140 |
+| mapping.test | RUN | 1.400664 | 8.207952 | 11.438014 | 0.002461 | 0.002420 | 0.002450 |
+| outstanding_work.test | RUN | 0.675112 | 3.488552 | 4.870549 | 0.002031 | 0.001968 | 0.002174 |
+| prefer_only.test | RUN | 0.221449 | 1.424389 | 1.098638 | 0.001300 | 0.001244 | 0.001218 |
+| relationship.test | RUN | 0.525847 | 3.494142 | 4.980876 | 0.001526 | 0.002165 | 0.001498 |
 
 ## Native runtime replay
 
@@ -306,120 +306,120 @@ Child CPU of successful native tests, with process startup included; GDB and exp
 
 | Reference | CPU speedup ↑ | Paired blocks | A/A speedup |
 |---|---:|---|---:|
-| gcc | 1.021×† | 0.990×, 1.053× | 1.018× |
-| clang | 1.001× | 1.000×, 1.002× | 1.014× |
+| gcc | 0.993× | 0.985×, 1.001× | 1.019× |
+| clang | 0.993× | 0.994×, 0.993× | 0.995× |
 
-† A/A drift or paired-block spread exceeds 5%; small differences are unresolved. 1375 native tests in the full cohort; 1364 have byte-identical output throughout. [Raw replay evidence in CI artifacts](https://github.com/vishvananda/cppgm/actions/runs/49129567560).
+† A/A drift or paired-block spread exceeds 5%; small differences are unresolved. 1375 native tests in the full cohort; 1362 have byte-identical output throughout. [Raw replay evidence in CI artifacts](https://github.com/vishvananda/cppgm/actions/runs/49226094049).
 
 | Test | Repeats | CPU cppgm | GCC | Clang | Output check |
 |---|---:|---:|---:|---:|---|
-| any_completion_executor.test | 2 | 0.001264s | 0.001262s | 0.001258s | byte equality observed |
-| any_completion_executor_select.test | 4 | 0.001215s | 0.001219s | 0.001194s | byte equality observed |
-| any_completion_handler.test | 10 | 0.001013s | 0.001040s | 0.000938s | byte equality observed |
-| any_completion_handler_select.test | 10 | 0.001020s | 0.001014s | 0.000926s | byte equality observed |
-| any_io_executor.test | 6 | 0.001202s | 0.001205s | 0.001189s | byte equality observed |
-| any_io_executor_select.test | 10 | 0.001226s | 0.001213s | 0.001139s | byte equality observed |
-| append.test | 10 | 0.000964s | 0.000970s | 0.000962s | byte equality observed |
-| append_select.test | 10 | 0.000948s | 0.000963s | 0.000933s | byte equality observed |
-| as_tuple.test | 10 | 0.001031s | 0.001031s | 0.000996s | byte equality observed |
-| as_tuple_select.test | 10 | 0.000980s | 0.000971s | 0.000886s | byte equality observed |
-| bind_allocator.test | 1 | 0.001463s | 0.001471s | 0.001437s | byte equality observed |
-| bind_allocator_select.test | 1 | 0.001172s | 0.001189s | 0.001089s | byte equality observed |
-| bind_cancellation_slot.test | 10 | 0.000879s | 0.000898s | 0.000892s | byte equality observed |
-| bind_cancellation_slot_select.test | 10 | 0.000789s | 0.000807s | 0.000774s | byte equality observed |
-| bind_executor.test | 1 | 0.001440s | 0.001429s | 0.001513s | byte equality observed |
-| bind_executor_select.test | 1 | 0.001618s | 0.001675s | 0.001782s | byte equality observed |
-| bind_immediate_executor.test | 10 | 0.000904s | 0.000913s | 0.000880s | byte equality observed |
-| bind_immediate_executor_select.test | 10 | 0.000842s | 0.000892s | 0.000841s | byte equality observed |
-| buffer.test | 10 | 0.000808s | 0.000860s | 0.000821s | byte equality observed |
-| buffer_select.test | 10 | 0.000813s | 0.000822s | 0.000816s | byte equality observed |
-| buffered_read_stream.test | 10 | 0.001033s | 0.001021s | 0.001002s | byte equality observed |
-| buffered_read_stream_select.test | 10 | 0.001019s | 0.001023s | 0.001016s | byte equality observed |
-| buffered_stream.test | 10 | 0.001031s | 0.001035s | 0.001001s | byte equality observed |
-| buffered_stream_select.test | 10 | 0.001002s | 0.000981s | 0.000987s | byte equality observed |
-| buffered_write_stream.test | 10 | 0.001000s | 0.000972s | 0.000999s | byte equality observed |
-| buffered_write_stream_select.test | 10 | 0.000988s | 0.000974s | 0.001020s | byte equality observed |
-| buffers_iterator.test | 10 | 0.000799s | 0.000796s | 0.000811s | byte equality observed |
-| buffers_iterator_select.test | 10 | 0.000782s | 0.000735s | 0.000760s | byte equality observed |
-| cancel_after.test | 1 | 0.003215s | 0.003184s | 0.003388s | byte equality observed |
-| cancel_after_select.test | 1 | 0.002769s | 0.002632s | 0.002883s | byte equality observed |
-| cancel_at.test | 1 | 0.003255s | 0.003378s | 0.003581s | byte equality observed |
-| cancel_at_select.test | 1 | 0.003230s | 0.003130s | 0.003330s | byte equality observed |
-| co_composed.test | 10 | 0.000842s | 0.000804s | 0.000818s | byte equality observed |
-| co_composed_select.test | 10 | 0.000776s | 0.000758s | 0.000768s | byte equality observed |
-| compose.test | 1 | 0.001488s | 0.001482s | 0.001516s | byte equality observed |
-| compose_select.test | 1 | 0.001184s | 0.001161s | 0.001281s | byte equality observed |
-| composed.test | 1 | 0.001761s | 0.001778s | 0.001837s | byte equality observed |
-| composed_select.test | 1 | 0.001297s | 0.001354s | 0.001401s | byte equality observed |
-| config.test | 10 | 0.000883s | 0.000888s | 0.000889s | byte equality observed |
-| config_select.test | 10 | 0.000868s | 0.000882s | 0.000825s | byte equality observed |
-| connect_pipe.test | 10 | 0.000867s | 0.000885s | 0.000874s | byte equality observed |
-| connect_pipe_select.test | 10 | 0.000858s | 0.000878s | 0.000868s | byte equality observed |
-| consign.test | 10 | 0.000857s | 0.000877s | 0.000869s | byte equality observed |
-| consign_select.test | 10 | 0.000835s | 0.000813s | 0.000797s | byte equality observed |
-| deadline_timer.test | 1 | 0.002233s | 0.002249s | 0.002339s | byte equality observed |
-| deadline_timer_select.test | 1 | 0.001935s | 0.001935s | 0.001986s | byte equality observed |
-| deferred.test | 10 | 0.000814s | 0.000830s | 0.000799s | byte equality observed |
-| deferred_select.test | 10 | 0.000741s | 0.000751s | 0.000741s | byte equality observed |
-| disposition.test | 10 | 0.000775s | 0.000781s | 0.000785s | byte equality observed |
-| disposition_select.test | 10 | 0.000769s | 0.000784s | 0.000784s | byte equality observed |
-| error.test | 10 | 0.000747s | 0.000764s | 0.000776s | byte equality observed |
-| error_select.test | 10 | 0.000762s | 0.000770s | 0.000769s | byte equality observed |
-| inline_executor.test | 10 | 0.000759s | 0.000771s | 0.000753s | byte equality observed |
-| inline_executor_select.test | 10 | 0.000767s | 0.000776s | 0.000772s | byte equality observed |
-| inline_or_executor.test | 10 | 0.000771s | 0.000783s | 0.000762s | byte equality observed |
-| inline_or_executor_select.test | 10 | 0.000771s | 0.000783s | 0.000773s | byte equality observed |
-| io_context.test | 1 | 0.001750s | 0.001738s | 0.001852s | byte equality observed |
-| io_context_select.test | 1 | 0.002022s | 0.002006s | 0.002208s | byte equality observed |
-| io_context_strand.test | 1 | 0.002056s | 0.002030s | 0.002176s | byte equality observed |
-| io_context_strand_select.test | 1 | 0.001736s | 0.001688s | 0.001858s | byte equality observed |
-| ip_host_name.test | 10 | 0.000829s | 0.000838s | 0.000851s | byte equality observed |
-| ip_host_name_select.test | 10 | 0.000753s | 0.000765s | 0.000764s | byte equality observed |
-| ip_icmp.test | 10 | 0.000763s | 0.000788s | 0.000761s | byte equality observed |
-| ip_icmp_select.test | 10 | 0.000770s | 0.000781s | 0.000759s | byte equality observed |
-| ip_multicast.test | 10 | 0.000841s | 0.000842s | 0.000845s | byte equality observed |
-| ip_multicast_select.test | 10 | 0.000825s | 0.000836s | 0.000823s | byte equality observed |
-| ip_tcp.test | 10 | 0.001042s | 0.001054s | 0.001042s | byte equality observed |
-| ip_tcp_select.test | 10 | 0.001008s | 0.001006s | 0.001000s | byte equality observed |
-| ip_udp.test | 10 | 0.000853s | 0.000856s | 0.000851s | byte equality observed |
-| ip_udp_select.test | 10 | 0.000844s | 0.000847s | 0.000840s | byte equality observed |
-| ip_unicast.test | 10 | 0.000816s | 0.000813s | 0.000805s | byte equality observed |
-| ip_unicast_select.test | 10 | 0.000801s | 0.000803s | 0.000791s | byte equality observed |
-| ip_v6_only.test | 10 | 0.000812s | 0.000819s | 0.000801s | byte equality observed |
-| ip_v6_only_select.test | 10 | 0.000804s | 0.000802s | 0.000806s | byte equality observed |
-| is_read_buffered.test | 10 | 0.000750s | 0.000744s | 0.000742s | byte equality observed |
-| is_read_buffered_select.test | 10 | 0.000745s | 0.000744s | 0.000743s | byte equality observed |
-| is_write_buffered.test | 10 | 0.000756s | 0.000750s | 0.000717s | byte equality observed |
-| is_write_buffered_select.test | 10 | 0.000755s | 0.000741s | 0.000731s | byte equality observed |
-| prepend.test | 10 | 0.000811s | 0.000813s | 0.000799s | byte equality observed |
-| prepend_select.test | 10 | 0.000785s | 0.000812s | 0.000778s | byte equality observed |
-| read.test | 10 | 0.001091s | 0.001126s | 0.001059s | byte equality observed |
-| read_at.test | 10 | 0.001306s | 0.001456s | 0.001311s | byte equality observed |
-| read_at_select.test | 10 | 0.001307s | 0.001440s | 0.001302s | byte equality observed |
-| read_select.test | 10 | 0.001096s | 0.001157s | 0.001066s | byte equality observed |
-| read_until.test | 10 | 0.000906s | 0.000940s | 0.000873s | byte equality observed |
-| read_until_select.test | 10 | 0.000947s | 0.000971s | 0.000897s | byte equality observed |
-| recycling_allocator.test | 10 | 0.000791s | 0.000789s | 0.000832s | byte equality observed |
-| recycling_allocator_select.test | 10 | 0.000812s | 0.000822s | 0.000840s | byte equality observed |
-| signal_set.test | 10 | 0.000818s | 0.000835s | 0.000846s | byte equality observed |
-| signal_set_select.test | 10 | 0.000833s | 0.000842s | 0.000842s | byte equality observed |
-| socket_base.test | 10 | 0.000899s | 0.000881s | 0.000890s | byte equality observed |
-| socket_base_select.test | 10 | 0.000909s | 0.000891s | 0.000883s | byte equality observed |
-| spawn.test | 10 | 0.000982s | 0.000979s | 0.000951s | byte equality observed |
-| spawn_select.test | 10 | 0.000972s | 0.000966s | 0.000971s | byte equality observed |
-| static_thread_pool.test | 10 | 0.000807s | 0.000798s | 0.000805s | byte equality observed |
-| static_thread_pool_select.test | 10 | 0.000784s | 0.000759s | 0.000782s | byte equality observed |
-| strand.test | 1 | 0.001728s | 0.001792s | 0.001804s | byte equality observed |
-| strand_select.test | 1 | 0.001416s | 0.001399s | 0.001462s | byte equality observed |
-| streambuf.test | 10 | 0.000861s | 0.000868s | 0.000880s | byte equality observed |
-| streambuf_select.test | 10 | 0.000830s | 0.000836s | 0.000838s | byte equality observed |
-| thread_pool.test | 10 | 0.001577s | 0.001522s | 0.001553s | byte equality observed |
-| thread_pool_select.test | 10 | 0.001567s | 0.001542s | 0.001557s | byte equality observed |
-| write.test | 10 | 0.001192s | 0.001177s | 0.001167s | byte equality observed |
-| write_at.test | 10 | 0.001313s | 0.001308s | 0.001267s | byte equality observed |
-| write_at_select.test | 10 | 0.001298s | 0.001301s | 0.001269s | byte equality observed |
-| write_select.test | 10 | 0.001181s | 0.001156s | 0.001141s | byte equality observed |
+| any_completion_executor.test | 2 | 0.001209s | 0.001208s | 0.001287s | byte equality observed |
+| any_completion_executor_select.test | 7 | 0.001195s | 0.001208s | 0.001240s | byte equality observed |
+| any_completion_handler.test | 10 | 0.001026s | 0.001022s | 0.000968s | byte equality observed |
+| any_completion_handler_select.test | 10 | 0.001004s | 0.001015s | 0.000991s | byte equality observed |
+| any_io_executor.test | 5 | 0.001225s | 0.001225s | 0.001197s | byte equality observed |
+| any_io_executor_select.test | 10 | 0.001231s | 0.001230s | 0.001210s | byte equality observed |
+| append.test | 10 | 0.000968s | 0.000973s | 0.000944s | byte equality observed |
+| append_select.test | 8 | 0.000963s | 0.000954s | 0.000938s | byte equality observed |
+| as_tuple.test | 10 | 0.001043s | 0.001035s | 0.001015s | byte equality observed |
+| as_tuple_select.test | 10 | 0.000972s | 0.000965s | 0.000897s | byte equality observed |
+| bind_allocator.test | 1 | 0.001501s | 0.001519s | 0.001471s | byte equality observed |
+| bind_allocator_select.test | 1 | 0.001190s | 0.001187s | 0.001105s | byte equality observed |
+| bind_cancellation_slot.test | 10 | 0.000905s | 0.000908s | 0.000870s | byte equality observed |
+| bind_cancellation_slot_select.test | 10 | 0.000805s | 0.000810s | 0.000794s | byte equality observed |
+| bind_executor.test | 1 | 0.001526s | 0.001452s | 0.001433s | byte equality observed |
+| bind_executor_select.test | 1 | 0.001757s | 0.001779s | 0.001728s | byte equality observed |
+| bind_immediate_executor.test | 10 | 0.000910s | 0.000894s | 0.000894s | byte equality observed |
+| bind_immediate_executor_select.test | 10 | 0.000864s | 0.000873s | 0.000850s | byte equality observed |
+| buffer.test | 10 | 0.000816s | 0.000844s | 0.000803s | byte equality observed |
+| buffer_select.test | 10 | 0.000833s | 0.000825s | 0.000826s | byte equality observed |
+| buffered_read_stream.test | 10 | 0.001031s | 0.001019s | 0.001024s | byte equality observed |
+| buffered_read_stream_select.test | 10 | 0.001013s | 0.001023s | 0.001016s | byte equality observed |
+| buffered_stream.test | 10 | 0.001007s | 0.001024s | 0.001020s | byte equality observed |
+| buffered_stream_select.test | 10 | 0.001019s | 0.001010s | 0.001013s | byte equality observed |
+| buffered_write_stream.test | 10 | 0.000999s | 0.001009s | 0.001004s | byte equality observed |
+| buffered_write_stream_select.test | 10 | 0.000987s | 0.001013s | 0.000977s | byte equality observed |
+| buffers_iterator.test | 10 | 0.000800s | 0.000816s | 0.000824s | byte equality observed |
+| buffers_iterator_select.test | 10 | 0.000784s | 0.000775s | 0.000755s | byte equality observed |
+| cancel_after.test | 1 | 0.003381s | 0.003312s | 0.003260s | byte equality observed |
+| cancel_after_select.test | 1 | 0.002841s | 0.002790s | 0.002823s | byte equality observed |
+| cancel_at.test | 1 | 0.003492s | 0.003494s | 0.003467s | byte equality observed |
+| cancel_at_select.test | 1 | 0.003347s | 0.003569s | 0.003354s | byte equality observed |
+| co_composed.test | 10 | 0.000865s | 0.000861s | 0.000838s | byte equality observed |
+| co_composed_select.test | 10 | 0.000791s | 0.000764s | 0.000791s | byte equality observed |
+| compose.test | 1 | 0.001558s | 0.001535s | 0.001622s | byte equality observed |
+| compose_select.test | 1 | 0.001257s | 0.001229s | 0.001221s | byte equality observed |
+| composed.test | 1 | 0.001838s | 0.001866s | 0.001792s | byte equality observed |
+| composed_select.test | 1 | 0.001471s | 0.001453s | 0.001401s | byte equality observed |
+| config.test | 10 | 0.000923s | 0.000924s | 0.000880s | byte equality observed |
+| config_select.test | 10 | 0.000872s | 0.000868s | 0.000858s | byte equality observed |
+| connect_pipe.test | 10 | 0.000890s | 0.000892s | 0.000911s | byte equality observed |
+| connect_pipe_select.test | 10 | 0.000872s | 0.000872s | 0.000890s | byte equality observed |
+| consign.test | 10 | 0.000878s | 0.000873s | 0.000880s | byte equality observed |
+| consign_select.test | 10 | 0.000844s | 0.000843s | 0.000817s | byte equality observed |
+| deadline_timer.test | 1 | 0.002395s | 0.002358s | 0.002255s | byte equality observed |
+| deadline_timer_select.test | 1 | 0.002044s | 0.002048s | 0.002014s | byte equality observed |
+| deferred.test | 10 | 0.000833s | 0.000829s | 0.000829s | byte equality observed |
+| deferred_select.test | 10 | 0.000744s | 0.000728s | 0.000753s | byte equality observed |
+| disposition.test | 10 | 0.000780s | 0.000771s | 0.000767s | byte equality observed |
+| disposition_select.test | 10 | 0.000781s | 0.000773s | 0.000777s | byte equality observed |
+| error.test | 10 | 0.000760s | 0.000755s | 0.000754s | byte equality observed |
+| error_select.test | 10 | 0.000772s | 0.000743s | 0.000766s | byte equality observed |
+| inline_executor.test | 10 | 0.000770s | 0.000754s | 0.000757s | byte equality observed |
+| inline_executor_select.test | 10 | 0.000768s | 0.000766s | 0.000767s | byte equality observed |
+| inline_or_executor.test | 10 | 0.000786s | 0.000771s | 0.000770s | byte equality observed |
+| inline_or_executor_select.test | 10 | 0.000775s | 0.000760s | 0.000770s | byte equality observed |
+| io_context.test | 1 | 0.001856s | 0.001793s | 0.001867s | byte equality observed |
+| io_context_select.test | 1 | 0.002187s | 0.002131s | 0.002163s | byte equality observed |
+| io_context_strand.test | 1 | 0.002145s | 0.002056s | 0.002182s | byte equality observed |
+| io_context_strand_select.test | 1 | 0.001803s | 0.001758s | 0.001826s | byte equality observed |
+| ip_host_name.test | 10 | 0.000836s | 0.000823s | 0.000833s | byte equality observed |
+| ip_host_name_select.test | 10 | 0.000754s | 0.000766s | 0.000759s | byte equality observed |
+| ip_icmp.test | 10 | 0.000778s | 0.000772s | 0.000761s | byte equality observed |
+| ip_icmp_select.test | 10 | 0.000778s | 0.000786s | 0.000757s | byte equality observed |
+| ip_multicast.test | 10 | 0.000855s | 0.000837s | 0.000832s | byte equality observed |
+| ip_multicast_select.test | 10 | 0.000826s | 0.000834s | 0.000816s | byte equality observed |
+| ip_tcp.test | 10 | 0.001051s | 0.001039s | 0.001030s | byte equality observed |
+| ip_tcp_select.test | 10 | 0.001009s | 0.001004s | 0.000991s | byte equality observed |
+| ip_udp.test | 10 | 0.000861s | 0.000855s | 0.000844s | byte equality observed |
+| ip_udp_select.test | 10 | 0.000852s | 0.000844s | 0.000833s | byte equality observed |
+| ip_unicast.test | 10 | 0.000817s | 0.000812s | 0.000807s | byte equality observed |
+| ip_unicast_select.test | 10 | 0.000802s | 0.000796s | 0.000793s | byte equality observed |
+| ip_v6_only.test | 10 | 0.000813s | 0.000806s | 0.000802s | byte equality observed |
+| ip_v6_only_select.test | 10 | 0.000800s | 0.000805s | 0.000799s | byte equality observed |
+| is_read_buffered.test | 10 | 0.000749s | 0.000726s | 0.000742s | byte equality observed |
+| is_read_buffered_select.test | 10 | 0.000752s | 0.000740s | 0.000747s | byte equality observed |
+| is_write_buffered.test | 10 | 0.000750s | 0.000741s | 0.000728s | byte equality observed |
+| is_write_buffered_select.test | 10 | 0.000751s | 0.000747s | 0.000729s | byte equality observed |
+| prepend.test | 10 | 0.000806s | 0.000825s | 0.000795s | byte equality observed |
+| prepend_select.test | 10 | 0.000788s | 0.000807s | 0.000777s | byte equality observed |
+| read.test | 10 | 0.001099s | 0.001165s | 0.001063s | byte equality observed |
+| read_at.test | 10 | 0.001316s | 0.001425s | 0.001312s | byte equality observed |
+| read_at_select.test | 10 | 0.001326s | 0.001474s | 0.001295s | byte equality observed |
+| read_select.test | 10 | 0.001108s | 0.001174s | 0.001060s | byte equality observed |
+| read_until.test | 10 | 0.000908s | 0.000970s | 0.000878s | byte equality observed |
+| read_until_select.test | 10 | 0.000909s | 0.000976s | 0.000884s | byte equality observed |
+| recycling_allocator.test | 10 | 0.000783s | 0.000811s | 0.000749s | byte equality observed |
+| recycling_allocator_select.test | 10 | 0.000823s | 0.000842s | 0.000790s | byte equality observed |
+| signal_set.test | 10 | 0.000843s | 0.000846s | 0.000826s | byte equality observed |
+| signal_set_select.test | 10 | 0.000837s | 0.000828s | 0.000815s | byte equality observed |
+| socket_base.test | 10 | 0.000910s | 0.000920s | 0.000902s | byte equality observed |
+| socket_base_select.test | 10 | 0.000887s | 0.000882s | 0.000910s | byte equality observed |
+| spawn.test | 10 | 0.000996s | 0.000980s | 0.000985s | byte equality observed |
+| spawn_select.test | 10 | 0.000994s | 0.000989s | 0.000973s | byte equality observed |
+| static_thread_pool.test | 10 | 0.000821s | 0.000801s | 0.000817s | byte equality observed |
+| static_thread_pool_select.test | 10 | 0.000773s | 0.000771s | 0.000786s | byte equality observed |
+| strand.test | 1 | 0.001754s | 0.001783s | 0.001818s | byte equality observed |
+| strand_select.test | 1 | 0.001445s | 0.001471s | 0.001481s | byte equality observed |
+| streambuf.test | 10 | 0.000862s | 0.000875s | 0.000866s | byte equality observed |
+| streambuf_select.test | 10 | 0.000845s | 0.000829s | 0.000851s | byte equality observed |
+| thread_pool.test | 10 | 0.001575s | 0.001580s | 0.001580s | byte equality observed |
+| thread_pool_select.test | 10 | 0.001550s | 0.001584s | 0.001549s | byte equality observed |
+| write.test | 10 | 0.001209s | 0.001157s | 0.001185s | byte equality observed |
+| write_at.test | 10 | 0.001309s | 0.001306s | 0.001275s | byte equality observed |
+| write_at_select.test | 10 | 0.001299s | 0.001328s | 0.001285s | byte equality observed |
+| write_select.test | 10 | 0.001190s | 0.001134s | 0.001192s | byte equality observed |
 
-[Raw outcomes, commands and timing observations in CI artifacts](https://github.com/vishvananda/cppgm/actions/runs/49129567560).
+[Raw outcomes, commands and timing observations in CI artifacts](https://github.com/vishvananda/cppgm/actions/runs/49226094049).
 
 [Comparison records](../results.json) · [Host and toolchains](../metadata.json)
