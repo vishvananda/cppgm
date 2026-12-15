@@ -4,80 +4,80 @@ All original oracles passed for all three compilers. Seconds are child CPU, one 
 
 | Test | Kind | Compile cppgm | GCC | Clang | Test cppgm | GCC | Clang |
 |---|---|---:|---:|---:|---:|---:|---:|
-| optional_test.test | RUN | 0.337310 | 2.003586 | 1.423984 | 0.001902 | 0.002125 | 0.002217 |
-| optional_test_assign.test | RUN | 0.180562 | 0.437700 | 0.668745 | 0.001790 | 0.001860 | 0.002129 |
-| optional_test_swap.test | RUN | 0.190318 | 0.535586 | 0.765651 | 0.001634 | 0.001808 | 0.001958 |
-| optional_test_constexpr.test | COMPILE | 0.130865 | 0.295329 | 0.446132 | — | — | — |
-| optional_test_wuninitialized.test | COMPILE | 0.196804 | 0.730404 | 0.677628 | — | — | — |
-| optional_test_fwd_header.test | COMPILE | 0.128307 | 0.294884 | 0.425073 | — | — | — |
-| optional_test_conversions_from_U.test | RUN | 0.207532 | 0.571872 | 0.821604 | 0.001996 | 0.002049 | 0.002156 |
-| optional_test_constructors.test | RUN | 0.414459 | 2.060790 | 2.104525 | 0.001750 | 0.001766 | 0.001984 |
-| optional_test_convert_from_T.test | RUN | 0.189515 | 0.450942 | 0.721624 | 0.001868 | 0.002016 | 0.001848 |
-| optional_test_convert_assign.test | RUN | 0.188832 | 0.468854 | 0.685801 | 0.001836 | 0.001776 | 0.002084 |
-| optional_test_empty_braces.test | RUN | 0.189631 | 0.429067 | 0.669018 | 0.001926 | 0.001970 | 0.002064 |
-| optional_test_make_optional.test | RUN | 0.257345 | 0.687359 | 1.033966 | 0.001788 | 0.001892 | 0.001946 |
-| optional_test_flat_map.test | RUN | 0.273852 | 0.801322 | 1.123479 | 0.001954 | 0.001768 | 0.002148 |
-| optional_test_hash.test | RUN | 0.227949 | 0.619610 | 0.875837 | 0.001697 | 0.001988 | 0.002113 |
-| optional_test_map.test | RUN | 0.285285 | 0.740823 | 1.166598 | 0.001797 | 0.001661 | 0.002040 |
-| optional_test_tie.test | RUN | 0.198505 | 0.491779 | 0.739383 | 0.001827 | 0.001797 | 0.001736 |
-| optional_test_ranges_find.test | RUN | 0.181515 | 0.450975 | 0.656677 | 0.001895 | 0.001739 | 0.002094 |
-| optional_test_ref_assign_portable_minimum.test | RUN | 0.228741 | 1.259610 | 0.927294 | 0.001931 | 0.001615 | 0.002097 |
-| optional_test_ref_assign_mutable_int.test | RUN | 0.196329 | 0.531033 | 0.729236 | 0.001846 | 0.002054 | 0.002019 |
-| optional_test_ref_assign_const_int.test | RUN | 0.190700 | 0.543554 | 0.736278 | 0.001706 | 0.001774 | 0.001977 |
-| optional_test_ref_converting_ctor.test | RUN | 0.211456 | 0.756624 | 0.759253 | 0.001932 | 0.002053 | 0.001796 |
-| optional_test_ref_convert_assign_non_int.test | RUN | 0.197546 | 0.506704 | 0.716302 | 0.001925 | 0.001840 | 0.002095 |
-| optional_test_ref_convert_assign_mutable_int.test | RUN | 0.188722 | 0.481252 | 0.675292 | 0.001436 | 0.001848 | 0.002076 |
-| optional_test_ref_convert_assign_const_int.test | RUN | 0.185136 | 0.472297 | 0.682746 | 0.001779 | 0.001666 | 0.002107 |
-| optional_test_ref_portable_minimum.test | RUN | 0.752253 | 2.468136 | 2.311476 | 0.001929 | 0.001849 | 0.001666 |
-| optional_test_ref_move.test | RUN | 0.199987 | 0.479759 | 0.737515 | 0.002024 | 0.002126 | 0.002008 |
-| optional_test_ref_to_val.test | RUN | 0.241607 | 0.988986 | 1.030707 | 0.001950 | 0.001810 | 0.002026 |
-| optional_test_inplace_factory.test | RUN | 0.246721 | 0.906350 | 0.924686 | 0.001822 | 0.001921 | 0.001880 |
-| optional_test_io.test | RUN | 0.228741 | 0.990199 | 0.888636 | 0.001725 | 0.001718 | 0.001716 |
-| optional_test_move.test | RUN | 0.213119 | 0.681476 | 0.831328 | 0.001865 | 0.001932 | 0.002037 |
-| optional_test_noexcept_move.test | RUN | 0.135939 | 0.297210 | 0.449675 | 0.000714 | 0.000837 | 0.001980 |
-| optional_test_cmp_none.test | RUN | 0.187182 | 0.476735 | 0.719169 | 0.001970 | 0.002066 | 0.002086 |
-| optional_test_value_access.test | RUN | 0.218828 | 0.785375 | 0.887592 | 0.001808 | 0.001816 | 0.002110 |
-| optional_test_emplace.test | RUN | 0.217427 | 0.781577 | 0.885373 | 0.001680 | 0.001812 | 0.001894 |
-| optional_test_minimum_requirements.test | RUN | 0.198393 | 0.629184 | 0.789528 | 0.001955 | 0.001787 | 0.002154 |
-| optional_test_msvc_bug_workaround.test | RUN | 0.183582 | 0.445211 | 0.664013 | 0.001955 | 0.001892 | 0.001669 |
-| optional_test_member_T.test | RUN | 0.180701 | 0.432019 | 0.659951 | 0.001790 | 0.001933 | 0.002102 |
-| optional_test_tc_base.test | RUN | 0.182470 | 0.437929 | 0.684255 | 0.001786 | 0.001702 | 0.002038 |
-| optional_test_sfinae_friendly_ctor.test | COMPILE | 0.139510 | 0.316828 | 0.482059 | — | — | — |
-| optional_test_path_assignment.test | COMPILE | 0.126353 | 0.311101 | 0.425742 | — | — | — |
-| optional_test_fail_const_swap.test | COMPILE_FAIL | 0.122267 | 0.274060 | 0.402915 | — | — | — |
-| optional_test_ref_convert_assign_const_int_prevented.test | COMPILE_FAIL | 0.170255 | 0.385381 | 0.590986 | — | — | — |
-| optional_test_fail1.test | COMPILE_FAIL | 0.122844 | 0.285843 | 0.398110 | — | — | — |
-| optional_test_fail3a.test | COMPILE_FAIL | 0.122880 | 0.294208 | 0.411138 | — | — | — |
-| optional_test_fail3b.test | COMPILE_FAIL | 0.123933 | 0.278412 | 0.428736 | — | — | — |
-| optional_test_ref_fail1.test | COMPILE_FAIL | 0.122782 | 0.276679 | 0.413213 | — | — | — |
-| optional_test_ref_fail3.test | COMPILE_FAIL | 0.121472 | 0.280507 | 0.411785 | — | — | — |
-| optional_test_ref_fail4.test | COMPILE_FAIL | 0.120139 | 0.275524 | 0.420838 | — | — | — |
-| optional_test_ref_fail_convert_from_temporary_optional_T.test | COMPILE_FAIL | 0.124676 | 0.277432 | 0.407530 | — | — | — |
-| optional_test_inplace_fail.test | COMPILE_FAIL | 0.202344 | 0.440829 | 0.693531 | — | — | — |
-| optional_test_inplace_fail2.test | COMPILE_FAIL | 0.200577 | 0.444298 | 0.683437 | — | — | — |
-| optional_test_fail_implicit_bool_convert.test | COMPILE_FAIL | 0.123119 | 0.278594 | 0.416948 | — | — | — |
-| optional_test_fail_copying_a_moveable_type.test | COMPILE_FAIL | 0.122413 | 0.294245 | 0.419830 | — | — | — |
-| optional_test_fail_optional_rvalue_ref.test | COMPILE_FAIL | 0.122766 | 0.272684 | 0.389496 | — | — | — |
-| optional_test_ref_fail_init_from_Trefref.test | COMPILE_FAIL | 0.123620 | 0.286237 | 0.423994 | — | — | — |
-| optional_test_ref_fail_init_from_Urefref.test | COMPILE_FAIL | 0.124167 | 0.269936 | 0.425441 | — | — | — |
-| optional_test_ref_fail_assign_from_Trefref.test | COMPILE_FAIL | 0.124440 | 0.284906 | 0.406158 | — | — | — |
-| optional_test_ref_fail_assign_from_Urefref.test | COMPILE_FAIL | 0.124115 | 0.276206 | 0.403984 | — | — | — |
-| optional_test_fail_convert_from_null.test | COMPILE_FAIL | 0.122364 | 0.273197 | 0.408335 | — | — | — |
-| optional_test_fail_explicit_convert_in_value_or.test | COMPILE_FAIL | 0.121335 | 0.290167 | 0.414886 | — | — | — |
-| optional_test_fail_explicit_convert_in_value_or_call.test | COMPILE_FAIL | 0.121624 | 0.286283 | 0.425197 | — | — | — |
-| optional_test_fail_io_without_io.test | COMPILE_FAIL | 0.167230 | 0.367823 | 0.606208 | — | — | — |
-| optional_test_fail_none_io_without_io.test | COMPILE_FAIL | 0.132481 | 0.300118 | 0.485838 | — | — | — |
-| optional_test_fail_convert_assign_of_enums.test | COMPILE_FAIL | 0.127156 | 0.292927 | 0.433395 | — | — | — |
-| optional_test_static_properties.test | RUN | 0.296812 | 0.639798 | 1.095866 | 0.001973 | 0.002142 | 0.002112 |
-| optional_test_maybe_uninitialized_warning.test | COMPILE | 0.127192 | 0.302046 | 0.442933 | — | — | — |
-| optional_test_deleted_default_ctor.test | COMPILE | 0.130186 | 0.319992 | 0.450294 | — | — | — |
-| optional_test_constructible_from_other.test | COMPILE | 0.132750 | 0.296751 | 0.447175 | — | — | — |
-| optional_xconfig_NO_PROPER_ASSIGN_FROM_CONST_INT_pass.test | RUN | 0.150389 | 0.377854 | 0.574489 | 0.002041 | 0.001877 | 0.001803 |
-| optional_xconfig_NO_PROPER_ASSIGN_FROM_CONST_INT_fail.test | RUN_FAIL | 0.151059 | 0.371200 | 0.535236 | 0.001796 | 0.001742 | 0.001618 |
-| optional_xconfig_NO_PROPER_CONVERT_FROM_CONST_INT_pass.test | RUN | 0.152066 | 0.382356 | 0.563849 | 0.001685 | 0.001822 | 0.001614 |
-| optional_xconfig_NO_PROPER_CONVERT_FROM_CONST_INT_fail.test | RUN_FAIL | 0.152471 | 0.377704 | 0.527288 | 0.001383 | 0.002149 | 0.002066 |
-| optional_xconfig_NO_LEGAL_CONVERT_FROM_REF_pass.test | RUN | 0.124628 | 0.255414 | 0.377906 | 0.001510 | 0.001458 | 0.001372 |
-| optional_xconfig_NO_LEGAL_CONVERT_FROM_REF_fail.test | COMPILE_FAIL | 0.069253 | 0.235796 | 0.346912 | — | — | — |
+| optional_test.test | RUN | 0.238963 | 1.488324 | 0.676189 | 0.001927 | 0.002308 | 0.001744 |
+| optional_test_assign.test | RUN | 0.136353 | 0.322564 | 0.301678 | 0.001620 | 0.002026 | 0.001448 |
+| optional_test_swap.test | RUN | 0.144689 | 0.406195 | 0.324562 | 0.001999 | 0.001765 | 0.001433 |
+| optional_test_constexpr.test | COMPILE | 0.098803 | 0.219349 | 0.191475 | — | — | — |
+| optional_test_wuninitialized.test | COMPILE | 0.147087 | 0.535960 | 0.315851 | — | — | — |
+| optional_test_fwd_header.test | COMPILE | 0.097060 | 0.214866 | 0.193729 | — | — | — |
+| optional_test_conversions_from_U.test | RUN | 0.152506 | 0.411173 | 0.388160 | 0.002127 | 0.002094 | 0.001652 |
+| optional_test_constructors.test | RUN | 0.296261 | 1.503573 | 0.960128 | 0.002014 | 0.001908 | 0.001687 |
+| optional_test_convert_from_T.test | RUN | 0.142620 | 0.346741 | 0.327786 | 0.002120 | 0.002209 | 0.001402 |
+| optional_test_convert_assign.test | RUN | 0.142433 | 0.355562 | 0.313821 | 0.001916 | 0.001850 | 0.001467 |
+| optional_test_empty_braces.test | RUN | 0.143437 | 0.329139 | 0.326277 | 0.002035 | 0.002058 | 0.001624 |
+| optional_test_make_optional.test | RUN | 0.191598 | 0.527623 | 0.483102 | 0.001933 | 0.001972 | 0.001647 |
+| optional_test_flat_map.test | RUN | 0.201511 | 0.605333 | 0.565247 | 0.001750 | 0.001953 | 0.001580 |
+| optional_test_hash.test | RUN | 0.174305 | 0.501092 | 0.421482 | 0.001855 | 0.001731 | 0.001631 |
+| optional_test_map.test | RUN | 0.207020 | 0.571850 | 0.585143 | 0.002076 | 0.001795 | 0.001657 |
+| optional_test_tie.test | RUN | 0.154985 | 0.374574 | 0.351759 | 0.001958 | 0.002125 | 0.001622 |
+| optional_test_ranges_find.test | RUN | 0.136977 | 0.318672 | 0.291172 | 0.001797 | 0.001820 | 0.001581 |
+| optional_test_ref_assign_portable_minimum.test | RUN | 0.173750 | 0.931819 | 0.422814 | 0.001822 | 0.002200 | 0.001608 |
+| optional_test_ref_assign_mutable_int.test | RUN | 0.145807 | 0.422363 | 0.336601 | 0.001881 | 0.002082 | 0.001691 |
+| optional_test_ref_assign_const_int.test | RUN | 0.148202 | 0.431068 | 0.335176 | 0.001797 | 0.002131 | 0.001514 |
+| optional_test_ref_converting_ctor.test | RUN | 0.160392 | 0.603302 | 0.352500 | 0.001693 | 0.002219 | 0.001555 |
+| optional_test_ref_convert_assign_non_int.test | RUN | 0.143009 | 0.392739 | 0.330122 | 0.001768 | 0.002052 | 0.001518 |
+| optional_test_ref_convert_assign_mutable_int.test | RUN | 0.143543 | 0.366721 | 0.337068 | 0.001806 | 0.001833 | 0.001461 |
+| optional_test_ref_convert_assign_const_int.test | RUN | 0.137056 | 0.340283 | 0.326576 | 0.002078 | 0.001915 | 0.001351 |
+| optional_test_ref_portable_minimum.test | RUN | 0.480029 | 1.848831 | 1.052090 | 0.001787 | 0.001912 | 0.001307 |
+| optional_test_ref_move.test | RUN | 0.145101 | 0.376873 | 0.311993 | 0.001762 | 0.002066 | 0.001457 |
+| optional_test_ref_to_val.test | RUN | 0.175781 | 0.734429 | 0.427988 | 0.001960 | 0.002068 | 0.001407 |
+| optional_test_inplace_factory.test | RUN | 0.174779 | 0.685989 | 0.400799 | 0.001714 | 0.001870 | 0.001185 |
+| optional_test_io.test | RUN | 0.169511 | 0.750895 | 0.407007 | 0.001910 | 0.002039 | 0.001295 |
+| optional_test_move.test | RUN | 0.156912 | 0.497565 | 0.354250 | 0.001979 | 0.001652 | 0.001526 |
+| optional_test_noexcept_move.test | RUN | 0.101592 | 0.216489 | 0.192868 | 0.000878 | 0.000975 | 0.001156 |
+| optional_test_cmp_none.test | RUN | 0.139282 | 0.360888 | 0.300113 | 0.002006 | 0.002297 | 0.001647 |
+| optional_test_value_access.test | RUN | 0.171382 | 0.600138 | 0.398810 | 0.001903 | 0.001941 | 0.001650 |
+| optional_test_emplace.test | RUN | 0.168444 | 0.587065 | 0.414702 | 0.001862 | 0.001711 | 0.001495 |
+| optional_test_minimum_requirements.test | RUN | 0.150328 | 0.467424 | 0.383087 | 0.001715 | 0.001699 | 0.001258 |
+| optional_test_msvc_bug_workaround.test | RUN | 0.139920 | 0.335573 | 0.298570 | 0.002000 | 0.002157 | 0.001440 |
+| optional_test_member_T.test | RUN | 0.135431 | 0.313630 | 0.300753 | 0.002178 | 0.001834 | 0.001445 |
+| optional_test_tc_base.test | RUN | 0.136717 | 0.322245 | 0.294080 | 0.001921 | 0.002250 | 0.001322 |
+| optional_test_sfinae_friendly_ctor.test | COMPILE | 0.103777 | 0.227169 | 0.187536 | — | — | — |
+| optional_test_path_assignment.test | COMPILE | 0.103661 | 0.222468 | 0.181923 | — | — | — |
+| optional_test_fail_const_swap.test | COMPILE_FAIL | 0.093048 | 0.210120 | 0.162636 | — | — | — |
+| optional_test_ref_convert_assign_const_int_prevented.test | COMPILE_FAIL | 0.123273 | 0.293057 | 0.257284 | — | — | — |
+| optional_test_fail1.test | COMPILE_FAIL | 0.092908 | 0.213025 | 0.174173 | — | — | — |
+| optional_test_fail3a.test | COMPILE_FAIL | 0.091808 | 0.208197 | 0.167585 | — | — | — |
+| optional_test_fail3b.test | COMPILE_FAIL | 0.094272 | 0.213467 | 0.179699 | — | — | — |
+| optional_test_ref_fail1.test | COMPILE_FAIL | 0.091838 | 0.203295 | 0.182568 | — | — | — |
+| optional_test_ref_fail3.test | COMPILE_FAIL | 0.091665 | 0.207973 | 0.178173 | — | — | — |
+| optional_test_ref_fail4.test | COMPILE_FAIL | 0.091575 | 0.201761 | 0.176642 | — | — | — |
+| optional_test_ref_fail_convert_from_temporary_optional_T.test | COMPILE_FAIL | 0.090020 | 0.209118 | 0.175346 | — | — | — |
+| optional_test_inplace_fail.test | COMPILE_FAIL | 0.147506 | 0.321766 | 0.292754 | — | — | — |
+| optional_test_inplace_fail2.test | COMPILE_FAIL | 0.148474 | 0.326641 | 0.289569 | — | — | — |
+| optional_test_fail_implicit_bool_convert.test | COMPILE_FAIL | 0.090076 | 0.209224 | 0.167249 | — | — | — |
+| optional_test_fail_copying_a_moveable_type.test | COMPILE_FAIL | 0.094931 | 0.219104 | 0.180765 | — | — | — |
+| optional_test_fail_optional_rvalue_ref.test | COMPILE_FAIL | 0.089923 | 0.207058 | 0.172271 | — | — | — |
+| optional_test_ref_fail_init_from_Trefref.test | COMPILE_FAIL | 0.094086 | 0.208420 | 0.177613 | — | — | — |
+| optional_test_ref_fail_init_from_Urefref.test | COMPILE_FAIL | 0.090145 | 0.204850 | 0.174604 | — | — | — |
+| optional_test_ref_fail_assign_from_Trefref.test | COMPILE_FAIL | 0.090333 | 0.206717 | 0.173923 | — | — | — |
+| optional_test_ref_fail_assign_from_Urefref.test | COMPILE_FAIL | 0.092786 | 0.203870 | 0.170791 | — | — | — |
+| optional_test_fail_convert_from_null.test | COMPILE_FAIL | 0.089797 | 0.201565 | 0.167439 | — | — | — |
+| optional_test_fail_explicit_convert_in_value_or.test | COMPILE_FAIL | 0.088983 | 0.206008 | 0.159700 | — | — | — |
+| optional_test_fail_explicit_convert_in_value_or_call.test | COMPILE_FAIL | 0.088253 | 0.201922 | 0.168647 | — | — | — |
+| optional_test_fail_io_without_io.test | COMPILE_FAIL | 0.122078 | 0.265458 | 0.245698 | — | — | — |
+| optional_test_fail_none_io_without_io.test | COMPILE_FAIL | 0.097766 | 0.227282 | 0.206878 | — | — | — |
+| optional_test_fail_convert_assign_of_enums.test | COMPILE_FAIL | 0.090611 | 0.201886 | 0.168664 | — | — | — |
+| optional_test_static_properties.test | RUN | 0.211370 | 0.467220 | 0.437100 | 0.002130 | 0.001996 | 0.001471 |
+| optional_test_maybe_uninitialized_warning.test | COMPILE | 0.094603 | 0.222346 | 0.190724 | — | — | — |
+| optional_test_deleted_default_ctor.test | COMPILE | 0.099193 | 0.225609 | 0.195542 | — | — | — |
+| optional_test_constructible_from_other.test | COMPILE | 0.093223 | 0.223678 | 0.181748 | — | — | — |
+| optional_xconfig_NO_PROPER_ASSIGN_FROM_CONST_INT_pass.test | RUN | 0.111465 | 0.270911 | 0.255894 | 0.001841 | 0.001960 | 0.001656 |
+| optional_xconfig_NO_PROPER_ASSIGN_FROM_CONST_INT_fail.test | RUN_FAIL | 0.109250 | 0.277772 | 0.254006 | 0.001818 | 0.001684 | 0.001293 |
+| optional_xconfig_NO_PROPER_CONVERT_FROM_CONST_INT_pass.test | RUN | 0.111751 | 0.273453 | 0.250213 | 0.001696 | 0.001784 | 0.001384 |
+| optional_xconfig_NO_PROPER_CONVERT_FROM_CONST_INT_fail.test | RUN_FAIL | 0.114117 | 0.289578 | 0.262220 | 0.002227 | 0.002172 | 0.001317 |
+| optional_xconfig_NO_LEGAL_CONVERT_FROM_REF_pass.test | RUN | 0.089692 | 0.189988 | 0.193627 | 0.001584 | 0.001595 | 0.001073 |
+| optional_xconfig_NO_LEGAL_CONVERT_FROM_REF_fail.test | COMPILE_FAIL | 0.051960 | 0.177367 | 0.181244 | — | — | — |
 
 ## Native runtime replay
 
@@ -85,53 +85,53 @@ Child CPU of successful native tests, with process startup included; GDB and exp
 
 | Reference | CPU speedup ↑ | Paired blocks | A/A speedup |
 |---|---:|---|---:|
-| gcc | 1.001× | 0.998×, 1.003× | 0.988× |
-| clang | 1.000× | 1.002×, 0.999× | 0.999× |
+| gcc | 1.007× | 1.013×, 1.000× | 0.986× |
+| clang | 1.004× | 0.992×, 1.015× | 1.040× |
 
-† A/A drift or paired-block spread exceeds 5%; small differences are unresolved. 1375 native tests in the full cohort; 1359 have byte-identical output throughout. [Raw replay evidence in CI artifacts](https://github.com/vishvananda/cppgm/actions/runs/49199086349).
+† A/A drift or paired-block spread exceeds 5%; small differences are unresolved. 1375 native tests in the full cohort; 1364 have byte-identical output throughout. [Raw replay evidence in CI artifacts](https://github.com/vishvananda/cppgm/actions/runs/49480305238).
 
 | Test | Repeats | CPU cppgm | GCC | Clang | Output check |
 |---|---:|---:|---:|---:|---|
-| optional_test.test | 10 | 0.001297s | 0.001273s | 0.001272s | byte equality observed |
-| optional_test_assign.test | 10 | 0.001189s | 0.001231s | 0.001239s | byte equality observed |
-| optional_test_cmp_none.test | 10 | 0.001206s | 0.001250s | 0.001223s | byte equality observed |
-| optional_test_constructors.test | 10 | 0.001248s | 0.001222s | 0.001221s | byte equality observed |
-| optional_test_conversions_from_U.test | 10 | 0.001259s | 0.001224s | 0.001211s | byte equality observed |
-| optional_test_convert_assign.test | 10 | 0.001229s | 0.001188s | 0.001188s | byte equality observed |
-| optional_test_convert_from_T.test | 10 | 0.001238s | 0.001197s | 0.001218s | byte equality observed |
-| optional_test_emplace.test | 10 | 0.001254s | 0.001279s | 0.001214s | byte equality observed |
-| optional_test_empty_braces.test | 10 | 0.001250s | 0.001196s | 0.001178s | byte equality observed |
-| optional_test_flat_map.test | 10 | 0.001236s | 0.001206s | 0.001230s | byte equality observed |
-| optional_test_hash.test | 10 | 0.001209s | 0.001259s | 0.001253s | byte equality observed |
-| optional_test_inplace_factory.test | 10 | 0.001212s | 0.001227s | 0.001206s | byte equality observed |
-| optional_test_io.test | 10 | 0.001280s | 0.001236s | 0.001249s | byte equality observed |
-| optional_test_make_optional.test | 10 | 0.001226s | 0.001215s | 0.001261s | byte equality observed |
-| optional_test_map.test | 10 | 0.001208s | 0.001260s | 0.001206s | byte equality observed |
-| optional_test_member_T.test | 10 | 0.001212s | 0.001258s | 0.001235s | byte equality observed |
-| optional_test_minimum_requirements.test | 10 | 0.001252s | 0.001257s | 0.001235s | byte equality observed |
-| optional_test_move.test | 10 | 0.001219s | 0.001287s | 0.001186s | byte equality observed |
-| optional_test_msvc_bug_workaround.test | 10 | 0.001216s | 0.001215s | 0.001161s | byte equality observed |
-| optional_test_noexcept_move.test | 10 | 0.000583s | 0.000589s | 0.001164s | byte equality observed |
-| optional_test_ranges_find.test | 10 | 0.001233s | 0.001193s | 0.001169s | byte equality observed |
-| optional_test_ref_assign_const_int.test | 10 | 0.001265s | 0.001187s | 0.001200s | byte equality observed |
-| optional_test_ref_assign_mutable_int.test | 10 | 0.001218s | 0.001196s | 0.001273s | byte equality observed |
-| optional_test_ref_assign_portable_minimum.test | 10 | 0.001216s | 0.001220s | 0.001198s | byte equality observed |
-| optional_test_ref_convert_assign_const_int.test | 10 | 0.001200s | 0.001226s | 0.001181s | byte equality observed |
-| optional_test_ref_convert_assign_mutable_int.test | 10 | 0.001250s | 0.001239s | 0.001189s | byte equality observed |
-| optional_test_ref_convert_assign_non_int.test | 10 | 0.001252s | 0.001212s | 0.001250s | byte equality observed |
-| optional_test_ref_converting_ctor.test | 10 | 0.001216s | 0.001218s | 0.001237s | byte equality observed |
-| optional_test_ref_move.test | 10 | 0.001221s | 0.001246s | 0.001246s | byte equality observed |
-| optional_test_ref_portable_minimum.test | 10 | 0.001266s | 0.001278s | 0.001260s | byte equality observed |
-| optional_test_ref_to_val.test | 10 | 0.001282s | 0.001277s | 0.001195s | byte equality observed |
-| optional_test_static_properties.test | 10 | 0.001206s | 0.001217s | 0.001170s | byte equality observed |
-| optional_test_swap.test | 10 | 0.001230s | 0.001258s | 0.001190s | byte equality observed |
-| optional_test_tc_base.test | 10 | 0.001222s | 0.001246s | 0.001191s | byte equality observed |
-| optional_test_tie.test | 10 | 0.001191s | 0.001212s | 0.001226s | byte equality observed |
-| optional_test_value_access.test | 10 | 0.001224s | 0.001283s | 0.001284s | byte equality observed |
-| optional_xconfig_NO_LEGAL_CONVERT_FROM_REF_pass.test | 10 | 0.001228s | 0.001182s | 0.001193s | byte equality observed |
-| optional_xconfig_NO_PROPER_ASSIGN_FROM_CONST_INT_pass.test | 9 | 0.001205s | 0.001193s | 0.001190s | byte equality observed |
-| optional_xconfig_NO_PROPER_CONVERT_FROM_CONST_INT_pass.test | 10 | 0.001198s | 0.001174s | 0.001215s | byte equality observed |
+| optional_test.test | 10 | 0.000953s | 0.000973s | 0.000957s | byte equality observed |
+| optional_test_assign.test | 10 | 0.000859s | 0.000910s | 0.000906s | byte equality observed |
+| optional_test_cmp_none.test | 10 | 0.000886s | 0.000883s | 0.000898s | byte equality observed |
+| optional_test_constructors.test | 10 | 0.000913s | 0.000893s | 0.000898s | byte equality observed |
+| optional_test_conversions_from_U.test | 10 | 0.000895s | 0.000898s | 0.000897s | byte equality observed |
+| optional_test_convert_assign.test | 10 | 0.000895s | 0.000920s | 0.000893s | byte equality observed |
+| optional_test_convert_from_T.test | 10 | 0.000885s | 0.000886s | 0.000895s | byte equality observed |
+| optional_test_emplace.test | 10 | 0.000905s | 0.000931s | 0.000892s | byte equality observed |
+| optional_test_empty_braces.test | 10 | 0.000877s | 0.000900s | 0.000881s | byte equality observed |
+| optional_test_flat_map.test | 10 | 0.000896s | 0.000902s | 0.000896s | byte equality observed |
+| optional_test_hash.test | 10 | 0.000913s | 0.000902s | 0.000897s | byte equality observed |
+| optional_test_inplace_factory.test | 10 | 0.000880s | 0.000913s | 0.000887s | byte equality observed |
+| optional_test_io.test | 10 | 0.000905s | 0.000939s | 0.000904s | byte equality observed |
+| optional_test_make_optional.test | 10 | 0.000896s | 0.000906s | 0.000909s | byte equality observed |
+| optional_test_map.test | 10 | 0.000885s | 0.000893s | 0.000882s | byte equality observed |
+| optional_test_member_T.test | 10 | 0.000900s | 0.000910s | 0.000895s | byte equality observed |
+| optional_test_minimum_requirements.test | 10 | 0.000946s | 0.000954s | 0.000910s | byte equality observed |
+| optional_test_move.test | 10 | 0.000893s | 0.000903s | 0.000915s | byte equality observed |
+| optional_test_msvc_bug_workaround.test | 10 | 0.000895s | 0.000924s | 0.000887s | byte equality observed |
+| optional_test_noexcept_move.test | 10 | 0.000421s | 0.000428s | 0.000871s | byte equality observed |
+| optional_test_ranges_find.test | 10 | 0.000902s | 0.000906s | 0.000898s | byte equality observed |
+| optional_test_ref_assign_const_int.test | 10 | 0.000891s | 0.000912s | 0.000889s | byte equality observed |
+| optional_test_ref_assign_mutable_int.test | 10 | 0.000886s | 0.000879s | 0.000887s | byte equality observed |
+| optional_test_ref_assign_portable_minimum.test | 10 | 0.000906s | 0.000888s | 0.000904s | byte equality observed |
+| optional_test_ref_convert_assign_const_int.test | 10 | 0.000897s | 0.000888s | 0.000882s | byte equality observed |
+| optional_test_ref_convert_assign_mutable_int.test | 10 | 0.000889s | 0.000908s | 0.000882s | byte equality observed |
+| optional_test_ref_convert_assign_non_int.test | 10 | 0.000879s | 0.000904s | 0.000904s | byte equality observed |
+| optional_test_ref_converting_ctor.test | 10 | 0.000905s | 0.000899s | 0.000897s | byte equality observed |
+| optional_test_ref_move.test | 10 | 0.000898s | 0.000895s | 0.000883s | byte equality observed |
+| optional_test_ref_portable_minimum.test | 10 | 0.000955s | 0.000947s | 0.000924s | byte equality observed |
+| optional_test_ref_to_val.test | 10 | 0.000894s | 0.000893s | 0.000919s | byte equality observed |
+| optional_test_static_properties.test | 10 | 0.000904s | 0.000889s | 0.000878s | byte equality observed |
+| optional_test_swap.test | 10 | 0.000901s | 0.000889s | 0.000880s | byte equality observed |
+| optional_test_tc_base.test | 10 | 0.000894s | 0.000887s | 0.000884s | byte equality observed |
+| optional_test_tie.test | 10 | 0.000902s | 0.000920s | 0.000881s | byte equality observed |
+| optional_test_value_access.test | 10 | 0.000927s | 0.000918s | 0.000906s | byte equality observed |
+| optional_xconfig_NO_LEGAL_CONVERT_FROM_REF_pass.test | 10 | 0.000864s | 0.000884s | 0.000863s | byte equality observed |
+| optional_xconfig_NO_PROPER_ASSIGN_FROM_CONST_INT_pass.test | 10 | 0.000882s | 0.000887s | 0.000888s | byte equality observed |
+| optional_xconfig_NO_PROPER_CONVERT_FROM_CONST_INT_pass.test | 10 | 0.000874s | 0.000877s | 0.000889s | byte equality observed |
 
-[Raw outcomes, commands and timing observations in CI artifacts](https://github.com/vishvananda/cppgm/actions/runs/49199086349).
+[Raw outcomes, commands and timing observations in CI artifacts](https://github.com/vishvananda/cppgm/actions/runs/49480305238).
 
 [Comparison records](../results.json) · [Host and toolchains](../metadata.json)
