@@ -1,5 +1,11 @@
 # cppgm
 
+> [!IMPORTANT]
+> **[urustc/urustc](https://github.com/urustc/urustc) has superseded cppgm.**
+> This repository is archived. For current builds, see the
+> [urustc releases](https://github.com/urustc/urustc/releases).
+> Please report new issues in the [urustc issue tracker](https://github.com/urustc/urustc/issues).
+
 [![Tests](https://github.com/vishvananda/cppgm/actions/workflows/tests.yml/badge.svg)](https://github.com/vishvananda/cppgm/actions/workflows/tests.yml)
 [![Upstream C and C++ correctness](https://github.com/vishvananda/cppgm/actions/workflows/upstream-cxx11.yml/badge.svg)](https://github.com/vishvananda/cppgm/actions/workflows/upstream-cxx11.yml)
 [![Clang build](https://github.com/vishvananda/cppgm/actions/workflows/llvm.yml/badge.svg)](https://github.com/vishvananda/cppgm/actions/workflows/llvm.yml)
